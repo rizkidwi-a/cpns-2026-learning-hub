@@ -1,0 +1,234 @@
+type Value = 
+ variant {
+   "bool": bool;
+   float: float64;
+   "int": int;
+   "nat": nat;
+   "null";
+   "text": text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TryoutQuestion = 
+ record {
+   id: QuestionId;
+   options: vec TryoutOption;
+   subtest: Subtest;
+   "text": text;
+ };
+type TryoutOption = 
+ record {
+   key: OptionKey;
+   "text": text;
+ };
+type TopicSummary = 
+ record {
+   id: TopicId;
+   subtest: Subtest;
+   summary: text;
+   title: text;
+ };
+type TopicId = nat;
+type Topic = 
+ record {
+   body: text;
+   id: TopicId;
+   subtest: Subtest;
+   summary: text;
+   tips: vec text;
+   title: text;
+ };
+type Timestamp = int;
+type Subtest = 
+ variant {
+   tiu;
+   tkp;
+   twk;
+ };
+type ScoreResult = 
+ record {
+   passed: bool;
+   review: vec ReviewItem;
+   tiuPassed: bool;
+   tiuScore: nat;
+   tkpPassed: bool;
+   tkpScore: nat;
+   total: nat;
+   twkPassed: bool;
+   twkScore: nat;
+ };
+type ReviewItem = 
+ record {
+   chosen: opt OptionKey;
+   correctOption: opt OptionKey;
+   explanation: text;
+   options: vec QuestionOption;
+   points: nat;
+   questionId: QuestionId;
+   questionText: text;
+   subtest: Subtest;
+ };
+type Result__1 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type ResultSummary = 
+ record {
+   createdAt: Timestamp;
+   id: ResultId;
+   passed: bool;
+   tiuPassed: bool;
+   tiuScore: nat;
+   tkpPassed: bool;
+   tkpScore: nat;
+   total: nat;
+   twkPassed: bool;
+   twkScore: nat;
+ };
+type ResultId = nat;
+type ResultDetail = 
+ record {
+   createdAt: Timestamp;
+   id: ResultId;
+   passed: bool;
+   review: vec ReviewItem;
+   tiuPassed: bool;
+   tiuScore: nat;
+   tkpPassed: bool;
+   tkpScore: nat;
+   total: nat;
+   twkPassed: bool;
+   twkScore: nat;
+ };
+type Result = 
+ record {
+   hasMore: bool;
+   rows: vec vec Cell;
+ };
+type QuestionOption = 
+ record {
+   key: OptionKey;
+   "text": text;
+   weight: opt nat;
+ };
+type QuestionId = nat;
+type Question = 
+ record {
+   correctOption: opt OptionKey;
+   explanation: text;
+   id: QuestionId;
+   options: vec QuestionOption;
+   subtest: Subtest;
+   "text": text;
+ };
+type OptionKey = 
+ variant {
+   a;
+   b;
+   c;
+   d;
+   e;
+ };
+type NoteTable = 
+ record {
+   headers: vec text;
+   rows: vec vec text;
+ };
+type NoteSection = 
+ record {
+   blocks: vec NoteBlock;
+   heading: text;
+ };
+type NoteBlock = 
+ variant {
+   bullets: vec text;
+   paragraph: text;
+   table: NoteTable;
+ };
+type LembarSummary = 
+ record {
+   bab: opt text;
+   number: nat;
+   section: CheatsheetSection;
+   title: text;
+ };
+type Lembar = 
+ record {
+   bab: opt text;
+   cues: vec Cue;
+   notes: vec NoteSection;
+   number: nat;
+   section: CheatsheetSection;
+   summary: text;
+   title: text;
+ };
+type Error = 
+ variant {
+   AmbiguousAttribute: record {
+                         field: text;
+                         sources: vec text;
+                       };
+   FrontendOriginMismatch: record {
+                             expected: vec text;
+                             got: text;
+                           };
+   FrontendOriginsNotConfigured;
+   MalformedCandid;
+   MissingField: text;
+   MixedSsoSources: record {
+                      otherKeys: vec text;
+                      ssoKeys: vec text;
+                    };
+   NoAttributes;
+   Stale: record {ageNs: nat;};
+   UnknownNonce;
+   UntrustedSsoSource: record {domain: text;};
+ };
+type Cue = 
+ record {
+   answer: text;
+   question: text;
+ };
+type CheatsheetSection = 
+ variant {
+   kompilasi;
+   tiu;
+   tkp;
+   twk;
+ };
+type Cell = 
+ record {
+   name: text;
+   value: Value;
+ };
+type Answer = 
+ record {
+   chosen: opt OptionKey;
+   questionId: QuestionId;
+ };
+service : {
+  _initialize_access_control: () -> ();
+  _internet_identity_sign_in_finish: () -> (Result__1);
+  _internet_identity_sign_in_start: () -> (blob);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  execute: (qJson: text) -> (Result) query;
+  getApiDoc: () -> (text) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getLembar: (number: nat) -> (opt Lembar) query;
+  getMyResult: (id: ResultId) -> (opt ResultDetail) query;
+  getPracticeQuestions: (subtest: Subtest) -> (vec Question) query;
+  getTopic: (id: TopicId) -> (opt Topic) query;
+  getTryoutPackage: () -> (vec TryoutQuestion) query;
+  isCallerAdmin: () -> (bool) query;
+  listLembar: (section: opt CheatsheetSection) -> (vec LembarSummary) query;
+  listMyResults: () -> (vec ResultSummary) query;
+  listTopics: (subtest: opt Subtest) -> (vec TopicSummary) query;
+  schema: () -> (text) query;
+  scoreTryout: (answers: vec Answer) -> (ScoreResult) query;
+  submitTryout: (answers: vec Answer) -> (ResultId);
+}

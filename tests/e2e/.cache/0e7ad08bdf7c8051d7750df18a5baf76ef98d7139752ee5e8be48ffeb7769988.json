@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:47:02.708Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Buka halaman Materi\"",
+        "target": {
+          "role": "link",
+          "name": "Buka halaman Materi"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "lembar-not-found.e2e.ts::lembar-not-found",
+      "targetId": "web",
+      "instructionDigest": "ce98229c73c2b8b85ac6fce07782fcb2c664dc9dfcf49d16c46a596fdb12999c",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I pressed the \"Buka halaman Materi\" link, and the app went to /materi. That page shows the \"Materi SKD\" heading, the TWK, TIU and TKP tabs, and the Cheatsheet list of Lembar 01–25.",
+    "startPath": "/materi/lembar/99",
+    "endPath": "/materi",
+    "endAnchors": [
+      {
+        "text": "Kisi-kisi SKD CPNS 2026"
+      },
+      {
+        "role": "heading",
+        "name": "Materi SKD"
+      },
+      {
+        "text": "Ringkasan materi per subtes sesuai kisi-kisi terbaru. Pilih topik untuk membaca penjelasan lengkap, atau buka lembar cheatsheet untuk mengulang poin penting dengan cepat."
+      },
+      {
+        "role": "tab",
+        "name": "Hafalan Kilat"
+      },
+      {
+        "role": "heading",
+        "name": "Tes Wawasan Kebangsaan (TWK)"
+      },
+      {
+        "text": "Nasionalisme, integritas, bela negara, pilar negara, dan bahasa Indonesia. 30 soal · passing grade 65"
+      },
+      {
+        "text": "TWK"
+      },
+      {
+        "role": "heading",
+        "name": "Pancasila sebagai Dasar Negara"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "Lembar tidak ditemukan"
+      },
+      {
+        "text": "Nomor lembar ini tidak tersedia di Cheatsheet SKD. Pilih lembar lain dari halaman Materi."
+      },
+      {
+        "role": "link",
+        "name": "Buka halaman Materi"
+      }
+    ],
+    "endWaitMs": 12987,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

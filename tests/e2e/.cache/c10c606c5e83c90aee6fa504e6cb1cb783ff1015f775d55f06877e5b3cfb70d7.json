@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:07:50.716Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Ragu-ragu\"",
+        "target": {
+          "role": "button",
+          "name": "Ragu-ragu"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tryout-and-history.e2e.ts::tryout-and-history",
+      "targetId": "web",
+      "instructionDigest": "861a5f879886ed575d8ee57b57d736e9c114b997d20e03299b6c509219961081",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "Pressed Ragu-ragu on question 1. The button now shows as pressed, and the header changed from \"Terjawab 1/110 · Ragu 0\" to \"Terjawab 1/110 · Ragu 1\".",
+    "startPath": "/tryout",
+    "endPath": "/tryout",
+    "endAnchors": [
+      {
+        "text": "Terjawab 1/110 · Ragu 1"
+      },
+      {
+        "role": "button",
+        "name": "Ragu-ragu",
+        "states": [
+          "pressed"
+        ]
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Terjawab 1/110 · Ragu 0"
+      },
+      {
+        "role": "button",
+        "name": "Ragu-ragu"
+      }
+    ],
+    "endWaitMs": 12984,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

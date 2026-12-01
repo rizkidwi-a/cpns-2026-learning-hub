@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "tryout-and-history",
+    "kind": "interactive",
+    "goal": "Take a tryout while signed in, see the scored result and find it in history after a reload",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open Tryout in the navigation",
+      "Press Mulai Tryout",
+      "Pick option A for question 1",
+      "Press Ragu-ragu",
+      "Press Selesai and confirm",
+      "Open Riwayat in the navigation",
+      "Reload the page",
+      "Open Riwayat in the navigation"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Riwayat"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Mulai Tryout"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "110"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Ragu-ragu"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Selesai"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "Selesai"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Tidak Lulus"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "166"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Pembahasan"
+      },
+      {
+        "afterStep": 6,
+        "expectText": "Tidak Lulus"
+      },
+      {
+        "afterStep": 7,
+        "expectText": "Riwayat"
+      },
+      {
+        "afterStep": 8,
+        "expectText": "Tidak Lulus"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "practice-feedback",
+    "kind": "interactive",
+    "goal": "Practice a TWK question and see the answer feedback and explanation",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Open Latihan in the navigation",
+      "Choose the TWK subtest",
+      "Pick option A for the first question"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "TKP"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "TWK"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Pembahasan"
+      }
+    ]
+  }
+}

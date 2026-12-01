@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:06:29.873Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Materi\"",
+        "target": {
+          "role": "link",
+          "name": "Materi"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "materi-and-home.e2e.ts::materi-and-home",
+      "targetId": "web",
+      "instructionDigest": "e22d5211195527004ab46be1aad4aaee3aa0267ecc1507e4d40803acf6ab37a6",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "Opened the Materi page (/materi) from the navigation. It shows the \"Materi SKD\" heading with the TWK tab selected. The topics are listed, including \"Pancasila sebagai Dasar Negara\", which links to /materi/1.",
+    "startPath": "/",
+    "endPath": "/materi",
+    "endAnchors": [
+      {
+        "text": "Kisi-kisi SKD CPNS 2026"
+      },
+      {
+        "role": "heading",
+        "name": "Materi SKD"
+      },
+      {
+        "text": "Ringkasan materi per subtes sesuai kisi-kisi terbaru. Pilih topik untuk membaca penjelasan lengkap beserta tips mengerjakan soal."
+      },
+      {
+        "role": "heading",
+        "name": "Tes Wawasan Kebangsaan (TWK)"
+      },
+      {
+        "text": "Nasionalisme, integritas, bela negara, pilar negara, dan bahasa Indonesia. 30 soal · passing grade 65"
+      },
+      {
+        "role": "heading",
+        "name": "Pancasila sebagai Dasar Negara"
+      },
+      {
+        "text": "Sejarah perumusan, makna tiap sila, dan pengamalan Pancasila dalam kehidupan sehari-hari."
+      },
+      {
+        "text": "Pelajari materi"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Persiapan SKD CPNS 2026"
+      },
+      {
+        "role": "heading",
+        "name": "Latihan SKD seperti ujian sungguhan"
+      },
+      {
+        "text": "Pahami struktur Seleksi Kompetensi Dasar, pelajari kisi-kisi tiap subtes, lalu uji diri dengan tryout CAT 110 soal lengkap dengan perhitungan passing grade."
+      },
+      {
+        "role": "link",
+        "name": "Mulai Tryout Sekarang"
+      },
+      {
+        "role": "link",
+        "name": "Pelajari Materi"
+      },
+      {
+        "role": "listitem",
+        "name": "Struktur 110 soal · 100 menit sesuai format CAT BKN"
+      },
+      {
+        "role": "listitem",
+        "name": "Penilaian otomatis dan status lulus ambang batas"
+      },
+      {
+        "text": "Struktur SKD CPNS 2026"
+      }
+    ],
+    "endWaitMs": 12753,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

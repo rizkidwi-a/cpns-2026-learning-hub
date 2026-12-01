@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "materi-and-home",
+    "kind": "interactive",
+    "goal": "Browse study topics, read one topic and see the SKD overview on the home page",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Open Materi in the navigation",
+      "Open the Pancasila topic",
+      "Open Beranda in the navigation"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "TWK"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "Pancasila"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Pancasila"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Tips"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "166"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Tryout"
+      }
+    ]
+  }
+}

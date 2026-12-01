@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:46:29.065Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap tab \"TWK 4\"",
+        "target": {
+          "role": "tab",
+          "name": "TWK 4",
+          "text": "TWK"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "materi-cheatsheet-tabs.e2e.ts::materi-cheatsheet-tabs",
+      "targetId": "web",
+      "instructionDigest": "531fda85c7631999ac371d05248086d273ddc737f09086b9045f68e51fbff6a1",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I opened the TWK tab: it is now selected and the path is /materi?tab=twk. Its panel shows 4 topics and the Cheatsheet section with sheets 01–25 (Lembar 01–25).",
+    "startPath": "/materi?tab=tkp",
+    "endPath": "/materi?tab=twk",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "Tes Wawasan Kebangsaan (TWK)"
+      },
+      {
+        "text": "Nasionalisme, integritas, bela negara, pilar negara, dan bahasa Indonesia. 30 soal · passing grade 65"
+      },
+      {
+        "text": "TWK"
+      },
+      {
+        "role": "heading",
+        "name": "Pancasila sebagai Dasar Negara"
+      },
+      {
+        "text": "Sejarah perumusan, makna tiap sila, dan pengamalan Pancasila dalam kehidupan sehari-hari."
+      },
+      {
+        "role": "heading",
+        "name": "UUD Negara Republik Indonesia Tahun 1945"
+      },
+      {
+        "text": "Struktur UUD 1945, empat kali amandemen, lembaga negara, serta pasal-pasal yang sering diujikan."
+      },
+      {
+        "role": "heading",
+        "name": "Negara Kesatuan Republik Indonesia (NKRI)"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "Tes Karakteristik Pribadi (TKP)"
+      },
+      {
+        "text": "Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, dan anti radikalisme. 45 soal · passing grade 166"
+      },
+      {
+        "role": "heading",
+        "name": "Pelayanan Publik"
+      },
+      {
+        "text": "Sikap ASN dalam melayani masyarakat: ramah, cepat, adil, dan sesuai prosedur."
+      },
+      {
+        "role": "heading",
+        "name": "Profesionalisme dan Integritas Kerja"
+      },
+      {
+        "text": "Tanggung jawab, disiplin, pengendalian diri, dan semangat berprestasi dalam bekerja."
+      },
+      {
+        "role": "heading",
+        "name": "Jejaring Kerja dan Sosial Budaya"
+      },
+      {
+        "text": "Kerja sama tim, membangun relasi, toleransi, dan adaptasi di lingkungan beragam."
+      }
+    ],
+    "endWaitMs": 12929,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

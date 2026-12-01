@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:07:50.713Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Tryout\"",
+        "target": {
+          "role": "link",
+          "name": "Tryout"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tryout-and-history.e2e.ts::tryout-and-history",
+      "targetId": "web",
+      "instructionDigest": "33cec82ec1c78f19b7a5711cc5c073b7498d0257bb35578519e957a4a984a2ff",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I tapped Tryout in the main navigation and the app opened /tryout. The page shows the heading \"Tryout SKD CPNS 2026\" and a \"Mulai Tryout\" button, which I did not press.",
+    "startPath": "/",
+    "endPath": "/tryout",
+    "endAnchors": [
+      {
+        "text": "Simulasi Ujian CAT"
+      },
+      {
+        "role": "heading",
+        "name": "Tryout SKD CPNS 2026"
+      },
+      {
+        "text": "Kerjakan paket lengkap seperti ujian sungguhan di gedung BKN. Siapkan waktu 100 menit tanpa gangguan."
+      },
+      {
+        "text": "30 soal · PG 65"
+      },
+      {
+        "text": "35 soal · PG 80"
+      },
+      {
+        "text": "45 soal · PG 166"
+      },
+      {
+        "role": "listitem",
+        "name": "110 soal: TWK 30, TIU 35, TKP 45 dalam satu sesi."
+      },
+      {
+        "role": "listitem",
+        "name": "Waktu 100 menit. Ujian berakhir otomatis saat waktu habis."
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Persiapan SKD CPNS 2026"
+      },
+      {
+        "role": "heading",
+        "name": "Latihan SKD seperti ujian sungguhan"
+      },
+      {
+        "text": "Pahami struktur Seleksi Kompetensi Dasar, pelajari kisi-kisi tiap subtes, lalu uji diri dengan tryout CAT 110 soal lengkap dengan perhitungan passing grade."
+      },
+      {
+        "role": "link",
+        "name": "Mulai Tryout Sekarang"
+      },
+      {
+        "role": "link",
+        "name": "Pelajari Materi"
+      },
+      {
+        "role": "listitem",
+        "name": "Struktur 110 soal · 100 menit sesuai format CAT BKN"
+      },
+      {
+        "role": "listitem",
+        "name": "Penilaian otomatis dan status lulus ambang batas"
+      },
+      {
+        "text": "Struktur SKD CPNS 2026"
+      }
+    ],
+    "endWaitMs": 12461,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

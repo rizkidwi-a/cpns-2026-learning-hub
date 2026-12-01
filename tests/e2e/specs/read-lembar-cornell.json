@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "read-lembar-cornell",
+    "kind": "interactive",
+    "goal": "Open Lembar 01 in Cornell layout, go back to the TWK tab, then open a sheet with a table",
+    "requirementIndexes": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "acceptanceCriteriaIndexes": [
+      3,
+      4,
+      5
+    ],
+    "startPath": "/materi?tab=twk",
+    "steps": [
+      "Open the Lembar 01 card in the Cheatsheet section",
+      "Press the back button to return to Materi",
+      "Open the Lembar 18 card in the Cheatsheet section"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Inti Lembar 01"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "Bhinneka Tunggal Ika"
+      },
+      {
+        "afterStep": 0,
+        "assert": "The sheet shows key questions with their answers and numbered note sections, with no clipped text"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Lembar 25"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Inti Lembar 18"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Pasal 7C"
+      },
+      {
+        "afterStep": 2,
+        "assert": "The notes contain a table with header and body rows that scrolls sideways on a narrow screen"
+      }
+    ]
+  }
+}

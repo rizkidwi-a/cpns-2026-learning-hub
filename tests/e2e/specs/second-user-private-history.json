@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "second-user-private-history",
+    "kind": "interactive",
+    "goal": "A second signed-in user sees an empty history, not the first user's results",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "persona": "second-user",
+    "steps": [
+      "Sign in",
+      "Open Riwayat in the navigation"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Riwayat"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Belum ada riwayat tryout"
+      }
+    ]
+  }
+}

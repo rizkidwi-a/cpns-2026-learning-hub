@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:46:55.642Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Lembar 18: Kekuasaan Presiden, Hak Prer…\" in \"Cheatsheet\"",
+        "target": {
+          "role": "link",
+          "name": "Lembar 18: Kekuasaan Presiden, Hak Prerogatif & Pasal Wajib Hafal",
+          "within": "Cheatsheet"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "read-lembar-cornell.e2e.ts::read-lembar-cornell",
+      "targetId": "web",
+      "instructionDigest": "27c09dd5d32fe0b0ca9be1a7c50a36581bf811724240b11f8ea64e95f02f35ed",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I opened the Lembar 18 card, and the app went to /materi/lembar/18. The sheet \"Kekuasaan Presiden, Hak Prerogatif & Pasal Wajib Hafal\" is showing, with its key questions, numbered note sections, a table, and the \"Inti Lembar 18\" summary. The \"Kembali ke Materi TWK\" back link is on the page.",
+    "startPath": "/materi?tab=twk",
+    "endPath": "/materi/lembar/18",
+    "endAnchors": [
+      {
+        "role": "link",
+        "name": "Kembali ke Materi TWK"
+      },
+      {
+        "text": "Kata Kunci / Pertanyaan"
+      },
+      {
+        "text": "Grasi/Rehabilitasi vs Amnesti/Abolisi?"
+      },
+      {
+        "text": "Grasi & Rehabilitasi: pertimbangan MA. Amnesti & Abolisi: pertimbangan DPR."
+      },
+      {
+        "text": "Jika Presiden & Wapres mangkat?"
+      },
+      {
+        "text": "Plt: Menlu, Mendagri, Menhan bersama-sama (maks. 30 hari sidang MPR)."
+      },
+      {
+        "text": "Kuorum ubah UUD (Pasal 37)?"
+      },
+      {
+        "text": "Usul 1/3; sidang hadir 2/3; putusan 50% + 1 seluruh anggota MPR."
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Kisi-kisi SKD CPNS 2026"
+      },
+      {
+        "role": "heading",
+        "name": "Materi SKD"
+      },
+      {
+        "text": "Ringkasan materi per subtes sesuai kisi-kisi terbaru. Pilih topik untuk membaca penjelasan lengkap, atau buka lembar cheatsheet untuk mengulang poin penting dengan cepat."
+      },
+      {
+        "role": "tab",
+        "name": "Hafalan Kilat"
+      },
+      {
+        "role": "heading",
+        "name": "Tes Wawasan Kebangsaan (TWK)"
+      },
+      {
+        "text": "Nasionalisme, integritas, bela negara, pilar negara, dan bahasa Indonesia. 30 soal · passing grade 65"
+      },
+      {
+        "role": "heading",
+        "name": "Pancasila sebagai Dasar Negara"
+      },
+      {
+        "text": "Sejarah perumusan, makna tiap sila, dan pengamalan Pancasila dalam kehidupan sehari-hari."
+      }
+    ],
+    "endWaitMs": 13221,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

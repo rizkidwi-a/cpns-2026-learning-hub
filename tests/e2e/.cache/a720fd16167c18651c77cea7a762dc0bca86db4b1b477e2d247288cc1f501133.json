@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:46:05.434Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Riwayat\"",
+        "target": {
+          "role": "link",
+          "name": "Riwayat"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tryout-and-history.e2e.ts::tryout-and-history",
+      "targetId": "web",
+      "instructionDigest": "5ebaab34c90bed0c0a05961a2152101832a42d5923175a3a2e01230219c30254",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I opened Riwayat from the navigation, and the app is now on /riwayat with the heading \"Riwayat Tryout\" and the note \"1 tryout tercatat · 0 lulus passing grade\". It lists one entry, \"Tryout SKD 1 Des 2026, 14.45\", with a total of 0 and the verdict Tidak Lulus, linking to /hasil/1.",
+    "startPath": "/hasil/1",
+    "endPath": "/riwayat",
+    "endAnchors": [
+      {
+        "text": "Riwayat Anda"
+      },
+      {
+        "role": "heading",
+        "name": "Riwayat Tryout"
+      },
+      {
+        "text": "1 tryout tercatat · 0 lulus passing grade"
+      },
+      {
+        "role": "link",
+        "name": "Mulai Tryout Baru"
+      },
+      {
+        "text": "Tryout SKD"
+      },
+      {
+        "text": "1 Des 2026, 14.45"
+      },
+      {
+        "text": "Total"
+      },
+      {
+        "text": "© 2026 SiapCPNS · Persiapan SKD CPNS 2026 (TWK, TIU, TKP)"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Hasil tersimpan · 1 Des 2026, 14.45"
+      },
+      {
+        "role": "heading",
+        "name": "Hasil Tryout SKD"
+      },
+      {
+        "text": "Total skor"
+      },
+      {
+        "text": "0 / 550"
+      },
+      {
+        "text": "Belum memenuhi seluruh ambang batas. Pelajari pembahasan di bawah dan coba lagi."
+      },
+      {
+        "role": "heading",
+        "name": "TWK"
+      },
+      {
+        "text": "Tes Wawasan Kebangsaan"
+      },
+      {
+        "text": "0 / 150"
+      }
+    ],
+    "endWaitMs": 10153,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

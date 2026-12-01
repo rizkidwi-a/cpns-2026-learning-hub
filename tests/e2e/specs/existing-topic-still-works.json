@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "existing-topic-still-works",
+    "kind": "interactive",
+    "goal": "Existing topic cards and topic pages still work",
+    "requirementIndexes": [
+      1
+    ],
+    "acceptanceCriteriaIndexes": [
+      7,
+      8
+    ],
+    "startPath": "/materi",
+    "steps": [
+      "Open the TWK tab",
+      "Open the Pancasila topic card"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Pancasila"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Tips menjawab soal"
+      }
+    ]
+  }
+}

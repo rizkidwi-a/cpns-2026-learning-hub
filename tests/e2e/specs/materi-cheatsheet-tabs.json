@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "materi-cheatsheet-tabs",
+    "kind": "interactive",
+    "goal": "Each Materi tab lists its cheatsheet sheets, including the new Hafalan Kilat tab",
+    "requirementIndexes": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      8
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1,
+      2
+    ],
+    "startPath": "/materi",
+    "steps": [
+      "Open the Hafalan Kilat tab",
+      "Open the TIU tab",
+      "Open the TKP tab",
+      "Open the TWK tab"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Lembar 47"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "Lembar 50"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Lembar 26"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Lembar 36"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Lembar 37"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Lembar 46"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Cheatsheet"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Lembar 01"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Lembar 25"
+      }
+    ]
+  }
+}

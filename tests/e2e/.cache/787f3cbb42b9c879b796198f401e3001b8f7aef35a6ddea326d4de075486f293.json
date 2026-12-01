@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:46:05.432Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Selesai\"",
+        "target": {
+          "role": "button",
+          "name": "Selesai"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"Ya, Selesai\"",
+        "target": {
+          "role": "button",
+          "name": "Ya, Selesai"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tryout-and-history.e2e.ts::tryout-and-history",
+      "targetId": "web",
+      "instructionDigest": "0583948bbbea1d62393509ea150debb45bca92dce4a90f2a4e9fe12cc153565c",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I pressed Selesai and confirmed with \"Ya, Selesai\", and the tryout was submitted. The app opened /hasil/1 with the heading \"Hasil Tryout SKD\" and the note \"Hasil tersimpan\". It shows a total score of 0 / 550 and the verdict \"Tidak Lulus\".",
+    "startPath": "/tryout",
+    "endPath": "/hasil/1",
+    "endAnchors": [
+      {
+        "text": "Hasil tersimpan · 1 Des 2026, 14.45"
+      },
+      {
+        "role": "heading",
+        "name": "Hasil Tryout SKD"
+      },
+      {
+        "text": "Total skor"
+      },
+      {
+        "text": "0 / 550"
+      },
+      {
+        "text": "Tidak Lulus"
+      },
+      {
+        "text": "Belum memenuhi seluruh ambang batas. Pelajari pembahasan di bawah dan coba lagi."
+      },
+      {
+        "role": "heading",
+        "name": "TWK"
+      },
+      {
+        "text": "Tes Wawasan Kebangsaan"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Simulasi CAT SKD"
+      },
+      {
+        "text": "Terjawab 1/110 · Ragu 1"
+      },
+      {
+        "role": "button",
+        "name": "Selesai"
+      },
+      {
+        "role": "button",
+        "name": "Sebelumnya"
+      },
+      {
+        "role": "button",
+        "name": "Ragu-ragu",
+        "states": [
+          "pressed"
+        ]
+      },
+      {
+        "role": "button",
+        "name": "Berikutnya"
+      },
+      {
+        "text": "Nomor Soal"
+      },
+      {
+        "role": "button",
+        "name": "Soal 1",
+        "text": "1"
+      }
+    ],
+    "endWaitMs": 11836,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

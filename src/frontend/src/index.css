@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", sans-serif;
+    --font-body: "Plus Jakarta Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.5rem;
+
+    /* Lembar Jawaban: warm paper, ink-green, marigold highlighter */
+    --background: 0.975 0.008 85;
+    --foreground: 0.2 0.025 170;
+    --card: 0.995 0.003 85;
+    --card-foreground: 0.2 0.025 170;
+    --popover: 0.995 0.003 85;
+    --popover-foreground: 0.2 0.025 170;
+
+    --primary: 0.42 0.085 168;
+    --primary-foreground: 0.98 0.01 120;
+
+    --secondary: 0.94 0.018 160;
+    --secondary-foreground: 0.3 0.06 168;
+    --muted: 0.945 0.01 85;
+    --muted-foreground: 0.47 0.02 170;
+
+    --accent: 0.8 0.15 78;
+    --accent-foreground: 0.24 0.05 60;
+
+    --destructive: 0.55 0.2 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --success: 0.55 0.13 150;
+    --success-foreground: 0.98 0.01 150;
+    --warning: 0.8 0.15 78;
+    --warning-foreground: 0.24 0.05 60;
+
+    --border: 0.89 0.012 85;
+    --input: 0.86 0.014 85;
+    --ring: 0.42 0.085 168;
+
+    /* chart-1 TWK, chart-2 TIU, chart-3 TKP, chart-4 Hafalan Kilat */
+    --chart-1: 0.48 0.09 168;
+    --chart-2: 0.5 0.09 250;
+    --chart-3: 0.6 0.14 45;
+    --chart-4: 0.72 0.15 72;
+    --chart-5: 0.55 0.03 170;
+
+    --sidebar: 0.99 0.004 85;
+    --sidebar-foreground: 0.2 0.025 170;
+    --sidebar-primary: 0.42 0.085 168;
+    --sidebar-primary-foreground: 0.98 0.01 120;
+    --sidebar-accent: 0.94 0.018 160;
+    --sidebar-accent-foreground: 0.3 0.06 168;
+    --sidebar-border: 0.89 0.012 85;
+    --sidebar-ring: 0.42 0.085 168;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.42 0.085 168),
+      oklch(0.36 0.07 185)
+    );
+    --gradient-subtle: linear-gradient(
+      180deg,
+      oklch(0.995 0.003 85),
+      oklch(0.96 0.012 120)
+    );
+  }
+
+  .dark {
+    --background: 0.17 0.015 175;
+    --foreground: 0.94 0.01 90;
+    --card: 0.21 0.018 175;
+    --card-foreground: 0.94 0.01 90;
+    --popover: 0.24 0.02 175;
+    --popover-foreground: 0.94 0.01 90;
+
+    --primary: 0.74 0.11 165;
+    --primary-foreground: 0.17 0.03 175;
+
+    --secondary: 0.26 0.025 170;
+    --secondary-foreground: 0.88 0.03 160;
+    --muted: 0.25 0.018 175;
+    --muted-foreground: 0.68 0.02 160;
+
+    --accent: 0.8 0.14 78;
+    --accent-foreground: 0.2 0.04 60;
+
+    --destructive: 0.66 0.18 25;
+    --destructive-foreground: 0.15 0.02 25;
+
+    --success: 0.72 0.14 150;
+    --success-foreground: 0.16 0.03 150;
+    --warning: 0.8 0.14 78;
+    --warning-foreground: 0.2 0.04 60;
+
+    --border: 0.31 0.02 175;
+    --input: 0.33 0.02 175;
+    --ring: 0.74 0.11 165;
+
+    --chart-1: 0.72 0.11 165;
+    --chart-2: 0.7 0.1 250;
+    --chart-3: 0.72 0.13 45;
+    --chart-4: 0.8 0.14 78;
+    --chart-5: 0.65 0.03 170;
+
+    --sidebar: 0.2 0.018 175;
+    --sidebar-foreground: 0.94 0.01 90;
+    --sidebar-primary: 0.74 0.11 165;
+    --sidebar-primary-foreground: 0.17 0.03 175;
+    --sidebar-accent: 0.26 0.025 170;
+    --sidebar-accent-foreground: 0.88 0.03 160;
+    --sidebar-border: 0.31 0.02 175;
+    --sidebar-ring: 0.74 0.11 165;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.74 0.11 165),
+      oklch(0.66 0.1 185)
+    );
+    --gradient-subtle: linear-gradient(
+      180deg,
+      oklch(0.21 0.018 175),
+      oklch(0.17 0.015 175)
+    );
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-subtle {
+    background-image: var(--gradient-subtle);
+  }
+
+  /* Answer-sheet dot grid texture for hero/section backdrops */
+  .bg-sheet-dots {
+    background-image: radial-gradient(
+      oklch(var(--foreground) / 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+  }
+
+  /* Marigold highlighter stroke behind a key word */
+  .highlight-mark {
+    background-image: linear-gradient(
+      transparent 58%,
+      oklch(var(--accent) / 0.55) 58%,
+      oklch(var(--accent) / 0.55) 92%,
+      transparent 92%
+    );
+    padding: 0 0.1em;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* CAT question-number cell states */
+  .cat-cell {
+    @apply flex h-10 w-10 items-center justify-center rounded-sm border border-input bg-card font-mono text-sm font-semibold text-foreground transition-smooth;
+  }
+  .cat-cell-answered {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+  .cat-cell-doubt {
+    @apply border-warning bg-warning text-warning-foreground;
+  }
+  .cat-cell-current {
+    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* ---- Cheatsheet Lembar (Cornell) ---- */
+  /* Big mono Lembar number on cards/headers */
+  .lembar-num {
+    @apply font-mono font-bold tabular-nums leading-none tracking-tight;
+  }
+
+  /* Cornell sheet: cue column left (md+), notes right; stacks on mobile */
+  .cornell-sheet {
+    @apply grid overflow-hidden rounded-lg border border-border bg-card shadow-card md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)];
+  }
+  .cornell-cue {
+    @apply border-b-[3px] border-primary bg-secondary/60 p-5 md:border-b-0 md:border-r-[3px] md:p-6;
+  }
+  .cornell-cue-q {
+    @apply font-display text-base font-semibold leading-snug text-foreground;
+  }
+  .cornell-cue-a {
+    @apply mt-1 text-sm leading-relaxed text-muted-foreground;
+  }
+  .cornell-notes {
+    @apply min-w-0 p-5 md:p-8;
+  }
+
+  /* Numbered note section marker */
+  .note-index {
+    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-xs font-bold text-primary-foreground;
+  }
+
+  /* "Inti Lembar NN" summary callout: marigold ruled paper */
+  .inti-callout {
+    @apply rounded-lg border border-accent/50 border-l-[6px] border-l-accent p-5 md:p-6;
+    background-color: oklch(var(--accent) / 0.12);
+    background-image: repeating-linear-gradient(
+      transparent 0,
+      transparent 1.7rem,
+      oklch(var(--accent) / 0.22) 1.7rem,
+      oklch(var(--accent) / 0.22) calc(1.7rem + 1px)
+    );
+  }
+
+  /* Note tables: wrapper scrolls horizontally on phones */
+  .lembar-table-wrap {
+    @apply -mx-1 my-4 overflow-x-auto rounded-md border border-border;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lembar-table {
+    @apply w-full min-w-[32rem] border-collapse text-sm;
+  }
+  .lembar-table th {
+    @apply whitespace-nowrap bg-primary px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-primary-foreground;
+  }
+  .lembar-table td {
+    @apply border-t border-border px-3 py-2 align-top leading-relaxed;
+  }
+  .lembar-table tbody tr:nth-child(even) td {
+    @apply bg-muted/50;
+  }
+}

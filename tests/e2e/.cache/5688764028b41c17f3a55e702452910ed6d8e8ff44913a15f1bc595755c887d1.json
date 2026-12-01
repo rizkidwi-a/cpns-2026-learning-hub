@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:46:29.061Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap tab \"Hafalan Kilat\"",
+        "target": {
+          "role": "tab",
+          "name": "Hafalan Kilat"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "materi-cheatsheet-tabs.e2e.ts::materi-cheatsheet-tabs",
+      "targetId": "web",
+      "instructionDigest": "89ba6b4260acb15151663f14059d4eb5603aec61f6806b7433eb2e356e0e68f3",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "The Hafalan Kilat tab is open and selected, and the path is now /materi?tab=hafalan. Its panel shows the Cheatsheet section with sheets 47–50 (Lembar 47–50).",
+    "startPath": "/materi",
+    "endPath": "/materi?tab=hafalan",
+    "endAnchors": [
+      {
+        "role": "tab",
+        "name": "Hafalan Kilat",
+        "states": [
+          "selected"
+        ]
+      },
+      {
+        "role": "heading",
+        "name": "Hafalan Kilat"
+      },
+      {
+        "text": "Kompilasi angka, tanggal, dan rumus penting dari seluruh subtes untuk dihafal menjelang hari ujian."
+      },
+      {
+        "text": "Lembar 47–50"
+      },
+      {
+        "text": "Lembar 47"
+      },
+      {
+        "text": "· Hafalan Kilat"
+      },
+      {
+        "role": "heading",
+        "name": "Garis Waktu Sejarah & Konstitusi (Abad 14 – 1950)"
+      },
+      {
+        "text": "Kompilasi Hafalan Kilat 1"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "tab",
+        "name": "Hafalan Kilat"
+      },
+      {
+        "role": "heading",
+        "name": "Tes Wawasan Kebangsaan (TWK)"
+      },
+      {
+        "text": "Nasionalisme, integritas, bela negara, pilar negara, dan bahasa Indonesia. 30 soal · passing grade 65"
+      },
+      {
+        "role": "heading",
+        "name": "Pancasila sebagai Dasar Negara"
+      },
+      {
+        "text": "Sejarah perumusan, makna tiap sila, dan pengamalan Pancasila dalam kehidupan sehari-hari."
+      },
+      {
+        "text": "Pelajari materi"
+      },
+      {
+        "role": "heading",
+        "name": "UUD Negara Republik Indonesia Tahun 1945"
+      },
+      {
+        "text": "Struktur UUD 1945, empat kali amandemen, lembaga negara, serta pasal-pasal yang sering diujikan."
+      }
+    ],
+    "endWaitMs": 12660,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

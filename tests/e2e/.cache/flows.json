@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "flows": {
+    "existing-topic-still-works": {
+      "flowId": "existing-topic-still-works",
+      "specDigest": "fadf7dfe7c2bc76dfacba27a29045a37cd09b281c8e8adb17fbd214dc096e51d",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T14:47:17.837Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "aa430fbb69c981bc471d7c8024694324cbe7e79414973b23cf3371c3a63973e6.json"
+      ],
+      "noChangeSteps": [
+        0
+      ],
+      "ranAfter": [
+        "lembar-not-found",
+        "materi-cheatsheet-tabs",
+        "read-lembar-cornell"
+      ],
+      "ranWith": [
+        "lembar-not-found",
+        "materi-cheatsheet-tabs",
+        "read-lembar-cornell"
+      ],
+      "readOnly": true
+    },
+    "lembar-not-found": {
+      "flowId": "lembar-not-found",
+      "specDigest": "a788eac6d47e750ef7145c4046edd7a152ec9602f7cf804c7aa353a4ae51455c",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T14:47:17.837Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "0e7ad08bdf7c8051d7750df18a5baf76ef98d7139752ee5e8be48ffeb7769988.json"
+      ],
+      "ranAfter": [
+        "materi-cheatsheet-tabs",
+        "read-lembar-cornell"
+      ],
+      "ranWith": [
+        "materi-cheatsheet-tabs",
+        "read-lembar-cornell"
+      ],
+      "readOnly": true
+    },
+    "materi-and-home": {
+      "flowId": "materi-and-home",
+      "specDigest": "6737a159f43979c4ccaee4483656b4716ed08959b34047aa9d0f73ca30d7c72b",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T14:08:23.649Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "740aadfeaad7a302d8115c04edb518ea8b5859ca3f4f200b73e7937d846beff6.json",
+        "5c395861f07e141fd47020770f8cd7ae25eb9b54b5d44bc6b9772df8b792b7a7.json",
+        "afe9457a2078684a1cc6e8357687e120c24a6b2b4b8093f4b28ebd346988c474.json"
+      ],
+      "ranAfter": [],
+      "ranWith": [],
+      "passedTree": "08bfc22f15ab27cb95666c6361b4d800b7715609",
+      "visitedPaths": [
+        "/",
+        "/materi"
+      ],
+      "readOnly": true
+    },
+    "materi-cheatsheet-tabs": {
+      "flowId": "materi-cheatsheet-tabs",
+      "specDigest": "4e56567344c959a127bd7bf97b39361aeff7816401ba7902f4f7e18f62e2474d",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T14:47:17.830Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "5688764028b41c17f3a55e702452910ed6d8e8ff44913a15f1bc595755c887d1.json",
+        "9753739aafc026c8313fac69d29d3fc5b975000cacd909fc31f26529152f77f5.json",
+        "308638865e58c1a88f245d1af45711058e1206dfedd9ea86d5daa7a8635dcece.json",
+        "708bf046ea469fb538beb30f8eeb5e177feb3db892de1caf60a930634a8868b9.json"
+      ],
+      "ranAfter": [],
+      "ranWith": [],
+      "readOnly": true
+    },
+    "practice-feedback": {
+      "flowId": "practice-feedback",
+      "specDigest": "45ccd9f39e87c422818bebe3747808833baa49edcf50446e104ae2c08abaeea5",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T14:08:23.649Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "429e8150284da35e493bf837fd8ecd13e2c0100d5cb6ffb16c7c52d5c4848aa0.json",
+        "2ad90be52da243e46ae698abc8bd5697525d07a8dc92770a7975ac2ad14ae066.json"
+      ],
+      "noChangeSteps": [
+        1
+      ],
+      "ranAfter": [
+        "materi-and-home"
+      ],
+      "ranWith": [
+        "materi-and-home"
+      ],
+      "passedTree": "08bfc22f15ab27cb95666c6361b4d800b7715609",
+      "visitedPaths": [
+        "/",
+        "/latihan"
+      ],
+      "readOnly": true
+    },
+    "read-lembar-cornell": {
+      "flowId": "read-lembar-cornell",
+      "specDigest": "427f75fab74dcb06fe77d6f169724f3fe9278a3e3ccf395a628b0aa2e028e3a6",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T14:47:17.831Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "d0e3fe956ae0ca36695f4832e5eed8a55a1d3c486bc49971e2980de563862cf1.json",
+        "acc7980dd7d68c60eececbcd6aba578f223862bcf4c608aff7cf416e2f44ea0f.json",
+        "8cdaa45b16e109387c6a8ea5cf902e61f751af18540ff9546b39190dc977d3c4.json"
+      ],
+      "ranAfter": [
+        "materi-cheatsheet-tabs"
+      ],
+      "ranWith": [
+        "materi-cheatsheet-tabs"
+      ],
+      "readOnly": true
+    },
+    "second-user-private-history": {
+      "flowId": "second-user-private-history",
+      "specDigest": "6995e9702fe2922d2b965c28fc80f18416f481eb87920af3925bcc5fd7ca5837",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T14:08:23.659Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "b86f80310012e2a5c33ade9513367d6d770496d421f58c8360ae62bf4f443791.json",
+        "e12b978e52432b6ff9018fde708da93288d0df3c1c9a7c3cf126c5859231c477.json"
+      ],
+      "ranAfter": [
+        "materi-and-home",
+        "practice-feedback",
+        "tryout-and-history"
+      ],
+      "ranWith": [
+        "materi-and-home",
+        "practice-feedback",
+        "tryout-and-history"
+      ],
+      "passedTree": "08bfc22f15ab27cb95666c6361b4d800b7715609",
+      "visitedPaths": [
+        "/",
+        "/riwayat"
+      ]
+    },
+    "tryout-and-history": {
+      "flowId": "tryout-and-history",
+      "specDigest": "31533b65fe1ec470385baeb68183f7881809375aae630f0dd51993b4b6fe10ca",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T14:47:17.830Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "aea72c61ba65678efa29da8dda6f868dfde34097289c4f6acfe275a2bd8d2d69.json",
+        "acee1bff128843aab55bb6ea42a4ca5d70b3d89676ee43af850196aff1bc7137.json",
+        "59aef8358b3761a39ca3384dd1d485cfbdfe7be5ae5f63a5ad0e0ebc1dd3194c.json",
+        "b25e226bd5e31505b3144b1b7a183d99e8c730e99b629b2ba18a36dec3961bbc.json",
+        "c10c606c5e83c90aee6fa504e6cb1cb783ff1015f775d55f06877e5b3cfb70d7.json",
+        "787f3cbb42b9c879b796198f401e3001b8f7aef35a6ddea326d4de075486f293.json",
+        "a720fd16167c18651c77cea7a762dc0bca86db4b1b477e2d247288cc1f501133.json"
+      ],
+      "noChangeSteps": [
+        8
+      ],
+      "ranAfter": [
+        "materi-and-home",
+        "practice-feedback"
+      ],
+      "ranWith": [
+        "materi-and-home",
+        "practice-feedback"
+      ]
+    }
+  }
+}

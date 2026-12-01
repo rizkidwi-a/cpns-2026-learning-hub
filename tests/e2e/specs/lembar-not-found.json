@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "lembar-not-found",
+    "kind": "interactive",
+    "goal": "A sheet number that does not exist shows a not-found message with a way back",
+    "requirementIndexes": [
+      6,
+      7,
+      8
+    ],
+    "acceptanceCriteriaIndexes": [
+      6
+    ],
+    "startPath": "/materi/lembar/99",
+    "steps": [
+      "Reload the page",
+      "Press the link back to Materi"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "tidak ditemukan"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Hafalan Kilat"
+      }
+    ]
+  }
+}

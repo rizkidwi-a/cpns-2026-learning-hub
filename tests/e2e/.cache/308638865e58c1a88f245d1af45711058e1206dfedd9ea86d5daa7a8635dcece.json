@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T14:46:29.064Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap tab \"TKP 4\"",
+        "target": {
+          "role": "tab",
+          "name": "TKP 4",
+          "text": "TKP"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "materi-cheatsheet-tabs.e2e.ts::materi-cheatsheet-tabs",
+      "targetId": "web",
+      "instructionDigest": "f9040fa8cb937d2493a4a0b8823f59cc1d4fd353f395e63f3a9e399955070ae0",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "The TKP tab is open and selected, and the path is now /materi?tab=tkp. Its panel shows 4 topics and the Cheatsheet section with sheets 37–46 (Lembar 37–46).",
+    "startPath": "/materi?tab=tiu",
+    "endPath": "/materi?tab=tkp",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "Tes Karakteristik Pribadi (TKP)"
+      },
+      {
+        "text": "Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, dan anti radikalisme. 45 soal · passing grade 166"
+      },
+      {
+        "text": "TKP"
+      },
+      {
+        "role": "heading",
+        "name": "Pelayanan Publik"
+      },
+      {
+        "text": "Sikap ASN dalam melayani masyarakat: ramah, cepat, adil, dan sesuai prosedur."
+      },
+      {
+        "role": "heading",
+        "name": "Profesionalisme dan Integritas Kerja"
+      },
+      {
+        "text": "Tanggung jawab, disiplin, pengendalian diri, dan semangat berprestasi dalam bekerja."
+      },
+      {
+        "role": "heading",
+        "name": "Jejaring Kerja dan Sosial Budaya"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "Tes Inteligensia Umum (TIU)"
+      },
+      {
+        "text": "Kemampuan verbal, numerik, dan figural untuk penalaran logis dan analitis. 35 soal · passing grade 80"
+      },
+      {
+        "role": "heading",
+        "name": "Kemampuan Verbal"
+      },
+      {
+        "text": "Sinonim, antonim, analogi, dan penalaran logis (silogisme) untuk subtes TIU."
+      },
+      {
+        "role": "heading",
+        "name": "Kemampuan Numerik"
+      },
+      {
+        "text": "Deret angka, aritmetika dasar, perbandingan, persentase, dan soal cerita."
+      },
+      {
+        "role": "heading",
+        "name": "Kemampuan Figural"
+      },
+      {
+        "text": "Pola gambar, rotasi, serial huruf, dan penalaran ruang (spasial)."
+      }
+    ],
+    "endWaitMs": 12668,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
