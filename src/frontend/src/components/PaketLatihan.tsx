@@ -82,9 +82,16 @@ export function PaketLatihan({ paket }: { paket: Paket }) {
             Semua subtes dalam satu sesi. Pembahasan dibuka setelah selesai.
           </p>
           <Button asChild>
-            <Link to="/tryout/bab-59">Mulai Tryout Bab {paket.bab}</Link>
+            <Link to={paket.bab === 60 ? "/tryout/bab-60" : "/tryout/bab-59"}>
+              Mulai Tryout Bab {paket.bab}
+            </Link>
           </Button>
         </div>
+        {paket.bab === 60 && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            {paket.pengantar}
+          </p>
+        )}
       </section>
     );
   const items = paket.latihan.filter((q) => q.subtest === sub);

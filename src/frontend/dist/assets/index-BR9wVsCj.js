@@ -45432,13 +45432,13 @@ function StatePanel({ ocid, icon, title, children }) {
 		})
 	});
 }
-function TryoutLink({ label, bab = false }) {
+function TryoutLink({ label, bab }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 		asChild: true,
 		className: "rounded-md",
 		"data-ocid": "hasil.tryout_link",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
-			to: bab ? "/tryout/bab-59" : "/tryout",
+			to: bab === 60 ? "/tryout/bab-60" : bab === 59 ? "/tryout/bab-59" : "/tryout",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
 				className: "h-4 w-4",
 				"aria-hidden": "true"
@@ -45615,7 +45615,7 @@ function ResultView({ result, createdAt, saved }) {
 						className: "mt-6 flex flex-wrap gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TryoutLink, {
 							label: "Ulangi Tryout",
-							bab: !!result.paketLabel
+							bab: result.paketBab
 						}), isAuthenticated && !result.paketLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 							asChild: true,
 							variant: "outline",
@@ -55541,11 +55541,15 @@ function PaketLatihan({ paket }) {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						asChild: true,
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
-							to: "/tryout/bab-59",
+							to: paket.bab === 60 ? "/tryout/bab-60" : "/tryout/bab-59",
 							children: ["Mulai Tryout Bab ", paket.bab]
 						})
 					})
 				]
+			}),
+			paket.bab === 60 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-2 text-sm text-muted-foreground",
+				children: paket.pengantar
 			})
 		]
 	});
@@ -55657,7 +55661,7 @@ function PaketLatihan({ paket }) {
 		})
 	] });
 }
-var paket_default = {
+var paket_default$1 = {
 	bab: 59,
 	versi: "1.0.0",
 	judul: "Latihan Bab 59",
@@ -58510,10 +58514,2864 @@ var paket_default = {
 		}
 	]
 };
+var paket_default = {
+	bab: 60,
+	versi: "0.2.0",
+	judul: "Latihan Bab 60",
+	pengantar: "Pratinjau lokal: 110 soal orisinal. Bobot TKP adalah rubrik latihan, bukan rubrik resmi BKN.",
+	latihan: [
+		{
+			"id": "b60-001",
+			"topik_id": "twk.konflik-kepentingan",
+			"subtest": "twk",
+			"materi": "TWK · Integritas",
+			"ringkas": "Perhatikan siapa yang masih dapat memengaruhi penilaian.",
+			"soal": "Rani menyusun daftar pendek penerima hibah seni. Salah satu sanggar dipimpin kakaknya. Setelah Rani melaporkan hubungan itu, tindakan mana yang paling menjaga independensi penilaian?",
+			"opsi": [
+				"Tetap memberi nilai, tetapi tidak ikut membaca hasil akhir.",
+				"Menyerahkan penilaian kepada pengganti independen dan tidak ikut membahas sanggar itu.",
+				"Mengurangi nilai sanggar kakaknya agar tidak terlihat memihak.",
+				"Meminta kakaknya mengirim usulan melalui anggota sanggar lain.",
+				"Memberi nilai tanpa mencantumkan nama penilai."
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Pelaporan membuat hubungan keluarga diketahui. Penggantian penilai juga menghilangkan pengaruh Rani atas keputusan. Mengurangi nilai justru memperlakukan pemohon secara tidak adil."
+		},
+		{
+			"id": "b60-002",
+			"topik_id": "twk.ketahanan-informasi",
+			"subtest": "twk",
+			"materi": "TWK · Ketahanan informasi",
+			"ringkas": "Bedakan bukti yang dapat diperiksa dari banyaknya orang yang membagikan pesan.",
+			"soal": "Sebuah pesan suara mengatasnamakan kepala dinas dan menyebut loket bantuan sudah ditutup permanen. Petugas sudah memastikan loket tetap buka. Tindakan komunikasi mana yang paling membantu warga memeriksa kabar tersebut?",
+			"opsi": [
+				"Mengunggah nama warga yang pertama kali bertanya.",
+				"Meminta staf membalas pesan itu lewat akun tanpa identitas.",
+				"Menunggu sampai semua salinan rekaman hilang.",
+				"Mengumumkan jadwal melalui kanal resmi disertai kontak loket yang dapat dihubungi.",
+				"Menyebarkan ulang rekaman tanpa keterangan agar warga menilainya sendiri."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "Jadwal dan kontak resmi memberi warga fakta operasional sekaligus cara memeriksanya. Identitas penyebar maupun popularitas rekaman tidak membuktikan loket tutup."
+		},
+		{
+			"id": "b60-003",
+			"topik_id": "twk.pemberhentian-presiden",
+			"subtest": "twk",
+			"materi": "TWK · Pemberhentian presiden",
+			"ringkas": "Pisahkan pembuktian hukum, pengusulan, dan pengambilan keputusan.",
+			"soal": "Dalam simulasi sidang, DPR telah menyampaikan pendapat mengenai dugaan pelanggaran oleh Presiden. Siapa yang memeriksa dan memutus pendapat itu dari sisi hukum sebelum usul pemberhentian dapat diteruskan ke MPR?",
+			"opsi": [
+				"Komisi Yudisial",
+				"Mahkamah Konstitusi",
+				"Mahkamah Agung",
+				"BPK",
+				"DPD"
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Pasal 7B UUD 1945 menempatkan pemeriksaan pendapat DPR pada MK. Pemeriksaan hukum itu berbeda dari keputusan pemberhentian oleh MPR."
+		},
+		{
+			"id": "b60-004",
+			"topik_id": "twk.persatuan-dalam-kebinekaan",
+			"subtest": "twk",
+			"materi": "TWK · Persatuan dalam kebinekaan",
+			"ringkas": "Uji apakah semua pihak tetap dapat berpartisipasi.",
+			"soal": "Tiga kelompok pemuda mengajukan pertunjukan berbeda untuk hari jadi kecamatan. Anggaran hanya cukup untuk satu panggung. Aturan mana paling mendukung persatuan tanpa menghapus perbedaan?",
+			"opsi": [
+				"Menyerahkan seluruh giliran kepada pengusul pertama.",
+				"Menyepakati batas waktu penampilan bersama dan menyediakan giliran untuk ketiga kelompok.",
+				"Membagi panggung hanya kepada kelompok dengan sponsor terbesar.",
+				"Menghapus semua ungkapan budaya dari acara.",
+				"Mewajibkan semua kelompok meniru kesenian mayoritas."
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Aturan giliran mengatur sumber daya yang terbatas tanpa menjadikan identitas budaya sebagai syarat tampil."
+		},
+		{
+			"id": "b60-005",
+			"topik_id": "twk.menilai-tindakan-tanpa-stigma",
+			"subtest": "twk",
+			"materi": "TWK · Menilai tindakan tanpa stigma",
+			"ringkas": "Nilai tindakan berdasarkan bukti dan konteks, bukan identitas.",
+			"soal": "Seorang pegawai meminta rekannya menolak melayani pemohon dari kelompok tertentu. Apa dasar yang tepat untuk menilai kejadian ini?",
+			"opsi": [
+				"Kesamaan adat pegawai dengan pimpinan.",
+				"Asal daerah pegawai yang berbicara.",
+				"Isi ajakan dan dampaknya terhadap hak pemohon.",
+				"Pakaian yang dikenakan pegawai.",
+				"Jumlah pengikut media sosial pemohon."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Yang dapat diperiksa adalah ajakan diskriminatif dalam layanan. Identitas pribadi tidak membuktikan pelanggaran."
+		},
+		{
+			"id": "b60-006",
+			"topik_id": "twk.kalimat-efektif",
+			"subtest": "twk",
+			"materi": "TWK · Kalimat efektif",
+			"ringkas": "Periksa pelaku, tindakan, dan arti setelah kalimat diubah.",
+			"soal": "Pilih revisi yang hemat dan tetap mewajibkan tindakan oleh pemohon: “Para pemohon diwajibkan untuk melampirkan salinan kartu peserta.”",
+			"opsi": [
+				"Kartu peserta wajib diterbitkan pemohon.",
+				"Salinan kartu peserta dapat dilampirkan petugas.",
+				"Pemohon wajib melampirkan salinan kartu peserta.",
+				"Pemohon boleh melampirkan kartu peserta.",
+				"Pelampiran kartu peserta mungkin diperlukan."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Kata wajib mempertahankan kadar kewajiban; subjek, tindakan, dan objek tetap sama. Opsi lain mengubah pelaku, objek, atau sifat perintah."
+		},
+		{
+			"id": "b60-007",
+			"topik_id": "twk.keadilan-sosial",
+			"subtest": "twk",
+			"materi": "TWK · Keadilan sosial",
+			"ringkas": "Bandingkan kesempatan nyata, bukan hanya perlakuan yang tampak sama.",
+			"soal": "Bus layanan keliling berhenti sama lama di setiap desa. Di satu desa, warga dari dusun terjauh selalu tiba setelah bus berangkat. Perubahan mana paling sesuai dengan keadilan sosial?",
+			"opsi": [
+				"Menilai keberhasilan dari jumlah jadwal yang tercetak.",
+				"Menambah kunjungan hanya di kantor kecamatan.",
+				"Mewajibkan warga tiba lebih awal tanpa memeriksa pilihan angkutan.",
+				"Mencoret dusun dengan jumlah kunjungan terendah.",
+				"Menata ulang titik dan jam berhenti berdasarkan waktu tempuh warga."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Jam yang seragam tidak menjamin kesempatan yang setara. Perubahan titik atau jam dapat mengurangi hambatan yang terukur."
+		},
+		{
+			"id": "b60-008",
+			"topik_id": "twk.pengesahan-uud-1945",
+			"subtest": "twk",
+			"materi": "TWK · Pengesahan UUD 1945",
+			"ringkas": "Bedakan peristiwa sejarah dari nilai yang ditafsirkan darinya.",
+			"soal": "Di museum ada label “18 Agustus 1945: pengesahan UUD 1945”. Lembaga apa yang tepat dicantumkan sebagai pelakunya?",
+			"opsi": [
+				"KNIP",
+				"BPUPKI",
+				"Konstituante",
+				"MPR",
+				"PPKI"
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "PPKI mengesahkan UUD 1945 pada 18 Agustus 1945. Peran perumusan sebelumnya tidak sama dengan pengesahan."
+		},
+		{
+			"id": "b60-009",
+			"topik_id": "twk.pengendalian-gratifikasi",
+			"subtest": "twk",
+			"materi": "TWK · Pengendalian gratifikasi",
+			"ringkas": "Perhatikan hubungan pemberian dengan jabatan dan jejak penanganannya.",
+			"soal": "Seusai verifikasi izin, pemohon menawarkan voucer pribadi kepada petugas sebagai ucapan terima kasih. Voucer belum diterima. Apa tindakan pencegahan paling langsung?",
+			"opsi": [
+				"Menolak dengan sopan dan menjelaskan layanan tidak memerlukan imbalan pribadi.",
+				"Menukar voucer dengan barang yang lebih murah.",
+				"Menerima lalu membaginya dengan tim.",
+				"Meminta voucer dikirim ke rumah agar tidak mengganggu loket.",
+				"Menerima karena pemeriksaan telah selesai."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Menolak menghentikan penerimaan manfaat yang terkait pekerjaan. Selesainya pemeriksaan dan kecilnya nilai bukan alasan mengubah layanan menjadi transaksi pribadi."
+		},
+		{
+			"id": "b60-010",
+			"topik_id": "twk.otonomi-dan-kewenangan-daerah",
+			"subtest": "twk",
+			"materi": "TWK · Otonomi dan kewenangan daerah",
+			"ringkas": "Bedakan tujuan kebijakan daerah dari kewenangan yang diperlukan.",
+			"soal": "Program promosi daerah mencakup lima usulan. Mana yang jelas mengambil alih kewenangan politik luar negeri pemerintah pusat?",
+			"opsi": [
+				"Membuat katalog kerajinan daerah.",
+				"Mendata produk unggulan desa.",
+				"Mendata kebutuhan pelatihan bahasa bagi pelaku wisata.",
+				"Membuka kedutaan Republik Indonesia atas keputusan bupati.",
+				"Melatih pemandu wisata setempat."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "Kedutaan menjalankan perwakilan diplomatik negara. Dukungan daerah terhadap perdagangan dan pariwisata tidak menjadikannya pemegang kewenangan diplomatik."
+		},
+		{
+			"id": "b60-011",
+			"topik_id": "twk.konflik-kepentingan",
+			"subtest": "twk",
+			"materi": "TWK · Konflik kepentingan",
+			"ringkas": "Periksa siapa yang dapat memengaruhi keputusan.",
+			"soal": "Seorang anggota panel sudah mengundurkan diri dari penilaian karena kerabatnya ikut seleksi. Bukti mana paling kuat bahwa pengunduran diri itu benar-benar dilaksanakan?",
+			"opsi": [
+				"Kerabatnya berjanji tidak menceritakan hasil seleksi.",
+				"Ia tetap mengirim peringkat calon lewat pesan pribadi.",
+				"Ia menyatakan niat untuk bersikap adil.",
+				"Namanya dihapus dari daftar hadir setelah rapat.",
+				"Risalah rapat dan catatan akses menunjukkan penilai pengganti menangani berkas tanpa keterlibatannya."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Bukti proses menunjukkan siapa yang memeriksa dan mengambil keputusan. Pernyataan niat saja tidak membuktikan pengaruh telah dihentikan."
+		},
+		{
+			"id": "b60-012",
+			"topik_id": "twk.ketahanan-informasi",
+			"subtest": "twk",
+			"materi": "TWK · Ketahanan informasi",
+			"ringkas": "Cari informasi yang dapat diuji kembali oleh warga.",
+			"soal": "Tangkapan layar lama tentang pembatasan air beredar dengan tanggal baru. Pengelola telah memeriksa arsip dan jadwal hari ini. Koreksi mana paling dapat diuji pembaca?",
+			"opsi": [
+				"Mengganti gambar profil kantor dengan tanda peringatan.",
+				"Meminta warga menunggu sampai kabar berhenti beredar.",
+				"Menunjukkan tanggal pengumuman asli dan menautkan jadwal terbaru pada kanal resmi.",
+				"Menyebut semua pengirim pesan sebagai pembohong.",
+				"Mengunggah jadwal tanpa tanggal."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Perbandingan tanggal membuktikan kekeliruan konteks. Jadwal terkini memungkinkan warga mengambil keputusan hari ini."
+		},
+		{
+			"id": "b60-013",
+			"topik_id": "twk.pemberhentian-presiden",
+			"subtest": "twk",
+			"materi": "TWK · Pemberhentian presiden",
+			"ringkas": "Pisahkan pembuktian hukum, pengusulan, dan pengambilan keputusan.",
+			"soal": "MK memutus pendapat DPR mengenai dugaan pelanggaran Presiden terbukti. Seorang peserta diskusi mengatakan jabatan Presiden langsung berakhir. Apa koreksinya?",
+			"opsi": [
+				"Putusan MK bukan keputusan pemberhentian; DPR meneruskan usul melalui sidang paripurna dan MPR memutusnya.",
+				"Keputusan berikutnya berada pada Mahkamah Agung.",
+				"Pemilihan langsung wajib diulang sebelum MPR dapat bersidang.",
+				"MK harus menyerahkan keputusan kepada gubernur.",
+				"Jabatan berakhir otomatis saat berita sidang diterbitkan."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Pasal 7B membedakan pemeriksaan hukum oleh MK, penerusan usul oleh DPR, dan keputusan oleh MPR. Tahapan tersebut tidak dapat dipertukarkan."
+		},
+		{
+			"id": "b60-014",
+			"topik_id": "twk.persatuan-dalam-kebinekaan",
+			"subtest": "twk",
+			"materi": "TWK · Persatuan dalam kebinekaan",
+			"ringkas": "Uji apakah semua pihak tetap dapat berpartisipasi.",
+			"soal": "Dalam rapat lintas kampung, satu kelompok tidak mengerti bahasa yang dipakai pembicara. Langkah mana menjaga partisipasi mereka dalam musyawarah?",
+			"opsi": [
+				"Merangkum usul dalam bahasa yang dipahami bersama dan memberi kesempatan menanggapi sebelum keputusan.",
+				"Menitipkan suara kelompok itu kepada pembicara pertama.",
+				"Menganggap diam sebagai persetujuan.",
+				"Mengganti wakil kelompok itu dengan orang dari kampung lain.",
+				"Mengirim keputusan hanya setelah rapat selesai."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Kesempatan memahami dan menanggapi membuat partisipasi bermakna. Hadir secara fisik saja tidak cukup."
+		},
+		{
+			"id": "b60-015",
+			"topik_id": "twk.menilai-tindakan-tanpa-stigma",
+			"subtest": "twk",
+			"materi": "TWK · Menilai tindakan tanpa stigma",
+			"ringkas": "Nilai tindakan berdasarkan bukti dan konteks, bukan identitas.",
+			"soal": "Dua laporan masuk: pertama, kritik berbasis data terhadap anggaran; kedua, ajakan mengusir warga karena identitasnya. Perlakuan mana tepat?",
+			"opsi": [
+				"Menjatuhkan sanksi sebelum memeriksa laporan.",
+				"Menggolongkan semua kritik sebagai ancaman.",
+				"Menanggapi kritik pada datanya dan menilai ajakan pengusiran melalui prosedur penanganan yang berwenang.",
+				"Menelusuri suku pelapor sebagai bukti utama.",
+				"Mengabaikan kedua laporan karena sama-sama pendapat."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Objek penilaian berbeda: kritik kebijakan dapat diuji, sedangkan ajakan diskriminatif perlu ditangani berdasarkan isi dan bukti, bukan asal pelapor."
+		},
+		{
+			"id": "b60-016",
+			"topik_id": "twk.kalimat-efektif",
+			"subtest": "twk",
+			"materi": "TWK · Kalimat efektif",
+			"ringkas": "Periksa pelaku, tindakan, dan arti setelah kalimat diubah.",
+			"soal": "Kalimat asal: “Petugas mencatat alamat dan memeriksa identitas pemohon.” Revisi mana menjaga kedua tindakan beserta pelakunya?",
+			"opsi": [
+				"Alamat petugas dicatat oleh pemohon.",
+				"Petugas memeriksa alamat atau identitas pemohon.",
+				"Petugas baru akan mencatat jika identitas berubah.",
+				"Pemohon mencatat alamat dan memeriksa petugas.",
+				"Alamat dicatat dan identitas pemohon diperiksa oleh petugas."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Perubahan ke bentuk pasif mempertahankan pelaku petugas dan hubungan penjumlahan dua tindakan. Mengganti dan dengan atau mengubah syarat."
+		},
+		{
+			"id": "b60-017",
+			"topik_id": "twk.keadilan-sosial",
+			"subtest": "twk",
+			"materi": "TWK · Keadilan sosial",
+			"ringkas": "Bandingkan kesempatan nyata, bukan hanya perlakuan yang tampak sama.",
+			"soal": "Pemerintah kota ingin menilai apakah subsidi perjalanan benar-benar memperluas akses siswa berpenghasilan rendah. Indikator mana paling langsung menguji tujuan itu?",
+			"opsi": [
+				"Perubahan tingkat kehadiran siswa sasaran yang sebelumnya terkendala ongkos perjalanan.",
+				"Banyaknya unggahan pejabat saat peluncuran.",
+				"Kesamaan warna kartu di semua sekolah.",
+				"Jumlah spanduk sosialisasi di pusat kota.",
+				"Jumlah rapat tim pengadaan kartu."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Kehadiran kelompok yang menghadapi hambatan menilai perubahan akses. Kegiatan administrasi hanya menunjukkan program dijalankan, bukan manfaatnya."
+		},
+		{
+			"id": "b60-018",
+			"topik_id": "twk.pengesahan-uud-1945",
+			"subtest": "twk",
+			"materi": "TWK · Pengesahan UUD 1945",
+			"ringkas": "Bedakan peristiwa sejarah dari nilai yang ditafsirkan darinya.",
+			"soal": "Seorang siswa menyamakan proklamasi dengan pengesahan konstitusi. Urutan mana mengoreksi kekeliruan itu?",
+			"opsi": [
+				"Pengesahan UUD oleh KNIP, lalu pembentukan PPKI.",
+				"Pengesahan UUD oleh MPR, lalu proklamasi.",
+				"Proklamasi dan pengesahan UUD merupakan satu pemungutan suara.",
+				"Proklamasi kemerdekaan, lalu pengesahan UUD 1945 oleh PPKI pada hari berikutnya.",
+				"Proklamasi setelah sidang pertama Konstituante."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "Proklamasi berlangsung 17 Agustus 1945. Pengesahan UUD oleh PPKI berlangsung pada 18 Agustus; keduanya peristiwa berbeda."
+		},
+		{
+			"id": "b60-019",
+			"topik_id": "twk.pengendalian-gratifikasi",
+			"subtest": "twk",
+			"materi": "TWK · Pengendalian gratifikasi",
+			"ringkas": "Perhatikan hubungan pemberian dengan jabatan dan jejak penanganannya.",
+			"soal": "Petugas menemukan paket dari rekanan sudah ditinggalkan di rumah saat ia bekerja. Ia belum mengetahui isi atau nilainya. Langkah mana paling menjaga keterlacakan penanganan?",
+			"opsi": [
+				"Menjual paket agar barangnya tidak disimpan.",
+				"Menunggu pengirim meminta bantuan baru melapor.",
+				"Membuka lalu membagi isinya sebelum mencatat.",
+				"Tidak memanfaatkan paket, mencatat keadaan penerimaan, dan menghubungi unit pengendalian gratifikasi untuk penanganan resmi.",
+				"Menganggap paket milik keluarga karena dikirim ke rumah."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "Catatan asal dan keadaan penerimaan memungkinkan penilaian resmi. Alamat pengiriman tidak menghapus kemungkinan hubungan dengan jabatan."
+		},
+		{
+			"id": "b60-020",
+			"topik_id": "twk.otonomi-dan-kewenangan-daerah",
+			"subtest": "twk",
+			"materi": "TWK · Otonomi dan kewenangan daerah",
+			"ringkas": "Bedakan tujuan kebijakan daerah dari kewenangan yang diperlukan.",
+			"soal": "Dalam pameran ekonomi, panitia daerah ingin menolong eksportir kecil. Pasangan kebijakan mana membedakan dukungan daerah dari kewenangan pusat?",
+			"opsi": [
+				"Pendampingan mutu produk lokal dapat diusulkan daerah; penetapan mata uang nasional bukan keputusan daerah.",
+				"Promosi produk selalu dilarang karena menyangkut perdagangan.",
+				"Daerah boleh menerbitkan mata uang nasional bila eksportir setuju.",
+				"Mata uang nasional dapat diganti melalui kesepakatan antardesa.",
+				"Semua keputusan daerah memerlukan persetujuan kedutaan asing."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Pembinaan pelaku lokal berbeda dengan kewenangan moneter nasional. Tujuan menaikkan pendapatan tidak mengubah batas kewenangan."
+		},
+		{
+			"id": "b60-021",
+			"topik_id": "twk.konflik-kepentingan",
+			"subtest": "twk",
+			"materi": "TWK · Konflik kepentingan",
+			"ringkas": "Periksa siapa yang dapat memengaruhi keputusan.",
+			"soal": "Pada seleksi mentor, ketua tim baru menyadari salah satu peserta adalah mitra usahanya. Seleksi belum dimulai. Mana yang tidak cukup untuk mengelola konflik kepentingan?",
+			"opsi": [
+				"Mencatat hubungan tersebut dalam proses pengalihan penilaian.",
+				"Menetapkan pengganti sesuai prosedur sebelum penilaian dimulai.",
+				"Menugaskan penilai independen dan menutup akses ketua ke penilaian peserta itu.",
+				"Menarik ketua dari pembahasan peserta terkait dan mendokumentasikannya.",
+				"Mengumumkan hubungan itu tetapi tetap menentukan sendiri hasil akhir."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Pengumuman membuka informasi, tetapi keputusan tetap sepenuhnya dalam tangan pihak yang berkepentingan. Opsi lain memuat langkah pemisahan peran."
+		},
+		{
+			"id": "b60-022",
+			"topik_id": "twk.ketahanan-informasi",
+			"subtest": "twk",
+			"materi": "TWK · Ketahanan informasi",
+			"ringkas": "Cari informasi yang dapat diuji kembali oleh warga.",
+			"soal": "Dinas sudah membantah pesan palsu tentang biaya pendaftaran. Mana cara terbaik menilai apakah koreksi membantu warga membedakan kanal resmi?",
+			"opsi": [
+				"Menguji apakah warga dapat menemukan tarif dan kanal verifikasi yang benar setelah membaca koreksi.",
+				"Menghitung jumlah tanda suka tanpa melihat isi tanggapan.",
+				"Menghapus pertanyaan yang belum terjawab.",
+				"Menganggap semua penerima pesan otomatis paham.",
+				"Memeriksa apakah jumlah pengikut kepala dinas naik."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Kemampuan memeriksa tarif menilai tujuan literasi secara langsung. Jangkauan atau popularitas bukan bukti pemahaman."
+		},
+		{
+			"id": "b60-023",
+			"topik_id": "twk.pemberhentian-presiden",
+			"subtest": "twk",
+			"materi": "TWK · Pemberhentian presiden",
+			"ringkas": "Pisahkan pembuktian hukum, pengusulan, dan pengambilan keputusan.",
+			"soal": "Dalam prosedur usul pemberhentian Presiden menurut Pasal 7B, pada tahap sebelum MPR mengambil keputusan, hak apa yang secara khusus diberikan kepada Presiden dan/atau Wakil Presiden dalam rapat paripurna MPR?",
+			"opsi": [
+				"Hak menghapus usul DPR dari risalah.",
+				"Kesempatan menyampaikan penjelasan.",
+				"Hak menunjuk sendiri seluruh anggota MPR.",
+				"Hak mengganti putusan MK dengan surat edaran.",
+				"Hak menentukan kuorum rapat."
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Pasal 7B ayat (7) mensyaratkan kesempatan menyampaikan penjelasan. Kesempatan itu bukan hak membatalkan proses secara sepihak."
+		},
+		{
+			"id": "b60-024",
+			"topik_id": "twk.persatuan-dalam-kebinekaan",
+			"subtest": "twk",
+			"materi": "TWK · Persatuan dalam kebinekaan",
+			"ringkas": "Uji apakah semua pihak tetap dapat berpartisipasi.",
+			"soal": "Dua komunitas berbeda pendapat tentang nama taman bersama. Keputusan akhirnya memakai nama geografis yang disepakati. Sikap mana menunjukkan persatuan setelah keputusan?",
+			"opsi": [
+				"Menganggap kelompok yang kalah tidak lagi berhak memakai taman.",
+				"Meminta semua warga menyangkal identitas komunitas masing-masing.",
+				"Melarang kegiatan komunitas yang usulnya kalah.",
+				"Tetap bekerja bersama merawat taman sambil mengakui bahwa usul awal memang berbeda.",
+				"Menghapus usul minoritas dari risalah agar tampak selalu sepakat."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "Persatuan memungkinkan orang bekerja sama setelah perbedaan diakui. Kesepakatan tidak perlu dibangun di atas penghapusan sejarah diskusi."
+		},
+		{
+			"id": "b60-025",
+			"topik_id": "twk.menilai-tindakan-tanpa-stigma",
+			"subtest": "twk",
+			"materi": "TWK · Menilai tindakan tanpa stigma",
+			"ringkas": "Nilai tindakan berdasarkan bukti dan konteks, bukan identitas.",
+			"soal": "Moderator menerima rekaman pendek yang diduga berisi ajakan diskriminatif. Belum jelas apakah pembicara mengutip contoh untuk dikritik. Langkah mana paling adil sebelum menyimpulkan?",
+			"opsi": [
+				"Menganggap cuplikan pendek pasti palsu.",
+				"Menghitung jumlah penerusan sebagai pengganti verifikasi.",
+				"Memeriksa konteks rekaman lengkap dan mencatat bagian yang mendukung maupun membantah dugaan.",
+				"Menyebarkan nama pembicara agar publik memberi hukuman.",
+				"Menilai dari pakaian pembicara dalam cuplikan."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Kutipan dapat berubah makna bila dilepas dari konteks. Memeriksa konteks menjaga akurasi tanpa mengabaikan dugaan."
+		},
+		{
+			"id": "b60-026",
+			"topik_id": "twk.kalimat-efektif",
+			"subtest": "twk",
+			"materi": "TWK · Kalimat efektif",
+			"ringkas": "Periksa pelaku, tindakan, dan arti setelah kalimat diubah.",
+			"soal": "Instruksi harus berarti dua dokumen sama-sama wajib diserahkan paling lambat Jumat. Rumusan mana tepat?",
+			"opsi": [
+				"Serahkan formulir atau kuitansi sebelum Jumat.",
+				"Serahkan formulir jika kuitansi tidak ada pada Jumat.",
+				"Serahkan salah satu dokumen mulai Jumat.",
+				"Formulir dan kuitansi boleh diserahkan sesudah Jumat.",
+				"Serahkan formulir dan kuitansi paling lambat Jumat."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Dan mewajibkan kedua dokumen. Paling lambat Jumat menyertakan hari Jumat sebagai batas akhir, berbeda dari sebelum Jumat."
+		},
+		{
+			"id": "b60-027",
+			"topik_id": "twk.keadilan-sosial",
+			"subtest": "twk",
+			"materi": "TWK · Keadilan sosial",
+			"ringkas": "Bandingkan kesempatan nyata, bukan hanya perlakuan yang tampak sama.",
+			"soal": "Beasiswa transportasi terbatas. Dua usulan menilai kebutuhan berdasarkan jarak saja atau berdasarkan jarak, biaya, dan ketersediaan angkutan. Mengapa usulan kedua lebih sesuai dengan tujuan pemerataan akses?",
+			"opsi": [
+				"Semua siswa pasti menanggung biaya yang identik.",
+				"Jarak sama dapat menimbulkan beban perjalanan yang berbeda.",
+				"Keadilan mengharuskan anggaran dihabiskan di pusat kota.",
+				"Biaya perjalanan tidak berhubungan dengan kemampuan hadir.",
+				"Data angkutan membuktikan semua pemohon layak tanpa pemeriksaan."
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Tambahan indikator membedakan hambatan nyata, misalnya rute tanpa angkutan langsung. Tujuan pemerataan ialah akses, bukan sekadar kesamaan jarak."
+		},
+		{
+			"id": "b60-028",
+			"topik_id": "twk.pengesahan-uud-1945",
+			"subtest": "twk",
+			"materi": "TWK · Pengesahan UUD 1945",
+			"ringkas": "Bedakan peristiwa sejarah dari nilai yang ditafsirkan darinya.",
+			"soal": "Dalam pameran tentang 18 Agustus 1945, kalimat mana merupakan tafsir nilai, bukan pernyataan tentang tindakan kelembagaan?",
+			"opsi": [
+				"PPKI bersidang sehari setelah proklamasi.",
+				"Kesediaan menyesuaikan rumusan mencerminkan sikap mengutamakan persatuan.",
+				"PPKI memilih Presiden pertama.",
+				"PPKI memilih Wakil Presiden pertama.",
+				"PPKI mengesahkan UUD 1945."
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Kata mencerminkan menyatakan makna yang ditarik dari tindakan. Opsi lain menyebut peristiwa atau urutan waktu yang dapat diperiksa langsung."
+		},
+		{
+			"id": "b60-029",
+			"topik_id": "twk.pengendalian-gratifikasi",
+			"subtest": "twk",
+			"materi": "TWK · Pengendalian gratifikasi",
+			"ringkas": "Perhatikan hubungan pemberian dengan jabatan dan jejak penanganannya.",
+			"soal": "Sebuah kantor ingin mengurangi pemberian hadiah di loket. Kebijakan mana paling membantu warga menolak permintaan imbalan tidak resmi?",
+			"opsi": [
+				"Meminta warga membayar lewat rekening pribadi petugas.",
+				"Mengganti istilah hadiah dengan tanda kasih.",
+				"Memasang tarif resmi serta kanal pengaduan yang bisa diperiksa dan digunakan warga.",
+				"Mengizinkan petugas menetapkan imbalan setelah layanan selesai.",
+				"Menerima hanya hadiah yang tidak dibungkus."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Transparansi tarif memberi patokan dan kanal pengaduan memberi jalan tindak lanjut. Mengganti istilah atau cara penyerahan tidak mengatasi penyimpangan."
+		},
+		{
+			"id": "b60-030",
+			"topik_id": "twk.otonomi-dan-kewenangan-daerah",
+			"subtest": "twk",
+			"materi": "TWK · Otonomi dan kewenangan daerah",
+			"ringkas": "Bedakan tujuan kebijakan daerah dari kewenangan yang diperlukan.",
+			"soal": "Dua kabupaten mengusulkan fasilitas bersama untuk wisatawan. Usul mana harus dikeluarkan karena bukan kewenangan mereka, bukan sekadar karena biayanya besar?",
+			"opsi": [
+				"Menetapkan syarat visa masuk Indonesia khusus bagi pengunjung kedua kabupaten.",
+				"Mengelola tempat istirahat di area wisata daerah.",
+				"Melatih petugas informasi di terminal lokal.",
+				"Mendata sarana wisata yang perlu perbaikan.",
+				"Menyediakan papan petunjuk menuju objek wisata."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Persyaratan masuk wilayah negara tidak ditentukan dua pemerintah kabupaten. Fasilitas lokal dan informasi wisata berada pada ranah yang berbeda."
+		},
+		{
+			"id": "b60-031",
+			"topik_id": "tiu.penalaran-logis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran logis",
+			"ringkas": "Uji simpulan hanya dengan informasi dalam premis.",
+			"soal": "Semua berkas pada rak hijau sudah dipindai. Tidak satu pun berkas yang sudah dipindai perlu dipindai ulang hari ini. Berkas P ada pada rak hijau. Apa yang pasti benar?",
+			"opsi": [
+				"Semua berkas yang dipindai ada pada rak hijau.",
+				"Hanya berkas P yang sudah dipindai.",
+				"Berkas P tidak perlu dipindai ulang hari ini.",
+				"Berkas P tidak akan pernah dipindai lagi.",
+				"Semua berkas di luar rak hijau harus dipindai ulang hari ini."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "P ada pada rak hijau, jadi P sudah dipindai. Premis kedua berlaku untuk P, tetapi hanya menyatakan kebutuhan pemindaian ulang hari ini. Kebalikan premis pertama tidak diberikan."
+		},
+		{
+			"id": "b60-032",
+			"topik_id": "tiu.penalaran-analitis",
+			"subtest": "tiu",
+			"materi": "TIU · Urutan kerja",
+			"ringkas": "Bedakan syarat urutan relatif dari syarat tepat bersebelahan.",
+			"soal": "Lima kegiatan K, L, M, N, dan P masing-masing menempati satu slot. N di slot kelima. L tepat sesudah K. P sebelum K. M sesudah L. Kegiatan mana yang berada di slot ketiga?",
+			"opsi": [
+				"P",
+				"N",
+				"K",
+				"M",
+				"L"
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Empat slot sebelum N harus memuat P, K, L, M. P mendahului pasangan K–L dan M mengikutinya, sehingga urutannya hanya P–K–L–M–N. Slot ketiga diisi L."
+		},
+		{
+			"id": "b60-033",
+			"topik_id": "tiu.deret-bilangan",
+			"subtest": "tiu",
+			"materi": "TIU · Deret bilangan",
+			"ringkas": "Periksa pola pada urutan suku dan operasi yang diberikan.",
+			"soal": "Pada deret ini posisi ganjil dan genap masing-masing membentuk deret aritmetika: 4, 19, 7, 17, 10, 15, 13, …. Berapa suku kedelapan?",
+			"opsi": [
+				"11",
+				"14",
+				"12",
+				"16",
+				"13"
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Posisi genap memuat 19, 17, 15, lalu 13 karena selisihnya −2. Suku 13 di posisi ketujuh berasal dari pola ganjil yang berbeda."
+		},
+		{
+			"id": "b60-034",
+			"topik_id": "tiu.perbandingan-kuantitatif",
+			"subtest": "tiu",
+			"materi": "TIU · Perbandingan kuantitatif",
+			"ringkas": "Samakan satuan sebelum membandingkan laju, waktu, atau hasil.",
+			"soal": "Mesin A mencetak satu bundel dalam 12 menit, mesin B dalam 24 menit. Pekerjaan dapat dibagi tanpa waktu persiapan. Jika keduanya bekerja bersama pada laju tetap, berapa menit untuk satu bundel?",
+			"opsi": [
+				"18 menit",
+				"9 menit",
+				"8 menit",
+				"16 menit",
+				"6 menit"
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Jumlah lajunya 1/12 + 1/24 = 3/24 = 1/8 bundel per menit. Waktu untuk satu bundel adalah 8 menit."
+		},
+		{
+			"id": "b60-035",
+			"topik_id": "tiu.aritmetika-sosial",
+			"subtest": "tiu",
+			"materi": "TIU · Aritmetika sosial",
+			"ringkas": "Pastikan nilai yang digunakan sebagai dasar persentase.",
+			"soal": "Tas berharga Rp320.000 mendapat diskon 25%, lalu diskon anggota 10% dari harga setelah potongan pertama. Berapa yang dibayar sebelum ongkir?",
+			"opsi": [
+				"Rp216.000",
+				"Rp224.000",
+				"Rp240.000",
+				"Rp232.000",
+				"Rp208.000"
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Setelah potongan pertama harganya 320.000 × 0,75 = 240.000 rupiah. Diskon kedua 24.000 rupiah, sehingga pembayaran 216.000 rupiah."
+		},
+		{
+			"id": "b60-036",
+			"topik_id": "tiu.kecepatan-dan-jarak",
+			"subtest": "tiu",
+			"materi": "TIU · Kecepatan dan jarak",
+			"ringkas": "Gambarkan perjalanan dan tentukan acuan waktunya.",
+			"soal": "Dua perahu berangkat bersamaan dari ujung danau yang berjarak 63 km dan saling mendekat pada laju tetap 12 dan 9 km/jam. Berapa kilometer ditempuh perahu yang lebih lambat sebelum berpapasan?",
+			"opsi": [
+				"42 km",
+				"21 km",
+				"27 km",
+				"36 km",
+				"30 km"
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Jarak menyusut 21 km per jam, jadi pertemuan terjadi setelah 63/21 = 3 jam. Perahu lambat menempuh 9 × 3 = 27 km, bukan 36 km."
+		},
+		{
+			"id": "b60-037",
+			"topik_id": "tiu.analogi-verbal",
+			"subtest": "tiu",
+			"materi": "TIU · Analogi verbal",
+			"ringkas": "Rumuskan hubungan pasangan pertama, lalu pertahankan arahnya.",
+			"soal": "Pada pasangan INDEKS BUKU : NOMOR HALAMAN, unsur kedua menunjukkan lokasi yang dirujuk oleh unsur pertama. Pasangan mana memakai hubungan dan arah yang sama?",
+			"opsi": [
+				"KERTAS : BERAT",
+				"NOMOR RAK : KATALOG",
+				"BUKU : PENERBIT",
+				"VIDEO : KAMERA",
+				"DAFTAR ISI VIDEO BERTANDA WAKTU : MENIT MULAI BAGIAN"
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Menit mulai mengarahkan penonton ke lokasi suatu bagian, seperti nomor halaman mengarahkan pembaca. Nomor rak–katalog justru menempatkan petunjuk lokasi lebih dahulu."
+		},
+		{
+			"id": "b60-038",
+			"topik_id": "tiu.penalaran-logis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran logis",
+			"ringkas": "Pisahkan apa yang dinyatakan dari apa yang hanya mungkin.",
+			"soal": "Semua tiket yang lolos pemindaian memiliki kode valid. Tiket J tidak memiliki kode valid. Apa yang dapat dipastikan?",
+			"opsi": [
+				"Tiket J pasti belum dibeli.",
+				"Tiket J tidak lolos pemindaian.",
+				"Semua tiket berkode valid lolos pemindaian.",
+				"Tidak ada tiket lain berkode valid.",
+				"Semua tiket yang tidak lolos tidak berkode valid."
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Kode valid adalah syarat perlu untuk lolos. Ketiadaan syarat perlu menggugurkan kemungkinan lolos, tetapi tidak menerangkan cara tiket itu diperoleh."
+		},
+		{
+			"id": "b60-039",
+			"topik_id": "tiu.penalaran-analitis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran analitis",
+			"ringkas": "Susun posisi yang dibolehkan dan coret yang melanggar syarat.",
+			"soal": "Empat petugas A, B, C, D berjaga bergilir sekali. B harus setelah C, A tepat sebelum D, dan D bukan petugas terakhir. Jika C pertama, siapa yang terakhir?",
+			"opsi": [
+				"B",
+				"D",
+				"A",
+				"C",
+				"Tidak dapat ditentukan"
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Dengan C pertama, pasangan A–D hanya dapat menempati slot 2–3 karena D bukan terakhir. Slot keempat tersisa bagi B."
+		},
+		{
+			"id": "b60-040",
+			"topik_id": "tiu.deret-bilangan",
+			"subtest": "tiu",
+			"materi": "TIU · Deret bilangan",
+			"ringkas": "Periksa pola pada urutan suku dan operasi yang diberikan.",
+			"soal": "Dua larik aritmetika berselang-seling: 25, 3, 21, 8, 17, 13, …, …. Berapa jumlah dua suku berikutnya?",
+			"opsi": [
+				"35",
+				"31",
+				"29",
+				"26",
+				"33"
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Larik ganjil turun 4 sehingga berikutnya 13. Larik genap naik 5 sehingga berikutnya 18. Jumlahnya 31."
+		},
+		{
+			"id": "b60-041",
+			"topik_id": "tiu.perbandingan-kuantitatif",
+			"subtest": "tiu",
+			"materi": "TIU · Perbandingan kuantitatif",
+			"ringkas": "Samakan satuan sebelum membandingkan laju, waktu, atau hasil.",
+			"soal": "Loket A memproses 18 berkas per jam dan B 12 berkas per jam. Dengan persediaan berkas cukup dan laju tetap, bandingkan X = hasil keduanya dalam 2 jam dengan Y = hasil A sendiri dalam 3 jam.",
+			"opsi": [
+				"X lebih banyak 6 berkas.",
+				"X sama dengan Y.",
+				"X lebih sedikit 12 berkas.",
+				"X lebih sedikit 6 berkas.",
+				"X lebih banyak 12 berkas."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "X = (18 + 12) × 2 = 60. Y = 18 × 3 = 54. Selisih X − Y = 6 berkas."
+		},
+		{
+			"id": "b60-042",
+			"topik_id": "tiu.aritmetika-sosial",
+			"subtest": "tiu",
+			"materi": "TIU · Aritmetika sosial",
+			"ringkas": "Pastikan nilai yang digunakan sebagai dasar persentase.",
+			"soal": "Setelah diskon 20%, sebuah kursi dibayar Rp360.000. Berapa harga sebelum diskon?",
+			"opsi": [
+				"Rp450.000",
+				"Rp480.000",
+				"Rp432.000",
+				"Rp288.000",
+				"Rp400.000"
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Harga akhir adalah 80% dari harga awal. Membagi 360.000 dengan 0,8 menghasilkan 450.000, bukan menambahkan 20% pada harga akhir."
+		},
+		{
+			"id": "b60-043",
+			"topik_id": "tiu.kecepatan-dan-jarak",
+			"subtest": "tiu",
+			"materi": "TIU · Kecepatan dan jarak",
+			"ringkas": "Gambarkan perjalanan dan tentukan acuan waktunya.",
+			"soal": "Bus A berangkat pukul 07.00 dengan laju 40 km/jam. Bus B berangkat dari tempat yang sama pukul 07.30 pada rute dan arah sama dengan laju 60 km/jam. Tanpa berhenti, pukul berapa B menyusul A?",
+			"opsi": [
+				"08.00",
+				"08.30",
+				"09.00",
+				"08.15",
+				"09.30"
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Saat B mulai, A sudah unggul 20 km. Keunggulan menyusut 60 − 40 = 20 km per jam, sehingga tersusul satu jam setelah 07.30."
+		},
+		{
+			"id": "b60-044",
+			"topik_id": "tiu.analogi-verbal",
+			"subtest": "tiu",
+			"materi": "TIU · Analogi verbal",
+			"ringkas": "Rumuskan hubungan pasangan pertama, lalu pertahankan arahnya.",
+			"soal": "Dalam hubungan “termometer → suhu”, unsur pertama adalah alat ukur dan unsur kedua besaran yang diukur. Manakah padanannya?",
+			"opsi": [
+				"Kompas → perjalanan",
+				"Jam → baterai",
+				"Panjang → mistar",
+				"Stopwatch → selang waktu",
+				"Kalkulator → tombol"
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "Stopwatch mengukur selang waktu. Panjang–mistar membalik arah hubungan; tombol dan baterai adalah bagian atau sumber daya alat."
+		},
+		{
+			"id": "b60-045",
+			"topik_id": "tiu.penalaran-logis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran logis",
+			"ringkas": "Pisahkan apa yang dinyatakan dari apa yang hanya mungkin.",
+			"soal": "Tidak ada ruang arsip yang terbuka untuk umum. Sebagian ruang lantai tiga merupakan ruang arsip. Kesimpulan mana pasti benar?",
+			"opsi": [
+				"Semua ruang lantai tiga adalah ruang arsip.",
+				"Sebagian ruang arsip terbuka untuk umum.",
+				"Tidak ada ruang di lantai lain yang menjadi arsip.",
+				"Sebagian ruang lantai tiga tidak terbuka untuk umum.",
+				"Semua ruang tertutup untuk umum berada di lantai tiga."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "Sedikitnya satu ruang lantai tiga adalah arsip, sehingga ruang itu tidak terbuka untuk umum. Tidak ada premis yang mencakup semua ruang lantai tiga."
+		},
+		{
+			"id": "b60-046",
+			"topik_id": "tiu.penalaran-analitis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran analitis",
+			"ringkas": "Susun posisi yang dibolehkan dan coret yang melanggar syarat.",
+			"soal": "Empat tugas P, Q, R, S harus dijalankan sekali. S terakhir, P sebelum R, sedangkan Q tidak dibatasi selain harus selesai sebelum S. Ada berapa urutan yang memenuhi?",
+			"opsi": [
+				"1",
+				"4",
+				"2",
+				"3",
+				"6"
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "S sudah menempati slot akhir. Tiga urutan sah untuk sisanya adalah PQR, PRQ, dan QPR. Tiga urutan lain menempatkan R sebelum P."
+		},
+		{
+			"id": "b60-047",
+			"topik_id": "tiu.deret-bilangan",
+			"subtest": "tiu",
+			"materi": "TIU · Deret bilangan",
+			"ringkas": "Periksa pola pada urutan suku dan operasi yang diberikan.",
+			"soal": "Di deret 2, 6, 7, 21, 22, 66, …, operasi ×3 dan +1 diterapkan bergantian, mulai dengan ×3. Berapa suku berikutnya?",
+			"opsi": [
+				"132",
+				"67",
+				"65",
+				"68",
+				"198"
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Langkah dari 22 ke 66 menggunakan ×3. Berikutnya giliran +1, sehingga 66 + 1 = 67."
+		},
+		{
+			"id": "b60-048",
+			"topik_id": "tiu.perbandingan-kuantitatif",
+			"subtest": "tiu",
+			"materi": "TIU · Perbandingan kuantitatif",
+			"ringkas": "Samakan satuan sebelum membandingkan laju, waktu, atau hasil.",
+			"soal": "Pompa P mengisi satu bak dalam 10 jam dan Q dalam 15 jam dengan laju tetap. Keduanya mulai pada bak kosong. Setelah 3 jam keduanya dimatikan. Berapa bagian bak yang masih kosong?",
+			"opsi": [
+				"1/2",
+				"1/3",
+				"2/3",
+				"1/6",
+				"5/6"
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Laju bersama 1/10 + 1/15 = 1/6 bak per jam. Dalam 3 jam terisi 3/6; bagian kosong 1 − 3/6 = 1/2."
+		},
+		{
+			"id": "b60-049",
+			"topik_id": "tiu.aritmetika-sosial",
+			"subtest": "tiu",
+			"materi": "TIU · Aritmetika sosial",
+			"ringkas": "Pastikan nilai yang digunakan sebagai dasar persentase.",
+			"soal": "Koperasi membeli 8 lampu dengan harga Rp75.000 per lampu dan membayar ongkir total Rp40.000. Semua lampu dijual dengan harga sama. Berapa harga jual per lampu agar laba 25% dari seluruh biaya?",
+			"opsi": [
+				"Rp93.750",
+				"Rp105.000",
+				"Rp95.000",
+				"Rp110.000",
+				"Rp100.000"
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Total biaya 8 × 75.000 + 40.000 = 640.000 rupiah. Target penerimaan 1,25 × 640.000 = 800.000 rupiah, dibagi 8 menjadi 100.000 rupiah."
+		},
+		{
+			"id": "b60-050",
+			"topik_id": "tiu.kecepatan-dan-jarak",
+			"subtest": "tiu",
+			"materi": "TIU · Kecepatan dan jarak",
+			"ringkas": "Gambarkan perjalanan dan tentukan acuan waktunya.",
+			"soal": "Satu perjalanan terdiri dari dua ruas sama panjang, masing-masing 36 km. Laju pada ruas pertama 36 km/jam, pada ruas kedua 18 km/jam. Tanpa berhenti, berapa kecepatan rata-rata sepanjang perjalanan?",
+			"opsi": [
+				"18 km/jam",
+				"24 km/jam",
+				"25 km/jam",
+				"27 km/jam",
+				"30 km/jam"
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Waktu total 36/36 + 36/18 = 3 jam. Jarak total 72 km, sehingga rata-ratanya 72/3 = 24 km/jam, bukan rata-rata sederhana kedua laju."
+		},
+		{
+			"id": "b60-051",
+			"topik_id": "tiu.analogi-verbal",
+			"subtest": "tiu",
+			"materi": "TIU · Analogi verbal",
+			"ringkas": "Rumuskan hubungan pasangan pertama, lalu pertahankan arahnya.",
+			"soal": "Pada “naskah → menyunting”, unsur pertama merupakan objek yang diperbaiki melalui tindakan kedua. Manakah pasangan searah?",
+			"opsi": [
+				"Memugar → bangunan",
+				"Mesin rusak → mereparasi",
+				"Penyunting → naskah",
+				"Bengkel → montir",
+				"Peta → tersesat"
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Mesin rusak diperbaiki melalui reparasi. Memugar–bangunan memuat hubungan serupa tetapi berurutan tindakan–objek, bukan objek–tindakan."
+		},
+		{
+			"id": "b60-052",
+			"topik_id": "tiu.penalaran-logis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran logis",
+			"ringkas": "Pisahkan apa yang dinyatakan dari apa yang hanya mungkin.",
+			"soal": "Jika sistem sedang dicadangkan, tombol ubah dinonaktifkan. Pagi ini tombol ubah dinonaktifkan. Tanpa informasi lain, pernyataan mana tepat?",
+			"opsi": [
+				"Sistem pasti tidak sedang dicadangkan.",
+				"Setiap sistem yang tidak dicadangkan mengaktifkan tombol.",
+				"Tombol hanya bisa dinonaktifkan oleh pencadangan.",
+				"Sistem pasti sedang dicadangkan.",
+				"Belum pasti sistem sedang dicadangkan."
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				0,
+				5
+			],
+			"alasan": "Premis memberikan satu penyebab yang cukup, bukan satu-satunya penyebab. Tombol juga mungkin nonaktif karena alasan lain."
+		},
+		{
+			"id": "b60-053",
+			"topik_id": "tiu.penalaran-analitis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran analitis",
+			"ringkas": "Susun posisi yang dibolehkan dan coret yang melanggar syarat.",
+			"soal": "Dalam jadwal Senin–Jumat, lima sesi A–E masing-masing diadakan satu kali. E hari Jumat. A tepat sehari sebelum B, D hari Senin, dan C bukan Kamis. Hari apa sesi A?",
+			"opsi": [
+				"Rabu",
+				"Jumat",
+				"Kamis",
+				"Senin",
+				"Selasa"
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Slot tersisa Selasa–Kamis untuk A, B, C. Jika A Selasa dan B Rabu, C harus Kamis, melanggar syarat. Maka C Selasa, A Rabu, B Kamis."
+		},
+		{
+			"id": "b60-054",
+			"topik_id": "tiu.deret-bilangan",
+			"subtest": "tiu",
+			"materi": "TIU · Deret bilangan",
+			"ringkas": "Periksa pola pada urutan suku dan operasi yang diberikan.",
+			"soal": "Deret dimulai dengan 9 dan setiap selisih bertambah 2 dari selisih sebelumnya: 9, 12, 17, 24, …, …. Berapa suku keenam?",
+			"opsi": [
+				"44",
+				"33",
+				"46",
+				"40",
+				"42"
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Selisihnya 3, 5, 7, 9, 11. Suku kelima 24 + 9 = 33 dan suku keenam 33 + 11 = 44."
+		},
+		{
+			"id": "b60-055",
+			"topik_id": "tiu.perbandingan-kuantitatif",
+			"subtest": "tiu",
+			"materi": "TIU · Perbandingan kuantitatif",
+			"ringkas": "Samakan satuan sebelum membandingkan laju, waktu, atau hasil.",
+			"soal": "Tim P dan Q bersama-sama mengolah 90 data per jam. Tim P sendiri mengolah 54 data per jam. Dengan laju tetap, bandingkan waktu P untuk 108 data dengan waktu Q untuk 72 data.",
+			"opsi": [
+				"Q lebih cepat 30 menit.",
+				"P lebih cepat 30 menit.",
+				"Keduanya 2 jam.",
+				"P lebih cepat 1 jam.",
+				"Q lebih cepat 1 jam."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Laju Q = 90 − 54 = 36 data per jam. Waktu P = 108/54 dan waktu Q = 72/36; masing-masing 2 jam."
+		},
+		{
+			"id": "b60-056",
+			"topik_id": "tiu.aritmetika-sosial",
+			"subtest": "tiu",
+			"materi": "TIU · Aritmetika sosial",
+			"ringkas": "Pastikan nilai yang digunakan sebagai dasar persentase.",
+			"soal": "Dua toko menjual buku berharga awal Rp200.000. Toko A memberi potongan datar Rp42.000. Toko B memberi diskon berturut-turut 10% dan 12%. Tanpa biaya lain, mana lebih murah dan berapa selisihnya?",
+			"opsi": [
+				"A lebih murah Rp400.",
+				"B lebih murah Rp400.",
+				"Kedua harga sama.",
+				"A lebih murah Rp2.000.",
+				"B lebih murah Rp2.000."
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Harga A = 158.000. Harga B = 200.000 × 0,90 × 0,88 = 158.400. Selisihnya 400 rupiah, bukan selisih hasil menjumlahkan persentase."
+		},
+		{
+			"id": "b60-057",
+			"topik_id": "tiu.kecepatan-dan-jarak",
+			"subtest": "tiu",
+			"materi": "TIU · Kecepatan dan jarak",
+			"ringkas": "Gambarkan perjalanan dan tentukan acuan waktunya.",
+			"soal": "Kurir harus tiba pukul 10.15. Jarak 54 km, kecepatan berkendara 36 km/jam, dan ada satu jeda wajib 15 menit. Paling lambat pukul berapa ia berangkat?",
+			"opsi": [
+				"08.30",
+				"08.15",
+				"09.15",
+				"09.00",
+				"08.45"
+			],
+			"bobot": [
+				5,
+				0,
+				0,
+				0,
+				0
+			],
+			"alasan": "Waktu berkendara 54/36 = 1,5 jam. Dengan jeda, diperlukan 1 jam 45 menit. Kurangi dari 10.15 untuk memperoleh 08.30."
+		},
+		{
+			"id": "b60-058",
+			"topik_id": "tiu.analogi-verbal",
+			"subtest": "tiu",
+			"materi": "TIU · Analogi verbal",
+			"ringkas": "Rumuskan hubungan pasangan pertama, lalu pertahankan arahnya.",
+			"soal": "“Resep masakan : hidangan” menunjukkan petunjuk pembuatan dan hasil yang dituju. Pasangan mana paling tepat?",
+			"opsi": [
+				"Piring : hidangan",
+				"Kemeja : pola jahit",
+				"Pola jahit : kemeja",
+				"Benang : jarum",
+				"Penjahit : gunting"
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Pola memberi petunjuk untuk membuat kemeja, seperti resep untuk membuat hidangan. Kemeja–pola jahit membalik arahnya."
+		},
+		{
+			"id": "b60-059",
+			"topik_id": "tiu.penalaran-logis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran logis",
+			"ringkas": "Pisahkan apa yang dinyatakan dari apa yang hanya mungkin.",
+			"soal": "Semua anggota tim merah mengikuti pelatihan. Sebagian peserta pelatihan adalah penerjemah. Kesimpulan mana paling tepat?",
+			"opsi": [
+				"Semua penerjemah anggota tim merah.",
+				"Belum dapat dipastikan ada penerjemah dalam tim merah.",
+				"Sebagian anggota tim merah pasti penerjemah.",
+				"Tidak ada anggota tim merah yang menjadi penerjemah.",
+				"Hanya tim merah yang mengikuti pelatihan."
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Penerjemah yang mengikuti pelatihan bisa seluruhnya di luar tim merah, tetapi bisa pula beririsan. Premis tidak menetapkan irisan itu."
+		},
+		{
+			"id": "b60-060",
+			"topik_id": "tiu.penalaran-analitis",
+			"subtest": "tiu",
+			"materi": "TIU · Penalaran analitis",
+			"ringkas": "Susun posisi yang dibolehkan dan coret yang melanggar syarat.",
+			"soal": "Empat berkas J, K, L, M disusun dari kiri ke kanan. M paling kanan. K di kiri L. Pernyataan tambahan mana sendirian membuat urutan menjadi pasti?",
+			"opsi": [
+				"J di kiri M.",
+				"J bukan paling kanan.",
+				"J tepat di kanan L.",
+				"L di kiri M.",
+				"K bukan paling kanan."
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Jika L langsung disusul J dan K mendahului L, urutannya K–L–J–M. Semua syarat tambahan lain sudah tersirat oleh M paling kanan dan tidak menentukan letak J."
+		},
+		{
+			"id": "b60-061",
+			"topik_id": "tiu.deret-bilangan",
+			"subtest": "tiu",
+			"materi": "TIU · Deret bilangan",
+			"ringkas": "Periksa pola pada urutan suku dan operasi yang diberikan.",
+			"soal": "Larik ganjil dan genap berikut masing-masing aritmetika: 31, 4, 28, 10, …, 16, 22. Berapa suku yang hilang?",
+			"opsi": [
+				"19",
+				"24",
+				"21",
+				"25",
+				"26"
+			],
+			"bobot": [
+				0,
+				0,
+				0,
+				5,
+				0
+			],
+			"alasan": "Suku ganjil 31, 28, 25, 22 turun 3. Suku genap 4, 10, 16 naik 6 dan tidak menentukan suku kelima."
+		},
+		{
+			"id": "b60-062",
+			"topik_id": "tiu.perbandingan-kuantitatif",
+			"subtest": "tiu",
+			"materi": "TIU · Perbandingan kuantitatif",
+			"ringkas": "Samakan satuan sebelum membandingkan laju, waktu, atau hasil.",
+			"soal": "Satu regu menyusun 60 paket dalam 40 menit. Regu lain menyusun 48 paket dalam 24 menit. Keduanya bekerja bersamaan dengan kecepatan tetap selama 12 menit. Berapa paket yang selesai?",
+			"opsi": [
+				"40",
+				"36",
+				"42",
+				"48",
+				"44"
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Laju pertama 60/40 = 1,5 paket per menit, laju kedua 48/24 = 2. Hasil bersama 12 × 3,5 = 42 paket."
+		},
+		{
+			"id": "b60-063",
+			"topik_id": "tiu.aritmetika-sosial",
+			"subtest": "tiu",
+			"materi": "TIU · Aritmetika sosial",
+			"ringkas": "Pastikan nilai yang digunakan sebagai dasar persentase.",
+			"soal": "Toko ingin menerima Rp255.000 sesudah memberi diskon 15% atas harga label. Berapa harga label yang harus dipasang?",
+			"opsi": [
+				"Rp293.250",
+				"Rp300.000",
+				"Rp270.000",
+				"Rp315.000",
+				"Rp285.000"
+			],
+			"bobot": [
+				0,
+				5,
+				0,
+				0,
+				0
+			],
+			"alasan": "Pembayaran adalah 85% harga label. Maka harga label = 255.000/0,85 = 300.000 rupiah."
+		},
+		{
+			"id": "b60-064",
+			"topik_id": "tiu.kecepatan-dan-jarak",
+			"subtest": "tiu",
+			"materi": "TIU · Kecepatan dan jarak",
+			"ringkas": "Gambarkan perjalanan dan tentukan acuan waktunya.",
+			"soal": "Seorang pesepeda bergerak 5 meter per detik selama 12 menit tanpa berhenti. Berapa jarak dalam kilometer?",
+			"opsi": [
+				"6 km",
+				"2,4 km",
+				"3,6 km",
+				"36 km",
+				"0,6 km"
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "12 menit = 720 detik. Jarak = 5 × 720 = 3.600 meter = 3,6 kilometer."
+		},
+		{
+			"id": "b60-065",
+			"topik_id": "tiu.analogi-verbal",
+			"subtest": "tiu",
+			"materi": "TIU · Analogi verbal",
+			"ringkas": "Rumuskan hubungan pasangan pertama, lalu pertahankan arahnya.",
+			"soal": "Hubungan “tembaga : logam” adalah contoh khusus terhadap kelas yang lebih umum. Pasangan mana memiliki arah sama?",
+			"opsi": [
+				"Garam : asin",
+				"Daun : pohon",
+				"Segitiga : poligon",
+				"Air : gelas",
+				"Mamalia : paus"
+			],
+			"bobot": [
+				0,
+				0,
+				5,
+				0,
+				0
+			],
+			"alasan": "Setiap segitiga termasuk poligon. Mamalia–paus membalik urutan kelas–anggota; daun–pohon adalah bagian–keseluruhan."
+		},
+		{
+			"id": "b60-066",
+			"topik_id": "tkp.respons-terhadap-kebutuhan-warga",
+			"subtest": "tkp",
+			"materi": "TKP · Pelayanan publik",
+			"ringkas": "Pertimbangkan kebutuhan warga, privasi, dan antrean yang sedang berjalan.",
+			"soal": "Seorang warga kesulitan membaca teks kecil saat mendaftar di kios layanan. Antrean mulai panjang. Meja pendampingan sedang kosong dan dapat melayani warga tanpa kehilangan nomor antrean. Apa yang Anda lakukan?",
+			"opsi": [
+				"Menyuruh warga kembali besok bersama keluarga.",
+				"Menawarkan meja pendampingan, menjaga nomor antreannya, lalu mendampingi sesuai kebutuhannya.",
+				"Memperbesar teks di kios dan tetap membantu di sana sampai selesai.",
+				"Menunjuk poster panduan di dinding dan kembali memanggil antrean.",
+				"Meminta orang berikutnya memasukkan data pribadi warga agar antrean bergerak."
+			],
+			"bobot": [
+				2,
+				5,
+				4,
+				3,
+				1
+			],
+			"alasan": "Dukungan terbaik memberi akses nyata tanpa memindahkan beban atau membuka data pribadi warga.",
+			"alasan_opsi": [
+				"Menunda layanan yang sebenarnya tersedia hari ini.",
+				"Memenuhi kebutuhan membaca sambil menjaga giliran, privasi, dan kelancaran loket.",
+				"Hambatan membaca teratasi, tetapi kios tetap tertahan meski meja pendampingan tersedia.",
+				"Memberi petunjuk, tetapi tidak memastikan panduan itu bisa dibaca.",
+				"Membuka data kepada orang lain tanpa dasar dan tanpa kebutuhan."
+			]
+		},
+		{
+			"id": "b60-067",
+			"topik_id": "tkp.koordinasi-lintas-unit",
+			"subtest": "tkp",
+			"materi": "TKP · Jejaring kerja",
+			"ringkas": "Periksa apakah koordinasi menghasilkan penanggung jawab dan jadwal yang dapat dijalankan.",
+			"soal": "Dua unit harus mengirim satu laporan Jumat. Unit data baru bisa menyerahkan angka final Kamis, sedangkan unit naskah membutuhkan dua hari untuk menyusun uraian. Bagian uraian yang tidak bergantung pada angka dapat dikerjakan sekarang. Sebagai koordinator, apa langkah pertama Anda?",
+			"opsi": [
+				"Meminta kedua unit menyusun sendiri jadwalnya dan melapor jika gagal.",
+				"Menunggu angka final sebelum menghubungi unit naskah.",
+				"Meminta unit naskah mulai bagian mandiri hari ini dan meminta kabar kemajuan besok.",
+				"Menyepakati bersama bagian yang bisa dimulai, waktu serah data, penanggung jawab, dan pemeriksaan akhir.",
+				"Mengirim angka sementara sebagai angka final agar naskah segera selesai."
+			],
+			"bobot": [
+				3,
+				2,
+				4,
+				5,
+				1
+			],
+			"alasan": "Memulai lebih awal membantu, tetapi tenggat akhir juga bergantung pada serah terima data dan pemeriksaan bersama.",
+			"alasan_opsi": [
+				"Ada delegasi, tetapi ketergantungan antarunit belum ditangani.",
+				"Waktu untuk mengerjakan uraian mandiri terbuang.",
+				"Mengurangi waktu tunggu, tetapi belum menyepakati serah terima dan pemeriksaan dengan unit data.",
+				"Mengatasi ketergantungan kedua unit dengan jadwal, pemilik pekerjaan, dan pemeriksaan yang disepakati.",
+				"Mengorbankan ketepatan laporan dan menyesatkan penerima."
+			]
+		},
+		{
+			"id": "b60-068",
+			"topik_id": "tkp.adaptasi-dalam-keberagaman",
+			"subtest": "tkp",
+			"materi": "TKP · Adaptasi dalam keberagaman",
+			"ringkas": "Nilai kesempatan semua pihak untuk memahami dan berpartisipasi.",
+			"soal": "Pertemuan konsultasi ditempatkan pada jam yang berbenturan dengan kegiatan adat sebagian warga. Jadwal masih dapat digeser dan suara kedua kelompok diperlukan. Apa yang Anda usulkan?",
+			"opsi": [
+				"Meminta warga meninggalkan kegiatan adat sebagai bukti dukungan.",
+				"Menganggap ketidakhadiran sebagai tanda tidak berminat.",
+				"Menyepakati waktu alternatif bersama wakil kedua kelompok dan mengumumkannya lewat kanal yang mereka gunakan.",
+				"Mempertahankan pertemuan dan menerima tanggapan tertulis setelahnya.",
+				"Mengirim ringkasan pertemuan kepada warga yang tidak hadir."
+			],
+			"bobot": [
+				1,
+				2,
+				5,
+				4,
+				3
+			],
+			"alasan": "Pertimbangan utama: menjaga kesempatan kedua kelompok untuk berunding langsung dan memastikan perubahan diketahui.",
+			"alasan_opsi": [
+				"Partisipasi diubah menjadi tekanan terhadap identitas warga.",
+				"Hambatan jadwal keliru diperlakukan sebagai pilihan warga.",
+				"Menjaga kesempatan kedua kelompok untuk berunding langsung dan memastikan perubahan diketahui.",
+				"Masukan tetap tertampung, tetapi warga yang absen tidak bisa menanggapi usul peserta lain secara langsung.",
+				"Informasi tersampaikan tanpa kesempatan memengaruhi pembahasan."
+			]
+		},
+		{
+			"id": "b60-069",
+			"topik_id": "tkp.pemanfaatan-tik",
+			"subtest": "tkp",
+			"materi": "TKP · Pemanfaatan TIK",
+			"ringkas": "Periksa kegunaan teknologi, keamanan data, dan kemampuan pengguna.",
+			"soal": "Teman sekantor kesulitan memakai templat surat baru. Tenggat masih dua hari dan tersedia ruang uji dengan data contoh. Bagaimana Anda membantu?",
+			"opsi": [
+				"Memberikan panduan bergambar serta menawarkan bantuan bila ia menemui kesulitan.",
+				"Menyuruhnya memakai templat lama selama belum ada teguran.",
+				"Meminjamkan akun pribadi agar ia tinggal menyalin dokumen asli.",
+				"Mendemonstrasikan satu contoh lalu mendampingi teman membuat surat uji sendiri dan memeriksa hasilnya.",
+				"Membuatkan surat pertama lalu mengirim hasilnya sebagai contoh."
+			],
+			"bobot": [
+				4,
+				2,
+				1,
+				5,
+				3
+			],
+			"alasan": "Pertimbangan utama: latihan mandiri dan umpan balik menunjukkan apakah ia benar-benar menguasai langkahnya.",
+			"alasan_opsi": [
+				"Panduan bisa dipakai kembali, tetapi pemahaman belum diuji langsung.",
+				"Masalah penggunaan templat baru tidak diselesaikan.",
+				"Berbagi akun menghilangkan akuntabilitas dan membuka akses yang tidak diperlukan.",
+				"Latihan mandiri dan umpan balik menunjukkan apakah ia benar-benar menguasai langkahnya.",
+				"Ada contoh hasil, tetapi proses pembuatannya belum dipelajari."
+			]
+		},
+		{
+			"id": "b60-070",
+			"topik_id": "tkp.tanggung-jawab-kerja",
+			"subtest": "tkp",
+			"materi": "TKP · Tanggung jawab kerja",
+			"ringkas": "Bandingkan mutu hasil, kejujuran proses, dan tanggung jawab tindak lanjut.",
+			"soal": "Satu angka pada laporan bulanan berbeda dengan bukti transaksi. Pemeriksa data ada di kantor, dan masih ada dua jam sebelum pengiriman. Apa langkah Anda?",
+			"opsi": [
+				"Mengirim draf bertanda belum final kepada tim internal tanpa meminta pemeriksaan khusus.",
+				"Menunda seluruh pekerjaan tanpa memberi tahu tim.",
+				"Mengubah angka agar cocok dengan target meskipun berbeda dari bukti.",
+				"Menandai sel bermasalah dan meminta pemeriksa mengonfirmasi sebelum laporan dikirim.",
+				"Mencocokkan bukti bersama pemeriksa, memperbaiki angka yang terkonfirmasi, lalu mencatat perubahan sebelum mengirim."
+			],
+			"bobot": [
+				3,
+				2,
+				1,
+				4,
+				5
+			],
+			"alasan": "Pertimbangan utama: menggabungkan bukti, pemeriksaan silang, dan jejak koreksi dalam waktu yang tersedia.",
+			"alasan_opsi": [
+				"Tidak menyatakan angka final, tetapi sumber selisih belum ditangani.",
+				"Menghindari pengesahan data keliru namun membuat tenggat tidak terkelola.",
+				"Menghasilkan laporan yang tidak dapat dipertanggungjawabkan.",
+				"Menahan angka yang diragukan, tetapi belum menyusun koreksi dan jejaknya bersama pemeriksa.",
+				"Menggabungkan bukti, pemeriksaan silang, dan jejak koreksi dalam waktu yang tersedia."
+			]
+		},
+		{
+			"id": "b60-071",
+			"topik_id": "tkp.sikap-inklusif",
+			"subtest": "tkp",
+			"materi": "TKP · Sikap inklusif",
+			"ringkas": "Nilai perilaku dengan bukti sambil menjaga hak setiap orang.",
+			"soal": "Ketika menyaring pelamar relawan, seorang anggota meminta pelamar dari satu kelompok agama disisihkan. Seleksi belum diputuskan. Sebagai ketua rapat, apa yang Anda lakukan?",
+			"opsi": [
+				"Menolak usul itu dan mengingatkan rapat agar menilai kemampuan pelamar.",
+				"Mengubah agenda dan menunda keputusan seleksi.",
+				"Menolak usul diskriminatif, mengembalikan penilaian ke kriteria tertulis, dan memeriksa agar tak ada berkas tersisih karena identitas.",
+				"Menuliskan usul tersebut sebagai syarat seleksi tambahan.",
+				"Membiarkan anggota tersebut menyaring berkas lalu hanya membaca hasil akhirnya."
+			],
+			"bobot": [
+				4,
+				3,
+				5,
+				1,
+				2
+			],
+			"alasan": "Pertimbangan utama: mengoreksi aturan diskusi dan menguji dampaknya terhadap berkas nyata.",
+			"alasan_opsi": [
+				"Menetapkan norma yang benar tetapi belum memeriksa apakah penilaian awal sudah terpengaruh.",
+				"Menahan keputusan berisiko tetapi membiarkan alasan diskriminatif tanpa koreksi.",
+				"Mengoreksi aturan diskusi dan menguji dampaknya terhadap berkas nyata.",
+				"Mengubah prasangka menjadi aturan resmi.",
+				"Keputusan akhir tetap bergantung pada saringan yang bias."
+			]
+		},
+		{
+			"id": "b60-072",
+			"topik_id": "tkp.respons-terhadap-kebutuhan-warga",
+			"subtest": "tkp",
+			"materi": "TKP · Respons terhadap kebutuhan warga",
+			"ringkas": "Pertimbangkan kebutuhan warga dan hambatan nyata pada layanan.",
+			"soal": "Warga datang membawa nomor antrean yang salah karena mengikuti papan petunjuk lama. Loket tujuan masih buka. Sebagai petugas informasi, apa tindakan Anda?",
+			"opsi": [
+				"Mengantar warga ke loket yang benar dan menjelaskan sistem antreannya.",
+				"Meminta warga menyela antrean orang lain sebagai kompensasi.",
+				"Menghubungi loket tujuan untuk mengarahkan warga sesuai antrean yang berlaku dan menutup petunjuk yang salah sambil melaporkannya.",
+				"Memberi tahu nomor loket tanpa memeriksa apakah warga memahami langkah selanjutnya.",
+				"Menyarankan warga kembali besok walau loket masih buka."
+			],
+			"bobot": [
+				4,
+				1,
+				5,
+				3,
+				2
+			],
+			"alasan": "Pertimbangan utama: membantu warga tanpa menyerobot antrean serta mencegah kesalahan berulang.",
+			"alasan_opsi": [
+				"Masalah warga tertangani tetapi papan masih menyesatkan pengunjung berikutnya.",
+				"Memindahkan kerugian kepada warga lain tanpa dasar.",
+				"Membantu warga tanpa menyerobot antrean serta mencegah kesalahan berulang.",
+				"Arah dasarnya benar, tetapi hambatan praktis belum dipastikan selesai.",
+				"Membebankan perjalanan tambahan yang tidak perlu."
+			]
+		},
+		{
+			"id": "b60-073",
+			"topik_id": "tkp.koordinasi-lintas-unit",
+			"subtest": "tkp",
+			"materi": "TKP · Koordinasi lintas unit",
+			"ringkas": "Periksa siapa yang memiliki informasi, kewenangan, dan tugas lanjutan.",
+			"soal": "Peta dari unit A dan tabel dari unit B memakai kode wilayah berbeda. Keduanya diperlukan untuk laporan bersama. Kedua pengelola punya daftar referensi. Langkah koordinasi mana Anda pilih?",
+			"opsi": [
+				"Menyusun draf padanan dari referensi lalu meminta kedua pengelola memeriksanya.",
+				"Mengganti seluruh kode yang tidak cocok dengan kode ibu kota.",
+				"Mengajak kedua pengelola membuat padanan kode, menguji sampel, dan menyetujui versi rujukan bersama.",
+				"Mengirim kedua daftar tanpa padanan agar penyusun laporan memilih sendiri.",
+				"Memilih daftar yang paling baru tanpa meneliti perubahan kode."
+			],
+			"bobot": [
+				4,
+				1,
+				5,
+				3,
+				2
+			],
+			"alasan": "Pertimbangan utama: kedua pemilik data memeriksa padanan dan memiliki acuan yang sama.",
+			"alasan_opsi": [
+				"Menghasilkan draf yang berguna, tetapi belum menyepakati uji dan versi yang akan dipakai.",
+				"Menciptakan lokasi palsu di laporan.",
+				"Kedua pemilik data memeriksa padanan dan memiliki acuan yang sama.",
+				"Informasi diteruskan tetapi penyusun harus menyelesaikan konflik tanpa pemilik data.",
+				"Tanggal saja tidak membuktikan kecocokan dua sistem."
+			]
+		},
+		{
+			"id": "b60-074",
+			"topik_id": "tkp.adaptasi-dalam-keberagaman",
+			"subtest": "tkp",
+			"materi": "TKP · Adaptasi dalam keberagaman",
+			"ringkas": "Nilai kesempatan semua pihak untuk memahami dan berpartisipasi.",
+			"soal": "Pada sesi dengar pendapat, warga lanjut usia lebih nyaman menyampaikan usul dalam bahasa daerah. Ada fasilitator dwibahasa, sedangkan notulen harus berbahasa Indonesia. Apa tindakan Anda?",
+			"opsi": [
+				"Menerima catatan bahasa daerah untuk diterjemahkan sesudah rapat.",
+				"Mengizinkan usul dalam bahasa daerah dan meminta fasilitator menerjemahkan langsung untuk notulen.",
+				"Meminta fasilitator menerjemahkan, membacakan kembali makna usul kepada warga, lalu mencatat padanannya dalam notulen.",
+				"Membatasi warga tersebut menjadi pendengar karena notulen harus resmi.",
+				"Menirukan logat warga sebagai lelucon sebelum menerima usul."
+			],
+			"bobot": [
+				3,
+				4,
+				5,
+				2,
+				1
+			],
+			"alasan": "Pertimbangan utama: ada akses bahasa, konfirmasi makna, dan dokumen resmi yang dapat digunakan.",
+			"alasan_opsi": [
+				"Usul tidak hilang, tetapi sulit dibahas peserta lain pada saat rapat.",
+				"Partisipasi terbuka, tetapi belum ada kesempatan mengoreksi terjemahan.",
+				"Ada akses bahasa, konfirmasi makna, dan dokumen resmi yang dapat digunakan.",
+				"Menyamakan bahasa dokumen dengan syarat hak berbicara.",
+				"Merendahkan pembicara dan menghambat partisipasi."
+			]
+		},
+		{
+			"id": "b60-075",
+			"topik_id": "tkp.pemanfaatan-tik",
+			"subtest": "tkp",
+			"materi": "TKP · Pemanfaatan TIK",
+			"ringkas": "Periksa kegunaan teknologi, keamanan data, dan kemampuan pengguna.",
+			"soal": "Sistem antrean baru menampilkan nomor identitas lengkap di layar publik. Anda berwenang mengubah tampilan tanpa mengganggu penyimpanan data. Apa tindakan Anda?",
+			"opsi": [
+				"Membagikan foto layar berisi data ke grup umum untuk meminta pendapat.",
+				"Memperkecil ukuran huruf agar data tidak mudah terbaca.",
+				"Mematikan bagian tampilan identitas dan memakai nomor antrean saja.",
+				"Menutup layar sementara sambil meminta arahan teknis.",
+				"Segera menyamarkan identitas, menguji tampilan dari sisi pengunjung, dan melaporkan paparan yang sudah terjadi sesuai prosedur."
+			],
+			"bobot": [
+				1,
+				2,
+				4,
+				3,
+				5
+			],
+			"alasan": "Pertimbangan utama: menghentikan paparan, memastikan koreksi efektif, serta memungkinkan tindak lanjut insiden.",
+			"alasan_opsi": [
+				"Memperluas penyebaran identitas pengunjung.",
+				"Data tetap terbuka dan dapat dibaca atau difoto.",
+				"Paparan berikutnya berhenti, tetapi paparan terdahulu belum ditindaklanjuti.",
+				"Mengurangi paparan seketika, tetapi fungsi antrean ikut terganggu meski koreksi tersedia.",
+				"Menghentikan paparan, memastikan koreksi efektif, serta memungkinkan tindak lanjut insiden."
+			]
+		},
+		{
+			"id": "b60-076",
+			"topik_id": "tkp.tanggung-jawab-kerja",
+			"subtest": "tkp",
+			"materi": "TKP · Tanggung jawab kerja",
+			"ringkas": "Bandingkan mutu hasil, kejujuran proses, dan tanggung jawab tindak lanjut.",
+			"soal": "Tenggat dua tugas tim bertabrakan setelah salah satu anggota sakit. Keduanya penting tetapi satu harus selesai lebih dahulu agar unit lain bisa bekerja. Apa respons Anda?",
+			"opsi": [
+				"Mengambil satu tugas tambahan tanpa menilai sisa kapasitas.",
+				"Memetakan ketergantungan, menyepakati prioritas dan pembagian ulang dengan koordinator, lalu memberi kabar ke unit terdampak.",
+				"Mengusulkan ke koordinator agar tugas penghambat didahulukan disertai perkiraan waktu.",
+				"Menandai kedua tugas selesai agar indikator tidak turun.",
+				"Menunggu anggota yang sakit kembali tanpa memberi kabar."
+			],
+			"bobot": [
+				3,
+				5,
+				4,
+				1,
+				2
+			],
+			"alasan": "Pertimbangan utama: menjaga hasil tim sekaligus mengelola ketergantungan dan komunikasi luar tim.",
+			"alasan_opsi": [
+				"Menunjukkan inisiatif tetapi berisiko menciptakan dua keterlambatan.",
+				"Menjaga hasil tim sekaligus mengelola ketergantungan dan komunikasi luar tim.",
+				"Pilihan prioritas beralasan, tetapi perubahan beban dan dampak ke unit lain belum ditangani.",
+				"Menyembunyikan kondisi kerja yang sebenarnya.",
+				"Ketergantungan dan tenggat tidak terkelola."
+			]
+		},
+		{
+			"id": "b60-077",
+			"topik_id": "tkp.sikap-inklusif",
+			"subtest": "tkp",
+			"materi": "TKP · Sikap inklusif",
+			"ringkas": "Nilai perilaku dengan bukti sambil menjaga hak setiap orang.",
+			"soal": "Di grup kerja tertutup ada pesan yang meminta anggota menjauhi rekan dari kelompok tertentu. Rekan yang disasar meminta bantuan secara pribadi. Apa langkah Anda?",
+			"opsi": [
+				"Mendampingi rekan berkonsultasi dengan pengelola pengaduan secara rahasia.",
+				"Menyarankan rekan keluar dari grup agar persoalan selesai.",
+				"Menyampaikan dukungan pribadi tanpa membahas pilihan tindak lanjut.",
+				"Meneruskan pesan beserta nama korban ke kanal publik.",
+				"Mendengarkan keinginannya, membantu menyimpan bukti secara terbatas, dan menawarkan pendampingan melalui kanal penanganan yang tepat."
+			],
+			"bobot": [
+				4,
+				2,
+				3,
+				1,
+				5
+			],
+			"alasan": "Pertimbangan utama: melindungi pilihan korban serta membuka penanganan berbasis bukti tanpa memperluas paparan.",
+			"alasan_opsi": [
+				"Memberi dukungan nyata, tetapi bukti pesan belum diamankan bila kemudian dihapus.",
+				"Beban penyesuaian diletakkan pada pihak yang disasar.",
+				"Membantu secara emosional saja.",
+				"Membuka identitas dan memperbesar risiko tanpa persetujuan.",
+				"Melindungi pilihan korban serta membuka penanganan berbasis bukti tanpa memperluas paparan."
+			]
+		},
+		{
+			"id": "b60-078",
+			"topik_id": "tkp.respons-terhadap-kebutuhan-warga",
+			"subtest": "tkp",
+			"materi": "TKP · Respons terhadap kebutuhan warga",
+			"ringkas": "Pertimbangkan kebutuhan warga dan hambatan nyata pada layanan.",
+			"soal": "Loket kehilangan koneksi. Prosedur cadangan membolehkan pencatatan manual dengan tanda terima bernomor. Warga sudah mengantre. Langkah Anda?",
+			"opsi": [
+				"Menjelaskan gangguan, menjalankan prosedur manual sesuai urutan, dan memberi tanda terima serta cara memeriksa status.",
+				"Mengirim warga pulang tanpa perkiraan atau alternatif.",
+				"Menawarkan nomor antrean baru saat sistem pulih tanpa memanfaatkan layanan manual.",
+				"Memakai pencatatan manual bernomor dan memberi tanda terima tanpa menjelaskan cara memeriksa status.",
+				"Mencatat berkas di akun pribadi tanpa tanda terima."
+			],
+			"bobot": [
+				5,
+				2,
+				3,
+				4,
+				1
+			],
+			"alasan": "Pertimbangan utama: warga tetap dilayani dengan bukti dan jalur tindak lanjut.",
+			"alasan_opsi": [
+				"Warga tetap dilayani dengan bukti dan jalur tindak lanjut.",
+				"Hambatan sepenuhnya dipindahkan ke warga.",
+				"Urutan lebih tertib daripada membubarkan warga, tetapi layanan yang tersedia tidak digunakan.",
+				"Permohonan terlindungi, tetapi warga belum tahu bagaimana mengikuti kelanjutannya.",
+				"Tidak mengikuti prosedur dan menghilangkan bukti penyerahan resmi."
+			]
+		},
+		{
+			"id": "b60-079",
+			"topik_id": "tkp.koordinasi-lintas-unit",
+			"subtest": "tkp",
+			"materi": "TKP · Koordinasi lintas unit",
+			"ringkas": "Periksa siapa yang memiliki informasi, kewenangan, dan tugas lanjutan.",
+			"soal": "Tim pusat meminta ringkasan hari ini, tetapi dua cabang mengirim angka pada periode pelaporan berbeda. Pemilik data masih bisa dihubungi. Apa tindakan Anda?",
+			"opsi": [
+				"Menjumlahkan kedua angka lalu hanya menyimpan catatan periode untuk diri sendiri.",
+				"Meminta kedua cabang mengirim ulang dengan batas periode yang sama.",
+				"Menyepakati batas periode yang sama, meminta angka yang sebanding, dan memberi pusat waktu pengiriman yang realistis.",
+				"Menggeser tanggal pada judul tabel agar tampak sebanding.",
+				"Mengirim kedua tabel terpisah dengan catatan periode berbeda."
+			],
+			"bobot": [
+				2,
+				4,
+				5,
+				1,
+				3
+			],
+			"alasan": "Pertimbangan utama: menyelesaikan sebab perbedaan sekaligus mengelola harapan penerima.",
+			"alasan_opsi": [
+				"Pembaca bisa menganggap total berasal dari periode yang sama.",
+				"Memperbaiki keterbandingan, tetapi pusat belum diberi kabar mengenai penyesuaian waktu.",
+				"Menyelesaikan sebab perbedaan sekaligus mengelola harapan penerima.",
+				"Memalsukan konteks data.",
+				"Tidak menutupi perbedaan, tetapi belum menghasilkan ringkasan yang diminta."
+			]
+		},
+		{
+			"id": "b60-080",
+			"topik_id": "tkp.adaptasi-dalam-keberagaman",
+			"subtest": "tkp",
+			"materi": "TKP · Adaptasi dalam keberagaman",
+			"ringkas": "Nilai kesempatan semua pihak untuk memahami dan berpartisipasi.",
+			"soal": "Acara layanan kesehatan berlangsung di balai desa yang biasa dipakai bergantian oleh dua komunitas. Waktu yang diusulkan hanya dibicarakan dengan salah satunya. Apa langkah Anda sebelum mengumumkan jadwal?",
+			"opsi": [
+				"Menetapkan waktu pilihan kelompok yang datang lebih dahulu tanpa konsultasi lain.",
+				"Membatasi layanan hanya untuk komunitas yang menyediakan tempat.",
+				"Memilih jam kosong dari kalender tanpa memeriksa kegiatan yang belum tercatat.",
+				"Memeriksa kalender balai dan meminta tanggapan kedua komunitas atas satu usul waktu.",
+				"Mengajak wakil kedua komunitas memeriksa jadwal penggunaan dan menyepakati waktu yang tidak menyingkirkan salah satu pihak."
+			],
+			"bobot": [
+				2,
+				1,
+				3,
+				4,
+				5
+			],
+			"alasan": "Pertimbangan utama: memastikan pihak terdampak dapat menentukan solusi sebelum jadwal mengikat.",
+			"alasan_opsi": [
+				"Mengabaikan pengguna balai yang juga terdampak.",
+				"Mengubah penggunaan ruang menjadi pembatasan hak layanan.",
+				"Ada dasar jadwal tetapi pengetahuan lokal belum terpakai.",
+				"Membuka konsultasi tetapi belum menyelesaikan kemungkinan benturan secara bersama.",
+				"Memastikan pihak terdampak dapat menentukan solusi sebelum jadwal mengikat."
+			]
+		},
+		{
+			"id": "b60-081",
+			"topik_id": "tkp.pemanfaatan-tik",
+			"subtest": "tkp",
+			"materi": "TKP · Pemanfaatan TIK",
+			"ringkas": "Periksa kegunaan teknologi, keamanan data, dan kemampuan pengguna.",
+			"soal": "Unit Anda menguji formulir daring baru. Pengembang meminta contoh isian untuk mengecek validasi kolom, bukan isi berkas warga. Apa yang Anda kirim?",
+			"opsi": [
+				"Seluruh basis data warga melalui tautan terbuka agar pengembang memilih sendiri.",
+				"Salinan berkas asli yang hanya dihapus namanya walau nomor identitas masih terlihat.",
+				"Formulir kosong beserta daftar kolom tanpa contoh isian.",
+				"Data rekaan yang mencakup isian normal dan kasus batas, melalui lingkungan uji resmi.",
+				"Beberapa data rekaan normal di lingkungan uji resmi."
+			],
+			"bobot": [
+				1,
+				2,
+				3,
+				5,
+				4
+			],
+			"alasan": "Pertimbangan utama: memenuhi tujuan pengujian tanpa menggunakan identitas warga dan mencakup kasus penting.",
+			"alasan_opsi": [
+				"Mengekspos data pribadi secara luas dan tidak diperlukan.",
+				"Penghapusan nama belum menghilangkan kemampuan mengenali warga.",
+				"Aman tetapi tidak cukup untuk mencoba aturan validasi.",
+				"Memenuhi tujuan pengujian tanpa menggunakan identitas warga dan mencakup kasus penting.",
+				"Privasi terjaga tetapi validasi batas belum teruji."
+			]
+		},
+		{
+			"id": "b60-082",
+			"topik_id": "tkp.tanggung-jawab-kerja",
+			"subtest": "tkp",
+			"materi": "TKP · Tanggung jawab kerja",
+			"ringkas": "Bandingkan mutu hasil, kejujuran proses, dan tanggung jawab tindak lanjut.",
+			"soal": "Anda mengirim surat dengan lampiran versi kemarin. Penerima belum mengambil keputusan dan Anda memiliki versi final yang disetujui. Apa tindakan Anda?",
+			"opsi": [
+				"Segera menarik atau menandai lampiran lama tidak berlaku, mengirim versi final, dan meminta konfirmasi versi yang dipakai.",
+				"Menghubungi penerima untuk menunda keputusan tanpa mengirim pengganti yang sudah tersedia.",
+				"Mengirim versi final dengan penjelasan bahwa lampiran itu menggantikan yang lama.",
+				"Menghapus pesan terkirim dari arsip pribadi lalu menyangkal pernah mengirimnya.",
+				"Menunggu penerima membandingkan sendiri kedua versi."
+			],
+			"bobot": [
+				5,
+				3,
+				4,
+				1,
+				2
+			],
+			"alasan": "Pertimbangan utama: mengoreksi kesalahan sekaligus memastikan keputusan tidak memakai berkas lama.",
+			"alasan_opsi": [
+				"Mengoreksi kesalahan sekaligus memastikan keputusan tidak memakai berkas lama.",
+				"Mencegah tindakan prematur tetapi menahan penyelesaian.",
+				"Koreksi jelas, tetapi belum ada konfirmasi berkas mana yang benar-benar dipakai.",
+				"Menghilangkan akuntabilitas tanpa memperbaiki dokumen penerima.",
+				"Risiko memakai versi salah tetap ada."
+			]
+		},
+		{
+			"id": "b60-083",
+			"topik_id": "tkp.sikap-inklusif",
+			"subtest": "tkp",
+			"materi": "TKP · Sikap inklusif",
+			"ringkas": "Nilai perilaku dengan bukti sambil menjaga hak setiap orang.",
+			"soal": "Seorang narasumber meminta Anda tidak mengundang komunitas tertentu ke dialog publik karena berbeda pandangan. Peserta wajib mematuhi tata tertib yang sama. Apa respons Anda?",
+			"opsi": [
+				"Mengundang komunitas itu hanya sebagai penonton tanpa hak yang sama.",
+				"Membatalkan undangan komunitas tersebut untuk menyenangkan narasumber.",
+				"Mempertahankan undangan berdasarkan kriteria terbuka dan menegaskan aturan diskusi berlaku bagi semua peserta.",
+				"Menolak permintaan pengecualian dan mempertahankan daftar undangan yang memenuhi syarat.",
+				"Menunda pengiriman semua undangan untuk berkonsultasi lagi."
+			],
+			"bobot": [
+				2,
+				1,
+				5,
+				4,
+				3
+			],
+			"alasan": "Pertimbangan utama: menjaga hak hadir dan mengelola risiko perilaku dengan syarat yang setara.",
+			"alasan_opsi": [
+				"Menciptakan pembatasan berdasarkan identitas kelompok.",
+				"Memberi veto diskriminatif kepada satu pihak.",
+				"Menjaga hak hadir dan mengelola risiko perilaku dengan syarat yang setara.",
+				"Akses terjaga, tetapi kekhawatiran tentang perilaku belum dijawab dengan aturan diskusi.",
+				"Tidak langsung mengecualikan siapa pun, tetapi acara tertunda padahal kriterianya jelas."
+			]
+		},
+		{
+			"id": "b60-084",
+			"topik_id": "tkp.respons-terhadap-kebutuhan-warga",
+			"subtest": "tkp",
+			"materi": "TKP · Respons terhadap kebutuhan warga",
+			"ringkas": "Pertimbangkan kebutuhan warga dan hambatan nyata pada layanan.",
+			"soal": "Warga tunanetra ingin mengetahui isi surat hasil permohonannya. Ada ruang konsultasi kosong, dan surat itu berisi data pribadi. Apa respons Anda?",
+			"opsi": [
+				"Menanyakan cara bantuan yang ia kehendaki, menawarkan ruang privat, lalu menjelaskan isi dan langkah berikutnya sesuai pilihannya.",
+				"Membacakan surat keras-keras di antrean tanpa bertanya.",
+				"Meminta warga mencari pendamping sendiri sebelum dilayani.",
+				"Menawarkan membacakan surat di ruang privat dan menunggu persetujuannya.",
+				"Memberikan nomor layanan informasi untuk ditanyakan nanti."
+			],
+			"bobot": [
+				5,
+				1,
+				2,
+				4,
+				3
+			],
+			"alasan": "Pertimbangan utama: menjaga kendali warga atas bantuan, kerahasiaan, dan pemahaman hasil.",
+			"alasan_opsi": [
+				"Menjaga kendali warga atas bantuan, kerahasiaan, dan pemahaman hasil.",
+				"Mengungkap data dan mengabaikan pilihan warga.",
+				"Menjadikan pendamping syarat yang tidak diperlukan.",
+				"Menjaga privasi dan persetujuan, tetapi belum menggali bentuk bantuan lain atau langkah lanjut.",
+				"Ada jalur bantuan tetapi kebutuhan saat ini belum terjawab."
+			]
+		},
+		{
+			"id": "b60-085",
+			"topik_id": "tkp.koordinasi-lintas-unit",
+			"subtest": "tkp",
+			"materi": "TKP · Koordinasi lintas unit",
+			"ringkas": "Periksa siapa yang memiliki informasi, kewenangan, dan tugas lanjutan.",
+			"soal": "Unit mitra menyatakan tidak mampu memenuhi seluruh permintaan narasumber. Dua sesi inti wajib terlaksana; sesi pendukung dapat dijadwal ulang. Apa yang Anda usulkan?",
+			"opsi": [
+				"Mencantumkan nama narasumber yang belum menyetujui jadwal.",
+				"Mengamankan narasumber untuk sesi inti dan menunda sesi pendukung secara terbuka.",
+				"Mendesak unit mitra menjanjikan seluruh sesi meski kapasitasnya tidak cukup.",
+				"Meneruskan daftar kekurangan ke panitia tanpa mengusulkan prioritas.",
+				"Menyepakati narasumber untuk sesi inti, mencari mitra lain bagi sisa kebutuhan, dan mengonfirmasi perubahan jadwal kepada semua pihak."
+			],
+			"bobot": [
+				1,
+				4,
+				2,
+				3,
+				5
+			],
+			"alasan": "Pertimbangan utama: memprioritaskan hasil wajib sambil mengelola kekurangan dan informasi peserta.",
+			"alasan_opsi": [
+				"Memberi informasi palsu kepada peserta dan mitra.",
+				"Tujuan utama terjaga, tetapi alternatif bagi sesi pendukung belum dijajaki.",
+				"Komitmen tidak realistis berisiko gagal mendadak.",
+				"Masalah terlihat tetapi belum menjadi keputusan kerja.",
+				"Memprioritaskan hasil wajib sambil mengelola kekurangan dan informasi peserta."
+			]
+		},
+		{
+			"id": "b60-086",
+			"topik_id": "tkp.adaptasi-dalam-keberagaman",
+			"subtest": "tkp",
+			"materi": "TKP · Adaptasi dalam keberagaman",
+			"ringkas": "Nilai kesempatan semua pihak untuk memahami dan berpartisipasi.",
+			"soal": "Dalam diskusi perencanaan, pendatang baru tidak memahami istilah lokal untuk batas lahan. Istilah itu penting bagi warga lama. Sebagai fasilitator, apa yang Anda lakukan?",
+			"opsi": [
+				"Menghapus semua istilah lokal dan meremehkannya sebagai kebiasaan lama.",
+				"Meminta pendatang mengikuti keputusan tanpa bertanya.",
+				"Meminta warga menjelaskan istilah dengan contoh pada peta lalu merangkum maknanya untuk dikonfirmasi semua pihak.",
+				"Menambahkan padanan bahasa Indonesia di sebelah istilah lokal pada bahan rapat.",
+				"Membagikan daftar istilah setelah keputusan disahkan."
+			],
+			"bobot": [
+				1,
+				2,
+				5,
+				4,
+				3
+			],
+			"alasan": "Pertimbangan utama: mempertahankan pengetahuan lokal sekaligus menguji pemahaman bersama.",
+			"alasan_opsi": [
+				"Menghilangkan makna setempat dan merendahkan warga.",
+				"Mengorbankan partisipasi demi kelancaran sesaat.",
+				"Mempertahankan pengetahuan lokal sekaligus menguji pemahaman bersama.",
+				"Membantu akses bahasa, tetapi belum memeriksa apakah padanan menunjuk batas yang sama.",
+				"Menyediakan rujukan terlambat untuk memengaruhi keputusan."
+			]
+		},
+		{
+			"id": "b60-087",
+			"topik_id": "tkp.pemanfaatan-tik",
+			"subtest": "tkp",
+			"materi": "TKP · Pemanfaatan TIK",
+			"ringkas": "Periksa kegunaan teknologi, keamanan data, dan kemampuan pengguna.",
+			"soal": "Dashboard tim sulit dibaca oleh rekan yang kesulitan membedakan merah dan hijau. Anda bisa mengubah desain tanpa mengganti data. Apa perbaikan terbaik?",
+			"opsi": [
+				"Meningkatkan kecerahan merah dan hijau tanpa penanda lain.",
+				"Mengecualikan rekan tersebut dari peninjauan dashboard.",
+				"Menambah label teks dan simbol pada status, lalu menguji keterbacaan bersama pengguna yang mengalami hambatan.",
+				"Membagikan tabel teks terpisah yang diperbarui manual.",
+				"Menambah label teks pada setiap status tanpa menunggu perubahan sistem besar."
+			],
+			"bobot": [
+				2,
+				1,
+				5,
+				3,
+				4
+			],
+			"alasan": "Pertimbangan utama: status tidak lagi bergantung pada warna dan hasil perbaikan diuji oleh pengguna.",
+			"alasan_opsi": [
+				"Perbedaan tetap disampaikan lewat warna saja.",
+				"Menghilangkan partisipasi alih-alih menghilangkan hambatan.",
+				"Status tidak lagi bergantung pada warna dan hasil perbaikan diuji oleh pengguna.",
+				"Ada alternatif, tetapi versi manual mudah tertinggal dari dashboard.",
+				"Mengurangi ketergantungan pada warna, tetapi keterbacaan aktual belum diperiksa."
+			]
+		},
+		{
+			"id": "b60-088",
+			"topik_id": "tkp.tanggung-jawab-kerja",
+			"subtest": "tkp",
+			"materi": "TKP · Tanggung jawab kerja",
+			"ringkas": "Bandingkan mutu hasil, kejujuran proses, dan tanggung jawab tindak lanjut.",
+			"soal": "Saat serah terima sif, dua permohonan masih menunggu konfirmasi dari unit lain. Petugas berikutnya belum mengetahui tenggatnya. Apa yang Anda lakukan?",
+			"opsi": [
+				"Menyampaikan pengingat lisan tanpa memperbarui log.",
+				"Mencatat status dan tenggat di log resmi serta memberi tahu petugas pengganti.",
+				"Menandai permohonan selesai karena sif Anda berakhir.",
+				"Mencatat status, pemilik tindak lanjut, kontak unit, dan tenggat lalu mengonfirmasi penerimaan oleh petugas sif berikut.",
+				"Membiarkan berkas di meja agar ditemukan sendiri."
+			],
+			"bobot": [
+				3,
+				4,
+				1,
+				5,
+				2
+			],
+			"alasan": "Pertimbangan utama: pekerjaan terbuka dapat dilanjutkan tanpa kehilangan tanggung jawab atau waktu.",
+			"alasan_opsi": [
+				"Petugas mungkin tahu, tetapi informasi mudah hilang.",
+				"Informasi penting tersedia, tetapi kontak dan kepastian penanggung jawab belum lengkap.",
+				"Status palsu dapat menghentikan tindak lanjut warga.",
+				"Pekerjaan terbuka dapat dilanjutkan tanpa kehilangan tanggung jawab atau waktu.",
+				"Tidak jelas apakah berkas perlu tindakan atau sekadar arsip."
+			]
+		},
+		{
+			"id": "b60-089",
+			"topik_id": "tkp.sikap-inklusif",
+			"subtest": "tkp",
+			"materi": "TKP · Sikap inklusif",
+			"ringkas": "Nilai perilaku dengan bukti sambil menjaga hak setiap orang.",
+			"soal": "Ada pengaduan anonim bahwa pegawai menghalangi akses layanan karena asal daerah. Belum ada kesimpulan. Anda menerima pengaduan itu. Apa yang dilakukan?",
+			"opsi": [
+				"Menolak otomatis semua pengaduan anonim tanpa memeriksa substansinya.",
+				"Menyimpan catatan untuk menunggu laporan serupa.",
+				"Mencatat dugaan, mencari bukti layanan yang relevan secara rahasia, dan meneruskan untuk pemeriksaan sesuai prosedur.",
+				"Mengumumkan nama pegawai sebagai pelaku sebelum pemeriksaan.",
+				"Meneruskan pengaduan ke unit berwenang dengan catatan bahwa isinya belum terverifikasi."
+			],
+			"bobot": [
+				2,
+				3,
+				5,
+				1,
+				4
+			],
+			"alasan": "Pertimbangan utama: pengaduan ditangani tanpa menghakimi atau membuka identitas sebelum bukti diperiksa.",
+			"alasan_opsi": [
+				"Dugaan yang mungkin dapat diperiksa terabaikan.",
+				"Ada jejak tetapi belum ada pemeriksaan atas hambatan saat ini.",
+				"Pengaduan ditangani tanpa menghakimi atau membuka identitas sebelum bukti diperiksa.",
+				"Melanggar keadilan prosedural dan bisa menimbulkan persekusi.",
+				"Jalur benar dan status jelas, tetapi bahan pemeriksaan awal belum dihimpun."
+			]
+		},
+		{
+			"id": "b60-090",
+			"topik_id": "tkp.respons-terhadap-kebutuhan-warga",
+			"subtest": "tkp",
+			"materi": "TKP · Respons terhadap kebutuhan warga",
+			"ringkas": "Pertimbangkan kebutuhan warga dan hambatan nyata pada layanan.",
+			"soal": "Permohonan warga kurang satu dokumen. Aturan membolehkan melengkapi melalui kanal daring sampai besok tanpa mengulang antrean. Warga belum tahu caranya. Apa respons Anda?",
+			"opsi": [
+				"Menunjuk halaman umum situs tanpa menjelaskan dokumen mana yang kurang.",
+				"Menjelaskan kekurangan spesifik, menunjukkan kanal resmi dan tenggat, lalu memastikan warga memahami cara mengecek penerimaannya.",
+				"Mengharuskan warga mengulang antrean besok walau jalur daring sah.",
+				"Memberikan daftar kekurangan, tautan resmi, dan batas waktu tertulis.",
+				"Meloloskan permohonan tanpa dokumen agar warga tidak perlu kembali."
+			],
+			"bobot": [
+				3,
+				5,
+				2,
+				4,
+				1
+			],
+			"alasan": "Pertimbangan utama: membantu menyelesaikan hambatan sampai pada bukti bahwa unggahan diterima.",
+			"alasan_opsi": [
+				"Menyediakan sumber tetapi warga masih harus menebak tindak lanjut.",
+				"Membantu menyelesaikan hambatan sampai pada bukti bahwa unggahan diterima.",
+				"Menciptakan beban yang tidak dituntut aturan.",
+				"Informasi inti jelas, tetapi pemahaman dan cara mengecek penerimaan belum dipastikan.",
+				"Melanggar persyaratan dan menimbulkan perlakuan tidak setara."
+			]
+		},
+		{
+			"id": "b60-091",
+			"topik_id": "tkp.koordinasi-lintas-unit",
+			"subtest": "tkp",
+			"materi": "TKP · Koordinasi lintas unit",
+			"ringkas": "Periksa siapa yang memiliki informasi, kewenangan, dan tugas lanjutan.",
+			"soal": "Tiga unit mengadakan survei lapangan di lokasi yang sama. Warga mengeluh ditanya berulang kali, tetapi tiap unit memiliki pertanyaan wajib berbeda. Apa usul Anda?",
+			"opsi": [
+				"Menyelaraskan jadwal kunjungan dan meminta unit memakai satu daftar pertanyaan umum.",
+				"Memberi warga daftar jadwal tiga survei terpisah.",
+				"Menyebarkan semua jawaban pribadi ke grup terbuka agar siapa saja dapat memakai.",
+				"Memetakan pertanyaan bersama dan khusus, menyepakati kunjungan terkoordinasi serta akses data sesuai kewenangan.",
+				"Membatalkan survei dua unit tanpa menilai kebutuhan wajibnya."
+			],
+			"bobot": [
+				4,
+				3,
+				1,
+				5,
+				2
+			],
+			"alasan": "Pertimbangan utama: mengurangi pengulangan tanpa menghapus kebutuhan atau membuka seluruh data.",
+			"alasan_opsi": [
+				"Mengurangi beban, tetapi pertanyaan wajib khusus belum dipetakan.",
+				"Lebih transparan tetapi pertanyaan berulang tetap terjadi.",
+				"Berbagi data tanpa pembatasan bukan koordinasi yang sah.",
+				"Mengurangi pengulangan tanpa menghapus kebutuhan atau membuka seluruh data.",
+				"Meringankan kunjungan dengan mengorbankan kewajiban unit."
+			]
+		},
+		{
+			"id": "b60-092",
+			"topik_id": "tkp.adaptasi-dalam-keberagaman",
+			"subtest": "tkp",
+			"materi": "TKP · Adaptasi dalam keberagaman",
+			"ringkas": "Nilai kesempatan semua pihak untuk memahami dan berpartisipasi.",
+			"soal": "Panitia menjadwalkan kegiatan layanan penuh hari di desa. Sebagian warga menyampaikan kebutuhan waktu ibadah yang berbeda. Jadwal cukup lentur. Apa langkah Anda?",
+			"opsi": [
+				"Mendata kebutuhan waktu secara sukarela lalu mengatur giliran petugas dan jeda agar layanan serta kesempatan beribadah tetap tersedia.",
+				"Mensyaratkan pengungkapan keyakinan secara terbuka sebelum warga boleh memilih jam.",
+				"Menyediakan beberapa pilihan jam kunjungan dan mengumumkannya kepada warga.",
+				"Meminta warga yang waktunya berbenturan datang ke desa lain.",
+				"Menyediakan satu jeda umum berdasarkan kebiasaan mayoritas."
+			],
+			"bobot": [
+				5,
+				1,
+				4,
+				2,
+				3
+			],
+			"alasan": "Pertimbangan utama: penjadwalan didasarkan pada kebutuhan nyata dan menjaga kontinuitas layanan.",
+			"alasan_opsi": [
+				"Penjadwalan didasarkan pada kebutuhan nyata dan menjaga kontinuitas layanan.",
+				"Mengubah akomodasi menjadi tekanan membuka identitas.",
+				"Memberi keluwesan warga, tetapi kesiapan giliran petugas belum diperiksa.",
+				"Memindahkan beban tanpa mencoba menyesuaikan jadwal yang lentur.",
+				"Ada akomodasi terbatas yang mungkin tidak menjawab kebutuhan lain."
+			]
+		},
+		{
+			"id": "b60-093",
+			"topik_id": "tkp.pemanfaatan-tik",
+			"subtest": "tkp",
+			"materi": "TKP · Pemanfaatan TIK",
+			"ringkas": "Periksa kegunaan teknologi, keamanan data, dan kemampuan pengguna.",
+			"soal": "Pedoman kerja kolaboratif disimpan di beberapa folder dan staf kerap memakai versi lama. Anda mengelola ruang kerja digital tim. Langkah mana Anda pilih?",
+			"opsi": [
+				"Menambahkan tanggal pada nama file di setiap folder.",
+				"Menetapkan satu dokumen rujukan dengan riwayat versi, membatasi hak ubah, dan mengarahkan tautan lama ke rujukan itu.",
+				"Membuat folder rujukan resmi dengan versi terkini dan memberi tahu tim.",
+				"Meminta semua orang menyimpan salinan pribadi sebagai acuan permanen.",
+				"Menghapus semua dokumen tanpa cadangan sebelum memeriksa versi final."
+			],
+			"bobot": [
+				3,
+				5,
+				4,
+				2,
+				1
+			],
+			"alasan": "Pertimbangan utama: mengelola versi, akses, serta kebiasaan staf yang masih membuka tautan lama.",
+			"alasan_opsi": [
+				"Membantu membandingkan versi tetapi tetap membiarkan banyak salinan aktif.",
+				"Mengelola versi, akses, serta kebiasaan staf yang masih membuka tautan lama.",
+				"Ada sumber tunggal, tetapi salinan atau tautan lama masih mudah dipakai tanpa sadar.",
+				"Salinan segera tertinggal ketika pedoman berubah.",
+				"Menghilangkan jejak dan berisiko kehilangan pedoman yang sah."
+			]
+		},
+		{
+			"id": "b60-094",
+			"topik_id": "tkp.tanggung-jawab-kerja",
+			"subtest": "tkp",
+			"materi": "TKP · Tanggung jawab kerja",
+			"ringkas": "Bandingkan mutu hasil, kejujuran proses, dan tanggung jawab tindak lanjut.",
+			"soal": "Anda diminta menandatangani daftar pemeriksaan alat. Satu alat belum diperiksa karena ruangnya terkunci. Koordinator masih ada dan alat itu dibutuhkan besok. Apa langkah Anda?",
+			"opsi": [
+				"Menandai item tertunda dan segera memberi tahu koordinator.",
+				"Menandatangani semua item sebagai diperiksa agar laporan cepat selesai.",
+				"Meninggalkan kolom kosong tanpa keterangan.",
+				"Menyalin hasil bulan lalu karena alat jarang berubah.",
+				"Menandai item belum diperiksa, mengatur akses dengan koordinator, dan memperbarui daftar setelah pemeriksaan nyata."
+			],
+			"bobot": [
+				4,
+				1,
+				3,
+				2,
+				5
+			],
+			"alasan": "Pertimbangan utama: catatan jujur dan kebutuhan besok sama-sama ditangani.",
+			"alasan_opsi": [
+				"Risiko terlihat, tetapi waktu dan cara pemeriksaan belum disepakati.",
+				"Memberikan pengesahan yang diketahui tidak benar.",
+				"Tidak memberi pernyataan palsu, tetapi arti kolom dan tindak lanjut tidak jelas.",
+				"Hasil lama bukan bukti kondisi saat ini.",
+				"Catatan jujur dan kebutuhan besok sama-sama ditangani."
+			]
+		},
+		{
+			"id": "b60-095",
+			"topik_id": "tkp.sikap-inklusif",
+			"subtest": "tkp",
+			"materi": "TKP · Sikap inklusif",
+			"ringkas": "Nilai perilaku dengan bukti sambil menjaga hak setiap orang.",
+			"soal": "Pada rapat tim, candaan mengaitkan kemampuan kerja dengan asal etnis. Rekan yang disasar terdiam. Sebagai pemimpin rapat, apa respons Anda?",
+			"opsi": [
+				"Menghentikan candaan secara tenang, menegaskan penilaian berbasis kerja, lalu menawarkan dukungan pribadi kepada rekan yang disasar.",
+				"Beralih ke topik berikut agar candaan tidak berlanjut.",
+				"Menghentikan candaan dan mengembalikan penilaian ke bukti kinerja.",
+				"Menyarankan rekan yang disasar jangan terlalu peka.",
+				"Mengulang candaan agar suasana dianggap akrab."
+			],
+			"bobot": [
+				5,
+				3,
+				4,
+				2,
+				1
+			],
+			"alasan": "Pertimbangan utama: mengoreksi norma di forum dan memperhatikan dampak tanpa memaksa korban berbicara.",
+			"alasan_opsi": [
+				"Mengoreksi norma di forum dan memperhatikan dampak tanpa memaksa korban berbicara.",
+				"Meredakan situasi sesaat tanpa menjelaskan batas perilaku.",
+				"Melindungi jalannya rapat tetapi dukungan setelah kejadian belum diberikan.",
+				"Membebankan akibat candaan kepada korban.",
+				"Memperkuat stereotip dan memperluas dampaknya."
+			]
+		},
+		{
+			"id": "b60-096",
+			"topik_id": "tkp.respons-terhadap-kebutuhan-warga",
+			"subtest": "tkp",
+			"materi": "TKP · Respons terhadap kebutuhan warga",
+			"ringkas": "Pertimbangkan kebutuhan warga dan hambatan nyata pada layanan.",
+			"soal": "Warga menerima dua jawaban berbeda mengenai waktu pengambilan dokumen. Anda dapat melihat status resmi berkasnya. Bagaimana membantu?",
+			"opsi": [
+				"Menjanjikan dokumen siap hari ini tanpa memeriksa sistem.",
+				"Memeriksa status resmi dan memberi waktu pengambilan beserta nomor rujukan.",
+				"Meminta warga menelepon lagi besok tanpa memeriksa status yang tersedia.",
+				"Memeriksa status resmi, menyampaikan waktu dan rujukan yang dapat dicek, lalu melaporkan sumber informasi yang bertentangan untuk diperbaiki.",
+				"Memilih waktu yang paling sering disebut petugas lain."
+			],
+			"bobot": [
+				1,
+				4,
+				3,
+				5,
+				2
+			],
+			"alasan": "Pertimbangan utama: menyelesaikan kebutuhan warga dan mencegah kebingungan serupa.",
+			"alasan_opsi": [
+				"Janji tak berdasar berpotensi merugikan warga.",
+				"Jawaban dapat diuji, tetapi penyebab dua informasi belum ditindaklanjuti.",
+				"Ada jalur lanjutan tetapi bantuan tertunda tanpa alasan.",
+				"Menyelesaikan kebutuhan warga dan mencegah kebingungan serupa.",
+				"Frekuensi ucapan bukan bukti status berkas."
+			]
+		},
+		{
+			"id": "b60-097",
+			"topik_id": "tkp.koordinasi-lintas-unit",
+			"subtest": "tkp",
+			"materi": "TKP · Koordinasi lintas unit",
+			"ringkas": "Periksa siapa yang memiliki informasi, kewenangan, dan tugas lanjutan.",
+			"soal": "Dalam proyek lintas dinas, mitra menolak format laporan Anda karena dua kolom wajib mereka tidak tersedia. Tenggat masih seminggu. Apa tindakan Anda?",
+			"opsi": [
+				"Menambahkan dua kolom yang diminta dan mengirim draf untuk tanggapan mitra.",
+				"Meminta mitra melampirkan dua kolom dalam dokumen terpisah untuk sementara.",
+				"Mengisi dua kolom dengan angka perkiraan tanpa memberi tahu mitra.",
+				"Membandingkan persyaratan kedua pihak, menyusun format gabungan, dan menguji satu contoh sebelum meminta persetujuan.",
+				"Memaksa mitra memakai format awal tanpa membahas kebutuhan wajibnya."
+			],
+			"bobot": [
+				4,
+				3,
+				1,
+				5,
+				2
+			],
+			"alasan": "Pertimbangan utama: menjawab perbedaan kebutuhan dan memeriksa bahwa format dapat dijalankan.",
+			"alasan_opsi": [
+				"Responsif, tetapi belum menguji apakah semua persyaratan kedua pihak terpenuhi.",
+				"Data bisa terkumpul, tetapi rekonsiliasi dua dokumen menambah pekerjaan.",
+				"Membuat kelengkapan semu dengan data yang tidak sahih.",
+				"Menjawab perbedaan kebutuhan dan memeriksa bahwa format dapat dijalankan.",
+				"Laporan berisiko tidak dapat diterima."
+			]
+		},
+		{
+			"id": "b60-098",
+			"topik_id": "tkp.adaptasi-dalam-keberagaman",
+			"subtest": "tkp",
+			"materi": "TKP · Adaptasi dalam keberagaman",
+			"ringkas": "Nilai kesempatan semua pihak untuk memahami dan berpartisipasi.",
+			"soal": "Anda merancang materi keselamatan untuk pasar yang pedagangnya memakai beberapa bahasa. Pesan harus singkat dan tidak boleh berubah makna. Apa langkah Anda?",
+			"opsi": [
+				"Memakai ilustrasi dan terjemahan sederhana lalu menguji pemahaman dengan perwakilan pengguna sebelum mencetak.",
+				"Mengganti terjemahan dengan stereotip tentang kelompok pedagang.",
+				"Mengandalkan pedagang lain untuk selalu menerjemahkan tanpa pembekalan.",
+				"Menyediakan materi dwibahasa yang diperiksa penerjemah kompeten.",
+				"Membuat poster satu bahasa dengan ukuran huruf lebih besar."
+			],
+			"bobot": [
+				5,
+				1,
+				2,
+				4,
+				3
+			],
+			"alasan": "Pertimbangan utama: menjangkau keragaman bahasa dan memeriksa apakah tindakan yang dipahami tetap benar.",
+			"alasan_opsi": [
+				"Menjangkau keragaman bahasa dan memeriksa apakah tindakan yang dipahami tetap benar.",
+				"Merendahkan pengguna dan mengaburkan pesan keselamatan.",
+				"Pesan bergantung pada perantara yang tidak terjamin tersedia atau akurat.",
+				"Akurasi bahasa diperhatikan, tetapi belum diketahui bagaimana pedagang menafsirkan pesan.",
+				"Membantu keterbacaan visual tetapi tidak menyelesaikan hambatan bahasa."
+			]
+		},
+		{
+			"id": "b60-099",
+			"topik_id": "tkp.pemanfaatan-tik",
+			"subtest": "tkp",
+			"materi": "TKP · Pemanfaatan TIK",
+			"ringkas": "Periksa kegunaan teknologi, keamanan data, dan kemampuan pengguna.",
+			"soal": "Tim meminta Anda mengotomatiskan rekap bulanan. Rumus baru sudah berjalan pada satu contoh, tetapi belum dibandingkan dengan rekap manual. Apa langkah sebelum dipakai sebagai hasil resmi?",
+			"opsi": [
+				"Mengubah hasil manual agar selalu sama dengan rumus baru.",
+				"Menguji beberapa kasus termasuk data kosong dan koreksi, membandingkan dengan hasil manual, serta mendokumentasikan cara melaporkan selisih.",
+				"Menjalankan rekap baru dan manual berdampingan selama satu periode lalu membandingkannya.",
+				"Menggunakan rekap baru hanya sebagai draf berlabel percobaan tanpa pengujian lanjutan.",
+				"Langsung mengganti cara lama karena satu contoh cocok."
+			],
+			"bobot": [
+				1,
+				5,
+				4,
+				3,
+				2
+			],
+			"alasan": "Pertimbangan utama: mengukur ketepatan pada variasi nyata dan menyiapkan penanganan kesalahan.",
+			"alasan_opsi": [
+				"Menghilangkan pembanding independen dan menyembunyikan kesalahan.",
+				"Mengukur ketepatan pada variasi nyata dan menyiapkan penanganan kesalahan.",
+				"Ada pembanding nyata, tetapi kasus batas yang tidak muncul selama periode itu belum diuji.",
+				"Menghindari klaim final tetapi belum membangun bukti kelayakan.",
+				"Satu hasil tidak menguji variasi penting."
+			]
+		},
+		{
+			"id": "b60-100",
+			"topik_id": "tkp.tanggung-jawab-kerja",
+			"subtest": "tkp",
+			"materi": "TKP · Tanggung jawab kerja",
+			"ringkas": "Bandingkan mutu hasil, kejujuran proses, dan tanggung jawab tindak lanjut.",
+			"soal": "Seorang teman meminta Anda melompati pemeriksaan kedua untuk satu berkas demi mengejar target. Pemeriksaan itu diwajibkan dan pemeriksa cadangan tersedia. Apa langkah Anda?",
+			"opsi": [
+				"Menolak melewati pemeriksaan, menghubungi pemeriksa cadangan sesuai prosedur, dan memperbarui jadwal penyelesaian.",
+				"Melewati pemeriksaan hanya kali ini dengan catatan pribadi.",
+				"Menandatangani atas nama pemeriksa kedua.",
+				"Menolak dan meminta berkas menunggu pemeriksaan kedua sesuai antrean.",
+				"Menunda berkas tanpa menjelaskan ke tim apa yang masih dibutuhkan."
+			],
+			"bobot": [
+				5,
+				2,
+				1,
+				4,
+				3
+			],
+			"alasan": "Pertimbangan utama: menjaga standar sekaligus mencari jalur sah agar target tetap tercapai.",
+			"alasan_opsi": [
+				"Menjaga standar sekaligus mencari jalur sah agar target tetap tercapai.",
+				"Catatan pribadi tidak menggantikan pemeriksaan wajib.",
+				"Merupakan pengesahan palsu, bukan penyelesaian pekerjaan.",
+				"Standar terjaga, tetapi kapasitas cadangan belum dimanfaatkan.",
+				"Tidak meloloskan berkas, tetapi memperlambat pemenuhan syarat."
+			]
+		},
+		{
+			"id": "b60-101",
+			"topik_id": "tkp.sikap-inklusif",
+			"subtest": "tkp",
+			"materi": "TKP · Sikap inklusif",
+			"ringkas": "Nilai perilaku dengan bukti sambil menjaga hak setiap orang.",
+			"soal": "Pengurus kegiatan ingin menilai kelayakan peserta berdasarkan keanggotaan komunitas, bukan perilaku. Anda diminta menyusun kriteria keamanan kegiatan. Apa pendekatan Anda?",
+			"opsi": [
+				"Menyebarkan daftar komunitas yang harus dijauhi tanpa bukti.",
+				"Mengusulkan aturan perilaku seragam dan menolak syarat keanggotaan komunitas.",
+				"Memakai keanggotaan sebagai petunjuk utama sambil membuat beberapa pengecualian.",
+				"Menyusun kriteria perilaku yang relevan bagi semua peserta, prosedur pemeriksaan bukti, dan kesempatan memberi penjelasan.",
+				"Menunda penetapan kriteria sampai ada arahan lebih lanjut."
+			],
+			"bobot": [
+				1,
+				4,
+				2,
+				5,
+				3
+			],
+			"alasan": "Pertimbangan utama: menjaga keamanan dengan ukuran yang dapat diuji serta mengurangi risiko stigma.",
+			"alasan_opsi": [
+				"Mendorong pengucilan dan mengabaikan keadilan prosedural.",
+				"Dasar kriteria adil, tetapi cara memeriksa dugaan pelanggaran belum jelas.",
+				"Praduga tetap bertumpu pada identitas, bukan perilaku.",
+				"Menjaga keamanan dengan ukuran yang dapat diuji serta mengurangi risiko stigma.",
+				"Tidak langsung melegalkan stigma, tetapi kebutuhan aturan belum dijawab."
+			]
+		},
+		{
+			"id": "b60-102",
+			"topik_id": "tkp.respons-terhadap-kebutuhan-warga",
+			"subtest": "tkp",
+			"materi": "TKP · Respons terhadap kebutuhan warga",
+			"ringkas": "Pertimbangkan kebutuhan warga dan hambatan nyata pada layanan.",
+			"soal": "Warga mengeluh biaya yang dibayar berbeda dari tarif tertulis. Ia memiliki tanda terima. Anda bukan pemutus pengembalian dana, tetapi berwenang menerima pengaduan. Apa respons Anda?",
+			"opsi": [
+				"Mendaftarkan pengaduan beserta bukti dan memberikan nomor pelacakan.",
+				"Menyatakan tarif pasti benar sebelum memeriksa tanda terima.",
+				"Memberi alamat unit pengaduan agar warga memulai proses sendiri.",
+				"Menjanjikan pengembalian langsung dengan syarat pengaduan tidak dicatat.",
+				"Memeriksa tanda terima bersama warga, mencatat pengaduan, memberi nomor pelacakan, dan menjelaskan tahap pemeriksaan tanpa menjanjikan hasil."
+			],
+			"bobot": [
+				4,
+				2,
+				3,
+				1,
+				5
+			],
+			"alasan": "Pertimbangan utama: bukti masuk jalur resmi, warga dapat memantau, dan batas kewenangan dijaga.",
+			"alasan_opsi": [
+				"Keluhan tercatat dan terlacak, tetapi warga belum mengetahui tahap berikutnya.",
+				"Menutup pemeriksaan atas bukti yang relevan.",
+				"Jalur benar, tetapi menambah langkah padahal Anda dapat menerima laporan.",
+				"Melampaui kewenangan dan menghilangkan akuntabilitas.",
+				"Bukti masuk jalur resmi, warga dapat memantau, dan batas kewenangan dijaga."
+			]
+		},
+		{
+			"id": "b60-103",
+			"topik_id": "tkp.koordinasi-lintas-unit",
+			"subtest": "tkp",
+			"materi": "TKP · Koordinasi lintas unit",
+			"ringkas": "Periksa siapa yang memiliki informasi, kewenangan, dan tugas lanjutan.",
+			"soal": "Mitra lapangan mengirim perubahan lokasi sehari sebelum kegiatan. Peralatan sudah dijadwalkan ke lokasi lama, tetapi pengiriman masih bisa diubah sampai siang. Apa tindakan Anda?",
+			"opsi": [
+				"Menunggu rapat besok agar semua orang hadir sebelum mengubah alamat.",
+				"Mengubah lokasi di laporan saja sambil membiarkan peralatan dikirim ke alamat lama.",
+				"Meneruskan pesan mitra ke grup tanpa menetapkan siapa yang mengubah pengiriman.",
+				"Memastikan lokasi baru dengan mitra, mengalihkan pengiriman sebelum batas waktu, dan meminta konfirmasi tim lapangan serta peserta.",
+				"Mengonfirmasi lokasi lalu segera mengubah alamat pengiriman peralatan."
+			],
+			"bobot": [
+				2,
+				1,
+				3,
+				5,
+				4
+			],
+			"alasan": "Pertimbangan utama: menangani ketergantungan yang paling mendesak dan memastikan semua pihak memakai informasi yang sama.",
+			"alasan_opsi": [
+				"Melewati batas perubahan dan menciptakan biaya yang dapat dicegah.",
+				"Dokumen dan pelaksanaan sengaja dibuat tidak selaras.",
+				"Informasi tersebar tetapi tindakan kritis belum memiliki pemilik.",
+				"Menangani ketergantungan yang paling mendesak dan memastikan semua pihak memakai informasi yang sama.",
+				"Risiko logistik utama tertangani, tetapi tim lain dapat tetap menuju lokasi lama."
+			]
+		},
+		{
+			"id": "b60-104",
+			"topik_id": "tkp.adaptasi-dalam-keberagaman",
+			"subtest": "tkp",
+			"materi": "TKP · Adaptasi dalam keberagaman",
+			"ringkas": "Nilai kesempatan semua pihak untuk memahami dan berpartisipasi.",
+			"soal": "Kelompok disabilitas ingin berpartisipasi dalam festival budaya, tetapi panggung utama hanya dapat dicapai lewat tangga. Panitia masih dapat menata lokasi. Apa usul Anda?",
+			"opsi": [
+				"Menawarkan menayangkan rekaman penampilan mereka di panggung utama.",
+				"Menghapus kelompok itu dari acara dengan alasan penataan terlalu merepotkan.",
+				"Memberi tiket penonton gratis sebagai pengganti kesempatan tampil.",
+				"Berdiskusi dengan peserta tentang akses yang diperlukan lalu memindahkan atau menata panggung agar mereka dapat tampil dalam program utama.",
+				"Memindahkan seluruh penampilan ke area datar yang sudah tersedia."
+			],
+			"bobot": [
+				3,
+				1,
+				2,
+				5,
+				4
+			],
+			"alasan": "Pertimbangan utama: solusi didasarkan pada kebutuhan pengguna dan memberi peran setara.",
+			"alasan_opsi": [
+				"Ada representasi tetapi kesempatan tampil langsung tidak setara.",
+				"Memilih pengucilan meskipun penyesuaian masih memungkinkan.",
+				"Mengubah peran peserta tanpa mengatasi hambatan.",
+				"Solusi didasarkan pada kebutuhan pengguna dan memberi peran setara.",
+				"Hambatan tangga hilang, tetapi kebutuhan akses lain belum dikonfirmasi bersama peserta."
+			]
+		},
+		{
+			"id": "b60-105",
+			"topik_id": "tkp.pemanfaatan-tik",
+			"subtest": "tkp",
+			"materi": "TKP · Pemanfaatan TIK",
+			"ringkas": "Periksa kegunaan teknologi, keamanan data, dan kemampuan pengguna.",
+			"soal": "Rekan hendak memasang aplikasi gratis untuk mengolah dokumen kantor. Belum jelas apakah dokumen diunggah ke server luar. Ada perangkat lunak yang disetujui unit TI. Apa saran Anda?",
+			"opsi": [
+				"Menggunakan alat yang disetujui dan tidak memakai aplikasi baru untuk dokumen kantor.",
+				"Mengunggah seluruh arsip agar terlihat apakah aplikasi bekerja stabil.",
+				"Mencoba aplikasi dengan satu dokumen internal asli karena ukurannya kecil.",
+				"Menunda pengolahan sampai aplikasi baru diperiksa meski alat yang disetujui tersedia.",
+				"Menggunakan alat yang disetujui untuk pekerjaan sekarang dan meminta unit TI menilai aplikasi baru sebelum dipakai dengan dokumen kantor."
+			],
+			"bobot": [
+				4,
+				1,
+				2,
+				3,
+				5
+			],
+			"alasan": "Pertimbangan utama: kebutuhan kerja terpenuhi tanpa mengambil risiko pemrosesan yang belum dinilai.",
+			"alasan_opsi": [
+				"Pekerjaan aman, tetapi manfaat dan risiko alternatif belum dievaluasi untuk masa depan.",
+				"Mengorbankan kerahasiaan demi uji yang tidak memerlukan data asli.",
+				"Ukuran file tidak menentukan sensitivitas atau tujuan pengiriman.",
+				"Menghindari risiko tetapi menunda pekerjaan tanpa kebutuhan.",
+				"Kebutuhan kerja terpenuhi tanpa mengambil risiko pemrosesan yang belum dinilai."
+			]
+		},
+		{
+			"id": "b60-106",
+			"topik_id": "tkp.tanggung-jawab-kerja",
+			"subtest": "tkp",
+			"materi": "TKP · Tanggung jawab kerja",
+			"ringkas": "Bandingkan mutu hasil, kejujuran proses, dan tanggung jawab tindak lanjut.",
+			"soal": "Setelah pelatihan, Anda menemukan pedoman tim memakai langkah pemeriksaan yang sudah diganti dalam prosedur resmi terbaru. Anda bukan pemilik pedoman. Apa tindakan Anda?",
+			"opsi": [
+				"Menyimpan catatan langkah baru untuk pekerjaan sendiri saja.",
+				"Diam-diam mengubah arsip riwayat pedoman agar tampak selalu benar.",
+				"Memeriksa versi resmi, memberi pemilik pedoman rujukan dan usulan perubahan, lalu menyepakati pemberitahuan ke pengguna.",
+				"Mengikuti pedoman lama tanpa memberi tahu siapa pun tentang perbedaan yang diketahui.",
+				"Mengirim perbedaan langkah dan rujukan resmi kepada pemilik pedoman."
+			],
+			"bobot": [
+				3,
+				1,
+				5,
+				2,
+				4
+			],
+			"alasan": "Pertimbangan utama: menggabungkan bukti, kewenangan perubahan, dan penyampaian ke pelaksana.",
+			"alasan_opsi": [
+				"Pekerjaan pribadi terbantu, namun kekeliruan bersama tetap berjalan.",
+				"Mengaburkan rekam perubahan dan tanggung jawab.",
+				"Menggabungkan bukti, kewenangan perubahan, dan penyampaian ke pelaksana.",
+				"Risiko ketidaksesuaian dibiarkan.",
+				"Masalah sampai pada pihak berwenang, tetapi penyampaian koreksi kepada pengguna belum direncanakan."
+			]
+		},
+		{
+			"id": "b60-107",
+			"topik_id": "tkp.sikap-inklusif",
+			"subtest": "tkp",
+			"materi": "TKP · Sikap inklusif",
+			"ringkas": "Nilai perilaku dengan bukti sambil menjaga hak setiap orang.",
+			"soal": "Di ruang tunggu ada poster buatan pihak luar yang meminta satu kelompok warga tidak memakai fasilitas umum. Anda bertanggung jawab atas informasi di ruang itu dan boleh menurunkan poster tidak sah. Apa tindakan Anda?",
+			"opsi": [
+				"Menutup poster sementara sambil menunggu arahan meski berwenang menurunkannya.",
+				"Menurunkan poster dan mengingatkan petugas bahwa fasilitas terbuka bagi semua warga yang berhak.",
+				"Memasang salinan poster di pintu lain agar pesannya konsisten.",
+				"Membiarkan poster sampai ada warga yang mengadu resmi.",
+				"Mendokumentasikan seperlunya, menurunkan poster, memastikan akses warga tetap terbuka, dan melaporkan kejadian melalui jalur internal."
+			],
+			"bobot": [
+				3,
+				4,
+				1,
+				2,
+				5
+			],
+			"alasan": "Pertimbangan utama: menghentikan pengucilan, menjaga bukti terbatas, dan memulihkan akses nyata.",
+			"alasan_opsi": [
+				"Mengurangi dampak langsung namun menunda penanganan yang sudah dapat dilakukan.",
+				"Paparan berhenti dan aturan jelas, tetapi kejadian belum terdokumentasi untuk tindak lanjut.",
+				"Melipatgandakan tindakan diskriminatif.",
+				"Pesan pengucilan tetap memengaruhi akses.",
+				"Menghentikan pengucilan, menjaga bukti terbatas, dan memulihkan akses nyata."
+			]
+		},
+		{
+			"id": "b60-108",
+			"topik_id": "tkp.respons-terhadap-kebutuhan-warga",
+			"subtest": "tkp",
+			"materi": "TKP · Respons terhadap kebutuhan warga",
+			"ringkas": "Pertimbangkan kebutuhan warga dan hambatan nyata pada layanan.",
+			"soal": "Warga tidak bisa datang pada jam pengambilan karena merawat anggota keluarga. Aturan menyediakan pilihan pengiriman resmi atau kuasa dengan syarat tertentu. Apa yang Anda lakukan?",
+			"opsi": [
+				"Menjelaskan syarat pengiriman resmi dan membantu pengajuannya jika warga setuju.",
+				"Menyatakan warga wajib datang sendiri meski aturan menyediakan alternatif.",
+				"Menawarkan pengantaran pribadi dengan pembayaran ke rekening sendiri.",
+				"Menjelaskan kedua pilihan, biaya resmi bila ada, serta syarat masing-masing lalu membantu warga memilih jalur yang dapat ia gunakan.",
+				"Mengarahkan warga membaca halaman prosedur tanpa menunjukkan bagian terkait."
+			],
+			"bobot": [
+				4,
+				2,
+				1,
+				5,
+				3
+			],
+			"alasan": "Pertimbangan utama: memberi pilihan sah berdasarkan keadaan warga tanpa memaksakan satu cara.",
+			"alasan_opsi": [
+				"Ada solusi konkret tetapi pilihan kuasa yang mungkin lebih cocok belum disampaikan.",
+				"Memberi informasi salah dan menciptakan hambatan.",
+				"Membuka transaksi tidak resmi di luar jalur layanan.",
+				"Memberi pilihan sah berdasarkan keadaan warga tanpa memaksakan satu cara.",
+				"Memberi sumber resmi, tetapi warga tetap perlu menemukan sendiri solusi spesifik."
+			]
+		},
+		{
+			"id": "b60-109",
+			"topik_id": "tkp.koordinasi-lintas-unit",
+			"subtest": "tkp",
+			"materi": "TKP · Koordinasi lintas unit",
+			"ringkas": "Periksa siapa yang memiliki informasi, kewenangan, dan tugas lanjutan.",
+			"soal": "Unit lapangan dan unit keuangan saling menyalahkan atas keterlambatan pencairan. Nomor berkas dan waktu tiap tahap tersedia. Apa langkah Anda sebagai koordinator?",
+			"opsi": [
+				"Menetapkan satu unit bersalah sebelum melihat data agar ketegangan cepat selesai.",
+				"Mengumpulkan riwayat waktu dari kedua unit dan membagikan temuan untuk dikoreksi.",
+				"Meminta tiap unit membuat laporan terpisah tanpa mempertemukan temuan.",
+				"Menelaah satu alur berkas bersama kedua unit, menyepakati titik macet, penanggung jawab, dan waktu tindak lanjut.",
+				"Memilih penjelasan unit yang paling senior tanpa memeriksa alur berkas."
+			],
+			"bobot": [
+				1,
+				4,
+				3,
+				5,
+				2
+			],
+			"alasan": "Pertimbangan utama: bukti proses menggantikan tuduhan dan menghasilkan tindakan yang dapat dipantau.",
+			"alasan_opsi": [
+				"Mengorbankan keadilan dan tidak menyelesaikan hambatan sebenarnya.",
+				"Diskusi mulai berbasis bukti tetapi belum menetapkan tindakan dan pemiliknya.",
+				"Ada bahan, tetapi penyebab pada peralihan antarunit mungkin tetap tidak terlihat.",
+				"Bukti proses menggantikan tuduhan dan menghasilkan tindakan yang dapat dipantau.",
+				"Jabatan bukan bukti lokasi keterlambatan."
+			]
+		},
+		{
+			"id": "b60-110",
+			"topik_id": "tkp.adaptasi-dalam-keberagaman",
+			"subtest": "tkp",
+			"materi": "TKP · Adaptasi dalam keberagaman",
+			"ringkas": "Nilai kesempatan semua pihak untuk memahami dan berpartisipasi.",
+			"soal": "Dalam evaluasi program desa, hanya tokoh yang biasa berbicara di forum besar yang memberi pendapat. Sejumlah warga mengatakan lebih nyaman berbicara dalam kelompok kecil. Waktu evaluasi masih cukup. Apa usul Anda?",
+			"opsi": [
+				"Menambah satu sesi kelompok kecil sebelum kesimpulan akhir.",
+				"Mencoret tanggapan yang berbeda supaya evaluasi tampak bulat.",
+				"Menawarkan diskusi kelompok kecil dan masukan tertulis, lalu menggabungkan hasil tanpa menghapus perbedaan pandangan.",
+				"Memperpanjang forum besar agar tersedia lebih banyak waktu berbicara.",
+				"Menganggap yang tidak berbicara setuju dengan tokoh yang hadir."
+			],
+			"bobot": [
+				4,
+				1,
+				5,
+				3,
+				2
+			],
+			"alasan": "Pertimbangan utama: menambah jalur partisipasi dan menjaga keragaman isi saat dirangkum.",
+			"alasan_opsi": [
+				"Membuka jalur yang diminta warga, tetapi belum menjelaskan bagaimana suara berbeda dijaga dalam rangkuman.",
+				"Menghilangkan informasi yang justru diperlukan untuk menilai program.",
+				"Menambah jalur partisipasi dan menjaga keragaman isi saat dirangkum.",
+				"Menambah waktu tanpa mengatasi hambatan bentuk forum.",
+				"Diam bukan bukti persetujuan."
+			]
+		}
+	]
+};
 //#endregion
 //#region src/pages/LatihanPage.tsx
 function LatihanPage() {
-	const [bank, setBank] = (0, import_react.useState)(false);
+	const [sumber, setSumber] = (0, import_react.useState)(() => window.location.hash === "#bab-60" ? "bab-60" : "bab-59");
+	const bank = sumber === "bank";
 	const [subtest, setSubtest] = (0, import_react.useState)(Subtest.twk);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"data-ocid": "latihan.page",
@@ -58538,22 +61396,35 @@ function LatihanPage() {
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
 				"aria-label": "Sumber latihan",
-				className: "mb-6 inline-flex gap-1 rounded-lg border bg-muted p-1",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-					variant: !bank ? "default" : "ghost",
-					"aria-pressed": !bank,
-					onClick: () => setBank(false),
-					children: ["Paket Bab ", paket_default.bab]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					variant: bank ? "default" : "ghost",
-					"aria-pressed": bank,
-					onClick: () => setBank(true),
-					children: "Bank soal umum"
-				})]
+				className: "mb-6 inline-flex flex-wrap gap-1 rounded-lg border bg-muted p-1",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+						variant: sumber === "bab-59" ? "default" : "ghost",
+						"aria-pressed": sumber === "bab-59",
+						onClick: () => setSumber("bab-59"),
+						children: ["Paket Bab ", paket_default$1.bab]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						variant: sumber === "bab-60" ? "default" : "ghost",
+						"aria-pressed": sumber === "bab-60",
+						onClick: () => setSumber("bab-60"),
+						children: "Paket Bab 60"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						variant: bank ? "default" : "ghost",
+						"aria-pressed": bank,
+						onClick: () => setSumber("bank"),
+						children: "Bank soal umum"
+					})
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				hidden: bank,
+				hidden: sumber !== "bab-60",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PaketLatihan, { paket: paket_default })
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				hidden: sumber !== "bab-59",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PaketLatihan, { paket: paket_default$1 })
 			}),
 			bank && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				role: "tablist",
@@ -60570,26 +63441,37 @@ function AlertDialogCancel({ className, ...props }) {
 }
 //#endregion
 //#region src/lib/tryoutBab.ts
-var BAB = paket_default.bab;
-var VERSI = paket_default.versi;
-var labelBab = `Bab ${BAB} · v${VERSI}`;
-var questionsBab = paket_default.latihan.map((q) => ({
-	id: BigInt(q.id.split("-")[1]),
-	subtest: Subtest[q.subtest],
-	text: q.soal,
-	options: q.opsi.map((text, i) => ({
-		key: OPTION_KEYS[i],
-		text
-	}))
-}));
-function nilaiBab(answers) {
+var paketPerBab = {
+	59: paket_default$1,
+	60: paket_default
+};
+function labelBab(bab) {
+	return `Bab ${bab} · v${paketPerBab[bab].versi}`;
+}
+function soalUjian(paket) {
+	return paket.latihan.map((q) => ({
+		id: BigInt(q.id.split("-")[1]),
+		subtest: Subtest[q.subtest],
+		text: q.soal,
+		options: q.opsi.map((text, i) => ({
+			key: OPTION_KEYS[i],
+			text
+		}))
+	}));
+}
+var questionsBab = {
+	59: soalUjian(paket_default$1),
+	60: soalUjian(paket_default)
+};
+function nilaiBab(bab, answers) {
+	const paket = paketPerBab[bab];
 	const scores = {
 		twk: 0n,
 		tiu: 0n,
 		tkp: 0n
 	};
-	const review = questionsBab.map((q, i) => {
-		const source = paket_default.latihan[i];
+	const review = questionsBab[bab].map((q, i) => {
+		const source = paket.latihan[i];
 		const chosen = answers[q.id.toString()];
 		const points = BigInt(source.bobot[OPTION_KEYS.indexOf(chosen)] ?? 0);
 		scores[q.subtest] += points;
@@ -60638,10 +63520,10 @@ function riwayatBab(owner) {
 		return [];
 	}
 }
-function simpanBab(owner, r) {
+function simpanBab(bab, owner, r) {
 	const row = {
-		bab: BAB,
-		versi: VERSI,
+		bab,
+		versi: paketPerBab[bab].versi,
 		waktu: Date.now(),
 		twk: Number(r.twkScore),
 		tiu: Number(r.tiuScore),
@@ -60665,7 +63547,7 @@ var RULES = [
 	"Tandai Ragu-ragu untuk soal yang ingin Anda periksa kembali.",
 	"Soal yang tidak dijawab tetap dikirim dan bernilai 0."
 ];
-function TryoutPage({ paketBab = false } = {}) {
+function TryoutPage({ paketBab } = {}) {
 	const navigate = useNavigate();
 	const { isAuthenticated, identity } = useInternetIdentity();
 	const owner = identity?.getPrincipal().toText() ?? "2vxsx-fae";
@@ -60681,7 +63563,7 @@ function TryoutPage({ paketBab = false } = {}) {
 	const [remaining, setRemaining] = (0, import_react.useState)(DURATION_SECONDS);
 	const [confirmOpen, setConfirmOpen] = (0, import_react.useState)(false);
 	const [gridOpen, setGridOpen] = (0, import_react.useState)(false);
-	const questions = paketBab ? questionsBab : tryout.data ?? [];
+	const questions = paketBab ? questionsBab[paketBab] : tryout.data ?? [];
 	const pending = score.isPending || submit.isPending;
 	const finishError = score.error ?? submit.error;
 	const answeredCount = questions.filter((q) => answers[q.id.toString()]).length;
@@ -60693,11 +63575,12 @@ function TryoutPage({ paketBab = false } = {}) {
 			chosen: answers[q.id.toString()]
 		}));
 		if (paketBab) {
-			const result = nilaiBab(answers);
+			const result = nilaiBab(paketBab, answers);
 			setResult({
 				...result,
-				paketLabel: labelBab,
-				ringkasanLokal: simpanBab(owner, result)
+				paketLabel: labelBab(paketBab),
+				paketBab,
+				ringkasanLokal: simpanBab(paketBab, owner, result)
 			});
 			navigate({ to: "/hasil" });
 			return;
@@ -60751,7 +63634,7 @@ function TryoutPage({ paketBab = false } = {}) {
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "mt-2 text-3xl font-bold md:text-4xl",
-					children: paketBab ? `Tryout ${labelBab}` : "Tryout SKD CPNS 2026"
+					children: paketBab ? `Tryout Bab ${paketBab}` : "Tryout SKD CPNS 2026"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "mt-3 text-muted-foreground",
@@ -60797,14 +63680,11 @@ function TryoutPage({ paketBab = false } = {}) {
 							" · Bab",
 							" ",
 							r.bab,
-							" v",
-							r.versi,
 							" · TWK ",
 							r.twk,
 							" / TIU ",
 							r.tiu,
-							" / TKP",
-							" ",
+							" / TKP ",
 							r.tkp,
 							" · Total ",
 							r.total
@@ -61150,7 +64030,12 @@ var tryoutRoute = createRoute({
 var tryoutBabRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/tryout/bab-59",
-	component: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TryoutPage, { paketBab: true })
+	component: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TryoutPage, { paketBab: 59 })
+});
+var tryoutBab60Route = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/tryout/bab-60",
+	component: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TryoutPage, { paketBab: 60 })
 });
 var hasilRoute = createRoute({
 	getParentRoute: () => rootRoute,
@@ -61179,6 +64064,7 @@ var router = createRouter({
 		latihanRoute,
 		tryoutRoute,
 		tryoutBabRoute,
+		tryoutBab60Route,
 		hasilRoute,
 		hasilSavedRoute,
 		riwayatRoute

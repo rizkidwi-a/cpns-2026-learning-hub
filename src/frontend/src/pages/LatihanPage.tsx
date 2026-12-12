@@ -17,9 +17,13 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import bab59 from "../../../../content/bab-59/paket.json";
+import bab60 from "../../../../content/bab-60/paket.json";
 
 export default function LatihanPage() {
-  const [bank, setBank] = useState(false);
+  const [sumber, setSumber] = useState(() =>
+    window.location.hash === "#bab-60" ? "bab-60" : "bab-59",
+  );
+  const bank = sumber === "bank";
   const [subtest, setSubtest] = useState<Subtest>(Subtest.twk);
 
   return (
@@ -42,24 +46,34 @@ export default function LatihanPage() {
 
       <fieldset
         aria-label="Sumber latihan"
-        className="mb-6 inline-flex gap-1 rounded-lg border bg-muted p-1"
+        className="mb-6 inline-flex flex-wrap gap-1 rounded-lg border bg-muted p-1"
       >
         <Button
-          variant={!bank ? "default" : "ghost"}
-          aria-pressed={!bank}
-          onClick={() => setBank(false)}
+          variant={sumber === "bab-59" ? "default" : "ghost"}
+          aria-pressed={sumber === "bab-59"}
+          onClick={() => setSumber("bab-59")}
         >
           Paket Bab {bab59.bab}
         </Button>
         <Button
+          variant={sumber === "bab-60" ? "default" : "ghost"}
+          aria-pressed={sumber === "bab-60"}
+          onClick={() => setSumber("bab-60")}
+        >
+          Paket Bab 60
+        </Button>
+        <Button
           variant={bank ? "default" : "ghost"}
           aria-pressed={bank}
-          onClick={() => setBank(true)}
+          onClick={() => setSumber("bank")}
         >
           Bank soal umum
         </Button>
       </fieldset>
-      <div hidden={bank}>
+      <div hidden={sumber !== "bab-60"}>
+        <PaketLatihan paket={bab60} />
+      </div>
+      <div hidden={sumber !== "bab-59"}>
         <PaketLatihan paket={bab59} />
       </div>
       {bank && (

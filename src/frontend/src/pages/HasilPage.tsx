@@ -1,10 +1,11 @@
-import { type ReviewItem, type ScoreResult, Subtest } from "@/backend";
+import { type ReviewItem, Subtest } from "@/backend";
 import { AuthButton } from "@/components/Layout";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { errorMessage, useMyResult } from "@/hooks/useQueries";
 import {
+  type LatestScore,
   SKD,
   SUBTEST_ORDER,
   formatDateTime,
@@ -78,10 +79,21 @@ function StatePanel({
   );
 }
 
-function TryoutLink({ label, bab = false }: { label: string; bab?: boolean }) {
+function TryoutLink({
+  label,
+  bab,
+}: { label: string; bab?: LatestScore["paketBab"] }) {
   return (
     <Button asChild className="rounded-md" data-ocid="hasil.tryout_link">
-      <Link to={bab ? "/tryout/bab-59" : "/tryout"}>
+      <Link
+        to={
+          bab === 60
+            ? "/tryout/bab-60"
+            : bab === 59
+              ? "/tryout/bab-59"
+              : "/tryout"
+        }
+      >
         <RotateCcw className="h-4 w-4" aria-hidden="true" />
         {label}
       </Link>
@@ -114,7 +126,7 @@ function ResultView({
   createdAt,
   saved,
 }: {
-  result: ScoreResult & { paketLabel?: string; ringkasanLokal?: boolean };
+  result: LatestScore;
   createdAt?: bigint;
   saved: boolean;
 }) {
@@ -254,7 +266,7 @@ function ResultView({
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <TryoutLink label="Ulangi Tryout" bab={!!result.paketLabel} />
+            <TryoutLink label="Ulangi Tryout" bab={result.paketBab} />
             {isAuthenticated && !result.paketLabel && (
               <Button
                 asChild

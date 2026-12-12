@@ -5,21 +5,31 @@ import {
   type TryoutQuestion,
 } from "@/backend";
 import { OPTION_KEYS, SUBTESTS } from "@/lib/cpns";
-import paket from "../../../../content/bab-59/paket.json";
+import bab59 from "../../../../content/bab-59/paket.json";
+import bab60 from "../../../../content/bab-60/paket.json";
 
-export const BAB = paket.bab;
-export const VERSI = paket.versi;
-export const labelBab = `Bab ${BAB} · v${VERSI}`;
+const paketPerBab = { 59: bab59, 60: bab60 };
+export type NomorBab = keyof typeof paketPerBab;
+export function labelBab(bab: NomorBab) {
+  return `Bab ${bab} · v${paketPerBab[bab].versi}`;
+}
 // Only exam-safe fields go to QuestionCard during the timed session.
-export const questionsBab: TryoutQuestion[] = paket.latihan.map((q) => ({
-  id: BigInt(q.id.split("-")[1]),
-  subtest: Subtest[q.subtest],
-  text: q.soal,
-  options: q.opsi.map((text, i) => ({ key: OPTION_KEYS[i], text })),
-}));
-export function nilaiBab(answers: Record<string, OptionKey>): ScoreResult {
+function soalUjian(paket: typeof bab59): TryoutQuestion[] {
+  return paket.latihan.map((q) => ({
+    id: BigInt(q.id.split("-")[1]),
+    subtest: Subtest[q.subtest],
+    text: q.soal,
+    options: q.opsi.map((text, i) => ({ key: OPTION_KEYS[i], text })),
+  }));
+}
+export const questionsBab = { 59: soalUjian(bab59), 60: soalUjian(bab60) };
+export function nilaiBab(
+  bab: NomorBab,
+  answers: Record<string, OptionKey>,
+): ScoreResult {
+  const paket = paketPerBab[bab];
   const scores = { twk: 0n, tiu: 0n, tkp: 0n };
-  const review = questionsBab.map((q, i) => {
+  const review = questionsBab[bab].map((q, i) => {
     const source = paket.latihan[i];
     const chosen = answers[q.id.toString()];
     const points = BigInt(source.bobot[OPTION_KEYS.indexOf(chosen)] ?? 0);
@@ -86,10 +96,10 @@ export function riwayatBab(owner: string): RingkasanBab[] {
     return [];
   }
 }
-export function simpanBab(owner: string, r: ScoreResult) {
+export function simpanBab(bab: NomorBab, owner: string, r: ScoreResult) {
   const row: RingkasanBab = {
-    bab: BAB,
-    versi: VERSI,
+    bab,
+    versi: paketPerBab[bab].versi,
     waktu: Date.now(),
     twk: Number(r.twkScore),
     tiu: Number(r.tiuScore),

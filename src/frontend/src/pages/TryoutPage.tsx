@@ -48,6 +48,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import {
+  type NomorBab,
   labelBab,
   nilaiBab,
   questionsBab,
@@ -65,9 +66,7 @@ const RULES = [
   "Soal yang tidak dijawab tetap dikirim dan bernilai 0.",
 ];
 
-export default function TryoutPage({
-  paketBab = false,
-}: { paketBab?: boolean } = {}) {
+export default function TryoutPage({ paketBab }: { paketBab?: NomorBab } = {}) {
   const navigate = useNavigate();
   const { isAuthenticated, identity } = useInternetIdentity();
   const owner = identity?.getPrincipal().toText() ?? "2vxsx-fae";
@@ -86,7 +85,7 @@ export default function TryoutPage({
   const [gridOpen, setGridOpen] = useState(false);
 
   const questions: TryoutQuestion[] = paketBab
-    ? questionsBab
+    ? questionsBab[paketBab]
     : (tryout.data ?? []);
   const pending = score.isPending || submit.isPending;
   const finishError = score.error ?? submit.error;
@@ -102,11 +101,12 @@ export default function TryoutPage({
       chosen: answers[q.id.toString()],
     }));
     if (paketBab) {
-      const result = nilaiBab(answers);
+      const result = nilaiBab(paketBab, answers);
       setResult({
         ...result,
-        paketLabel: labelBab,
-        ringkasanLokal: simpanBab(owner, result),
+        paketLabel: labelBab(paketBab),
+        paketBab,
+        ringkasanLokal: simpanBab(paketBab, owner, result),
       });
       navigate({ to: "/hasil" });
       return;
@@ -171,7 +171,7 @@ export default function TryoutPage({
             Simulasi Ujian CAT
           </p>
           <h1 className="mt-2 text-3xl font-bold md:text-4xl">
-            {paketBab ? `Tryout ${labelBab}` : "Tryout SKD CPNS 2026"}
+            {paketBab ? `Tryout Bab ${paketBab}` : "Tryout SKD CPNS 2026"}
           </h1>
           <p className="mt-3 text-muted-foreground">
             Kerjakan paket lengkap seperti ujian sungguhan di gedung BKN.
@@ -219,8 +219,8 @@ export default function TryoutPage({
                     {riwayatBab(owner).map((r, i) => (
                       <li key={`${r.waktu}-${i}`}>
                         {new Date(r.waktu).toLocaleString("id-ID")} · Bab{" "}
-                        {r.bab} v{r.versi} · TWK {r.twk} / TIU {r.tiu} / TKP{" "}
-                        {r.tkp} · Total {r.total}
+                        {r.bab} · TWK {r.twk} / TIU {r.tiu} / TKP {r.tkp} ·
+                        Total {r.total}
                       </li>
                     ))}
                   </ul>
