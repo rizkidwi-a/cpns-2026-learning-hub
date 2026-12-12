@@ -1,5 +1,9 @@
 # Project Guidance
 
+## Sesi ekstraksi paket SKD
+
+Untuk melanjutkan ekstraksi Bab 59–68, baca `docs/serah-terima-ekstraksi.md` terlebih dahulu. Berkas itu mencatat titik lanjut, sumber PDF, keputusan konten/UI, dan pemeriksaan sebelum rilis.
+
 ## User Preferences
 
 - Seluruh antarmuka berbahasa Indonesia
