@@ -1,6 +1,5 @@
 import { type OptionKey, Subtest } from "@/backend";
 import { PaketLatihan } from "@/components/PaketLatihan";
-import bab59 from "../../../../content/bab-59/paket.json";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,6 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useState } from "react";
+import bab59 from "../../../../content/bab-59/paket.json";
 
 export default function LatihanPage() {
   const [bank, setBank] = useState(false);
@@ -40,8 +40,7 @@ export default function LatihanPage() {
         </p>
       </header>
 
-      <div
-        role="group"
+      <fieldset
         aria-label="Sumber latihan"
         className="mb-6 inline-flex gap-1 rounded-lg border bg-muted p-1"
       >
@@ -59,7 +58,7 @@ export default function LatihanPage() {
         >
           Bank soal umum
         </Button>
-      </div>
+      </fieldset>
       <div hidden={bank}>
         <PaketLatihan paket={bab59} />
       </div>

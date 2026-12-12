@@ -49,8 +49,8 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   labelBab,
-  questionsBab,
   nilaiBab,
+  questionsBab,
   riwayatBab,
   simpanBab,
 } from "@/lib/tryoutBab";

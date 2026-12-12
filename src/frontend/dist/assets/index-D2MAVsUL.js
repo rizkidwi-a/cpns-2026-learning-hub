@@ -55585,9 +55585,8 @@ function PaketLatihan({ paket }) {
 				children: "Daftar nomor"
 			})]
 		}),
-		numbers && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		numbers && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("fieldset", {
 			className: "mt-3 flex flex-wrap gap-1.5",
-			role: "group",
 			"aria-label": "Nomor soal",
 			children: items.map((q, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
 				variant: i === index ? "default" : "outline",
@@ -58537,8 +58536,7 @@ function LatihanPage() {
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				role: "group",
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
 				"aria-label": "Sumber latihan",
 				className: "mb-6 inline-flex gap-1 rounded-lg border bg-muted p-1",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
@@ -60609,7 +60607,9 @@ function nilaiBab(answers) {
 			explanation: [source.alasan, ...(source.alasan_opsi ?? []).map((s, j) => `${OPTION_KEYS[j].toUpperCase()} · ${source.bobot[j]} poin: ${s}`)].join("\n\n")
 		};
 	});
-	const twkPassed = scores.twk >= SUBTESTS.twk.passingGrade, tiuPassed = scores.tiu >= SUBTESTS.tiu.passingGrade, tkpPassed = scores.tkp >= SUBTESTS.tkp.passingGrade;
+	const twkPassed = scores.twk >= SUBTESTS.twk.passingGrade;
+	const tiuPassed = scores.tiu >= SUBTESTS.tiu.passingGrade;
+	const tkpPassed = scores.tkp >= SUBTESTS.tkp.passingGrade;
 	return {
 		review,
 		twkScore: scores.twk,

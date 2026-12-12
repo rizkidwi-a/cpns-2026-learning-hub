@@ -1,7 +1,7 @@
 import {
-  Subtest,
   type OptionKey,
   type ScoreResult,
+  Subtest,
   type TryoutQuestion,
 } from "@/backend";
 import { OPTION_KEYS, SUBTESTS } from "@/lib/cpns";
@@ -44,9 +44,9 @@ export function nilaiBab(answers: Record<string, OptionKey>): ScoreResult {
       ].join("\n\n"),
     };
   });
-  const twkPassed = scores.twk >= SUBTESTS.twk.passingGrade,
-    tiuPassed = scores.tiu >= SUBTESTS.tiu.passingGrade,
-    tkpPassed = scores.tkp >= SUBTESTS.tkp.passingGrade;
+  const twkPassed = scores.twk >= SUBTESTS.twk.passingGrade;
+  const tiuPassed = scores.tiu >= SUBTESTS.tiu.passingGrade;
+  const tkpPassed = scores.tkp >= SUBTESTS.tkp.passingGrade;
   return {
     review,
     twkScore: scores.twk,

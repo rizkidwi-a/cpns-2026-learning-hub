@@ -115,9 +115,8 @@ export function PaketLatihan({ paket }: { paket: Paket }) {
         </Button>
       </div>
       {numbers && (
-        <div
+        <fieldset
           className="mt-3 flex flex-wrap gap-1.5"
-          role="group"
           aria-label="Nomor soal"
         >
           {items.map((q, i) => (
@@ -135,7 +134,7 @@ export function PaketLatihan({ paket }: { paket: Paket }) {
               {answers[q.id] !== undefined ? " ✓" : ""}
             </Button>
           ))}
-        </div>
+        </fieldset>
       )}
       <section className="my-6" key={item.id}>
         <h2 className="font-bold">{item.materi}</h2>
