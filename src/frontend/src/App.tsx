@@ -54,6 +54,12 @@ const tryoutRoute = createRoute({
   component: TryoutPage,
 });
 
+const tryoutBabRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/tryout/bab-59",
+  component: () => <TryoutPage paketBab />,
+});
+
 const hasilRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/hasil",
@@ -87,6 +93,7 @@ const routeTree = rootRoute.addChildren([
   topicRoute,
   latihanRoute,
   tryoutRoute,
+  tryoutBabRoute,
   hasilRoute,
   hasilSavedRoute,
   riwayatRoute,

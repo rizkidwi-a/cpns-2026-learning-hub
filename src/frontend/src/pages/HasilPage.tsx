@@ -78,10 +78,10 @@ function StatePanel({
   );
 }
 
-function TryoutLink({ label }: { label: string }) {
+function TryoutLink({ label, bab = false }: { label: string; bab?: boolean }) {
   return (
     <Button asChild className="rounded-md" data-ocid="hasil.tryout_link">
-      <Link to="/tryout">
+      <Link to={bab ? "/tryout/bab-59" : "/tryout"}>
         <RotateCcw className="h-4 w-4" aria-hidden="true" />
         {label}
       </Link>
@@ -114,7 +114,7 @@ function ResultView({
   createdAt,
   saved,
 }: {
-  result: ScoreResult;
+  result: ScoreResult & { paketLabel?: string; ringkasanLokal?: boolean };
   createdAt?: bigint;
   saved: boolean;
 }) {
@@ -153,7 +153,7 @@ function ResultView({
             {createdAt !== undefined && ` · ${formatDateTime(createdAt)}`}
           </p>
           <h1 className="mt-2 text-3xl font-bold md:text-4xl">
-            Hasil Tryout SKD
+            Hasil Tryout {result.paketLabel ?? "SKD"}
           </h1>
 
           <div
@@ -180,7 +180,14 @@ function ResultView({
             </div>
           </div>
 
-          {!saved && !isAuthenticated && (
+          {result.paketLabel && (
+            <p className="mt-4 text-sm">
+              {result.ringkasanLokal
+                ? "Ringkasan skor tersimpan di riwayat paket pada browser ini."
+                : "Ringkasan gagal disimpan di browser ini."}
+            </p>
+          )}
+          {!result.paketLabel && !saved && !isAuthenticated && (
             <div
               data-ocid="hasil.signin_note.panel"
               className="mt-4 flex flex-col gap-3 rounded-lg border border-accent/40 bg-accent/10 p-4 sm:flex-row sm:items-center sm:justify-between"
@@ -247,8 +254,8 @@ function ResultView({
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <TryoutLink label="Ulangi Tryout" />
-            {isAuthenticated && (
+            <TryoutLink label="Ulangi Tryout" bab={!!result.paketLabel} />
+            {isAuthenticated && !result.paketLabel && (
               <Button
                 asChild
                 variant="outline"

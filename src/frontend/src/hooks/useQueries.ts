@@ -74,7 +74,7 @@ export function usePracticeQuestions(subtest: Subtest) {
 }
 
 /** Paket tryout dibekukan selama sesi agar urutan soal tidak berubah. */
-export function useTryoutPackage() {
+export function useTryoutPackage(enabled = true) {
   const { actor, ready } = useBackend();
   return useQuery<TryoutQuestion[]>({
     queryKey: queryKeys.tryout,
@@ -82,7 +82,7 @@ export function useTryoutPackage() {
       if (!actor) return [];
       return actor.getTryoutPackage();
     },
-    enabled: ready,
+    enabled: ready && enabled,
     staleTime: Number.POSITIVE_INFINITY,
     refetchOnWindowFocus: false,
   });

@@ -1,0 +1,117 @@
+{
+  "twk.otonomi-dan-kewenangan-daerah": {
+    "subtes": "twk",
+    "kelompok": "Pilar negara",
+    "nama": "Otonomi dan kewenangan daerah"
+  },
+  "twk.konflik-kepentingan": {
+    "subtes": "twk",
+    "kelompok": "Integritas",
+    "nama": "Konflik kepentingan"
+  },
+  "twk.ketahanan-informasi": {
+    "subtes": "twk",
+    "kelompok": "Bela negara",
+    "nama": "Ketahanan informasi"
+  },
+  "twk.pemberhentian-presiden": {
+    "subtes": "twk",
+    "kelompok": "Pilar negara",
+    "nama": "Pemberhentian presiden"
+  },
+  "twk.persatuan-dalam-kebinekaan": {
+    "subtes": "twk",
+    "kelompok": "Nasionalisme",
+    "nama": "Persatuan dalam kebinekaan"
+  },
+  "twk.menilai-tindakan-tanpa-stigma": {
+    "subtes": "twk",
+    "kelompok": "Bela negara",
+    "nama": "Menilai tindakan tanpa stigma"
+  },
+  "twk.kalimat-efektif": {
+    "subtes": "twk",
+    "kelompok": "Bahasa Indonesia",
+    "nama": "Kalimat efektif"
+  },
+  "twk.keadilan-sosial": {
+    "subtes": "twk",
+    "kelompok": "Pancasila",
+    "nama": "Keadilan sosial"
+  },
+  "twk.pengesahan-uud-1945": {
+    "subtes": "twk",
+    "kelompok": "Sejarah konstitusi",
+    "nama": "Pengesahan UUD 1945"
+  },
+  "twk.pengendalian-gratifikasi": {
+    "subtes": "twk",
+    "kelompok": "Integritas",
+    "nama": "Pengendalian gratifikasi"
+  },
+  "tiu.penalaran-logis": {
+    "subtes": "tiu",
+    "kelompok": "Verbal",
+    "nama": "Penalaran logis"
+  },
+  "tiu.penalaran-analitis": {
+    "subtes": "tiu",
+    "kelompok": "Verbal",
+    "nama": "Penalaran analitis"
+  },
+  "tiu.deret-bilangan": {
+    "subtes": "tiu",
+    "kelompok": "Numerik",
+    "nama": "Deret bilangan"
+  },
+  "tiu.perbandingan-kuantitatif": {
+    "subtes": "tiu",
+    "kelompok": "Numerik",
+    "nama": "Perbandingan kuantitatif"
+  },
+  "tiu.aritmetika-sosial": {
+    "subtes": "tiu",
+    "kelompok": "Numerik",
+    "nama": "Aritmetika sosial"
+  },
+  "tiu.kecepatan-dan-jarak": {
+    "subtes": "tiu",
+    "kelompok": "Numerik",
+    "nama": "Kecepatan dan jarak"
+  },
+  "tiu.analogi-verbal": {
+    "subtes": "tiu",
+    "kelompok": "Verbal",
+    "nama": "Analogi verbal"
+  },
+  "tkp.sikap-inklusif": {
+    "subtes": "tkp",
+    "kelompok": "Anti-radikalisme",
+    "nama": "Sikap inklusif"
+  },
+  "tkp.respons-terhadap-kebutuhan-warga": {
+    "subtes": "tkp",
+    "kelompok": "Pelayanan publik",
+    "nama": "Respons terhadap kebutuhan warga"
+  },
+  "tkp.koordinasi-lintas-unit": {
+    "subtes": "tkp",
+    "kelompok": "Jejaring kerja",
+    "nama": "Koordinasi lintas unit"
+  },
+  "tkp.adaptasi-dalam-keberagaman": {
+    "subtes": "tkp",
+    "kelompok": "Sosial budaya",
+    "nama": "Adaptasi dalam keberagaman"
+  },
+  "tkp.pemanfaatan-tik": {
+    "subtes": "tkp",
+    "kelompok": "Teknologi informasi",
+    "nama": "Pemanfaatan TIK"
+  },
+  "tkp.tanggung-jawab-kerja": {
+    "subtes": "tkp",
+    "kelompok": "Profesionalisme",
+    "nama": "Tanggung jawab kerja"
+  }
+}

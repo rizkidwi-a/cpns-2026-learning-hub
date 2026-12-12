@@ -1,5 +1,6 @@
 import { type OptionKey, Subtest } from "@/backend";
-import { PilotBab59 } from "@/components/PilotBab59";
+import { PaketLatihan } from "@/components/PaketLatihan";
+import bab59 from "../../../../content/bab-59/paket.json";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -18,6 +19,7 @@ import {
 import { useState } from "react";
 
 export default function LatihanPage() {
+  const [bank, setBank] = useState(false);
   const [subtest, setSubtest] = useState<Subtest>(Subtest.twk);
 
   return (
@@ -38,53 +40,78 @@ export default function LatihanPage() {
         </p>
       </header>
 
-      <PilotBab59 />
-
       <div
-        role="tablist"
-        aria-label="Pilih subtes"
-        className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3"
+        role="group"
+        aria-label="Sumber latihan"
+        className="mb-6 inline-flex gap-1 rounded-lg border bg-muted p-1"
       >
-        {SUBTEST_ORDER.map((key) => {
-          const info = SUBTESTS[key];
-          const active = key === subtest;
-          return (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              data-ocid={`latihan.subtest.${info.code.toLowerCase()}.tab`}
-              onClick={() => setSubtest(key)}
-              className={cn(
-                "min-h-11 rounded-lg border border-t-4 bg-card p-4 text-left transition-smooth",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                info.ruleClass,
-                active
-                  ? "border-x-primary border-b-primary shadow-card"
-                  : "border-x-border border-b-border hover:bg-secondary/50",
-              )}
-            >
-              <span className="flex items-center justify-between gap-2">
-                <span className="font-display text-xl font-bold">
-                  {info.code}
-                </span>
-                {active && (
-                  <CheckCircle2
-                    className="h-5 w-5 text-primary"
-                    aria-hidden="true"
-                  />
-                )}
-              </span>
-              <span className="mt-1 block text-sm text-muted-foreground">
-                {info.name}
-              </span>
-            </button>
-          );
-        })}
+        <Button
+          variant={!bank ? "default" : "ghost"}
+          aria-pressed={!bank}
+          onClick={() => setBank(false)}
+        >
+          Paket Bab {bab59.bab}
+        </Button>
+        <Button
+          variant={bank ? "default" : "ghost"}
+          aria-pressed={bank}
+          onClick={() => setBank(true)}
+        >
+          Bank soal umum
+        </Button>
       </div>
+      <div hidden={bank}>
+        <PaketLatihan paket={bab59} />
+      </div>
+      {bank && (
+        <>
+          <div
+            role="tablist"
+            aria-label="Pilih subtes"
+            className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3"
+          >
+            {SUBTEST_ORDER.map((key) => {
+              const info = SUBTESTS[key];
+              const active = key === subtest;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-ocid={`latihan.subtest.${info.code.toLowerCase()}.tab`}
+                  onClick={() => setSubtest(key)}
+                  className={cn(
+                    "min-h-11 rounded-lg border border-t-4 bg-card p-4 text-left transition-smooth",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                    info.ruleClass,
+                    active
+                      ? "border-x-primary border-b-primary shadow-card"
+                      : "border-x-border border-b-border hover:bg-secondary/50",
+                  )}
+                >
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="font-display text-xl font-bold">
+                      {info.code}
+                    </span>
+                    {active && (
+                      <CheckCircle2
+                        className="h-5 w-5 text-primary"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    {info.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-      <PracticeSession key={subtest} subtest={subtest} />
+          <PracticeSession key={subtest} subtest={subtest} />
+        </>
+      )}
     </section>
   );
 }

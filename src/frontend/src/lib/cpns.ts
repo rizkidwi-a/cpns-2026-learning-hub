@@ -119,9 +119,13 @@ export function formatDateTime(timestamp: bigint): string {
   }).format(date);
 }
 
+export type LatestScore = ScoreResult & {
+  paketLabel?: string;
+  ringkasanLokal?: boolean;
+};
 interface LatestResultState {
-  result: ScoreResult | null;
-  setResult: (result: ScoreResult) => void;
+  result: LatestScore | null;
+  setResult: (result: LatestScore) => void;
   clearResult: () => void;
 }
 

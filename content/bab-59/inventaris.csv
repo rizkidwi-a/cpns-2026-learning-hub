@@ -1,0 +1,111 @@
+id,nomor_sumber,halaman_soal,halaman_kunci,subtes,topik,kunci_sumber,status_penulisan,status_verifikasi,topik_id
+b59-001,1,1,35,TWK,Pilar Negara - NKRI,C,pilot,belum-ditelaah,twk.otonomi-dan-kewenangan-daerah
+b59-002,2,1,35,TWK,HOTS - Integritas,D,draf,belum-ditelaah,twk.konflik-kepentingan
+b59-003,3,2,35,TWK,Bela Negara - Era Digital,A,draf,belum-ditelaah,twk.ketahanan-informasi
+b59-004,4,2,35,TWK,Pilar Negara - Konstitusi,D,draf,belum-ditelaah,twk.pemberhentian-presiden
+b59-005,5,2,35,TWK,Nasionalisme - Kebinekaan,A,draf,belum-ditelaah,twk.persatuan-dalam-kebinekaan
+b59-006,6,3,35,TWK,Anti-Radikalisme,B,draf,belum-ditelaah,twk.menilai-tindakan-tanpa-stigma
+b59-007,7,3,35,TWK,Bahasa Indonesia - Penalaran,A,draf,belum-ditelaah,twk.kalimat-efektif
+b59-008,8,3,35,TWK,Pilar Negara - Sila Kelima,E,draf,belum-ditelaah,twk.keadilan-sosial
+b59-009,9,4,35,TWK,Nasionalisme - Sejarah Konstitusional,B,draf,belum-ditelaah,twk.pengesahan-uud-1945
+b59-010,10,4,35,TWK,Integritas - Pengendalian Gratifikasi,A,draf,belum-ditelaah,twk.pengendalian-gratifikasi
+b59-011,11,4,35,TWK,Pilar Negara - NKRI,B,draf,belum-ditelaah,twk.otonomi-dan-kewenangan-daerah
+b59-012,12,5,35,TWK,HOTS - Integritas,D,draf,belum-ditelaah,twk.konflik-kepentingan
+b59-013,13,5,35,TWK,Bela Negara - Era Digital,A,draf,belum-ditelaah,twk.ketahanan-informasi
+b59-014,14,5,35,TWK,Pilar Negara - Konstitusi,C,draf,belum-ditelaah,twk.pemberhentian-presiden
+b59-015,15,6,35,TWK,Nasionalisme - Kebinekaan,D,draf,belum-ditelaah,twk.persatuan-dalam-kebinekaan
+b59-016,16,6,35,TWK,Anti-Radikalisme,A,draf,belum-ditelaah,twk.menilai-tindakan-tanpa-stigma
+b59-017,17,6,35,TWK,Bahasa Indonesia - Penalaran,A,draf,belum-ditelaah,twk.kalimat-efektif
+b59-018,18,7,35,TWK,Pilar Negara - Sila Kelima,C,draf,belum-ditelaah,twk.keadilan-sosial
+b59-019,19,7,36,TWK,Nasionalisme - Sejarah Konstitusional,A,draf,belum-ditelaah,twk.pengesahan-uud-1945
+b59-020,20,7,36,TWK,Integritas - Pengendalian Gratifikasi,D,draf,belum-ditelaah,twk.pengendalian-gratifikasi
+b59-021,21,8,36,TWK,Pilar Negara - NKRI,D,draf,belum-ditelaah,twk.otonomi-dan-kewenangan-daerah
+b59-022,22,8,36,TWK,HOTS - Integritas,D,draf,belum-ditelaah,twk.konflik-kepentingan
+b59-023,23,8,36,TWK,Bela Negara - Era Digital,D,draf,belum-ditelaah,twk.ketahanan-informasi
+b59-024,24,9,36,TWK,Pilar Negara - Konstitusi,B,draf,belum-ditelaah,twk.pemberhentian-presiden
+b59-025,25,9,36,TWK,Nasionalisme - Kebinekaan,E,draf,belum-ditelaah,twk.persatuan-dalam-kebinekaan
+b59-026,26,9,36,TWK,Anti-Radikalisme,E,draf,belum-ditelaah,twk.menilai-tindakan-tanpa-stigma
+b59-027,27,10,36,TWK,Bahasa Indonesia - Penalaran,C,draf,belum-ditelaah,twk.kalimat-efektif
+b59-028,28,10,36,TWK,Pilar Negara - Sila Kelima,D,draf,belum-ditelaah,twk.keadilan-sosial
+b59-029,29,10,36,TWK,Nasionalisme - Sejarah Konstitusional,C,draf,belum-ditelaah,twk.pengesahan-uud-1945
+b59-030,30,11,36,TWK,Integritas - Pengendalian Gratifikasi,D,draf,belum-ditelaah,twk.pengendalian-gratifikasi
+b59-031,31,11,36,TIU,Penalaran Logis,A,pilot,belum-ditelaah,tiu.penalaran-logis
+b59-032,32,11,36,TIU,Penalaran Analitis,B,draf,belum-ditelaah,tiu.penalaran-analitis
+b59-033,33,12,36,TIU,Deret Bilangan,E,draf,belum-ditelaah,tiu.deret-bilangan
+b59-034,34,12,36,TIU,Perbandingan Kuantitatif,B,draf,belum-ditelaah,tiu.perbandingan-kuantitatif
+b59-035,35,12,36,TIU,Berhitung & Aritmetika Sosial,D,draf,belum-ditelaah,tiu.aritmetika-sosial
+b59-036,36,12,36,TIU,Kecepatan & Jarak,C,draf,belum-ditelaah,tiu.kecepatan-dan-jarak
+b59-037,37,13,36,TIU,Analogi Verbal,C,draf,belum-ditelaah,tiu.analogi-verbal
+b59-038,38,13,36,TIU,Penalaran Logis,A,draf,belum-ditelaah,tiu.penalaran-logis
+b59-039,39,13,36,TIU,Penalaran Analitis,B,draf,belum-ditelaah,tiu.penalaran-analitis
+b59-040,40,13,36,TIU,Deret Bilangan,A,draf,belum-ditelaah,tiu.deret-bilangan
+b59-041,41,14,36,TIU,Perbandingan Kuantitatif,B,draf,belum-ditelaah,tiu.perbandingan-kuantitatif
+b59-042,42,14,36,TIU,Berhitung & Aritmetika Sosial,D,draf,belum-ditelaah,tiu.aritmetika-sosial
+b59-043,43,14,36,TIU,Kecepatan & Jarak,B,draf,belum-ditelaah,tiu.kecepatan-dan-jarak
+b59-044,44,14,36,TIU,Analogi Verbal,C,draf,belum-ditelaah,tiu.analogi-verbal
+b59-045,45,15,36,TIU,Penalaran Logis,A,draf,belum-ditelaah,tiu.penalaran-logis
+b59-046,46,15,36,TIU,Penalaran Analitis,B,draf,belum-ditelaah,tiu.penalaran-analitis
+b59-047,47,15,36,TIU,Deret Bilangan,B,draf,belum-ditelaah,tiu.deret-bilangan
+b59-048,48,15,37,TIU,Perbandingan Kuantitatif,B,draf,belum-ditelaah,tiu.perbandingan-kuantitatif
+b59-049,49,16,37,TIU,Berhitung & Aritmetika Sosial,D,draf,belum-ditelaah,tiu.aritmetika-sosial
+b59-050,50,16,37,TIU,Kecepatan & Jarak,A,draf,belum-ditelaah,tiu.kecepatan-dan-jarak
+b59-051,51,16,37,TIU,Analogi Verbal,B,draf,belum-ditelaah,tiu.analogi-verbal
+b59-052,52,16,37,TIU,Penalaran Logis,A,draf,belum-ditelaah,tiu.penalaran-logis
+b59-053,53,17,37,TIU,Penalaran Analitis,A,draf,belum-ditelaah,tiu.penalaran-analitis
+b59-054,54,17,37,TIU,Deret Bilangan,D,draf,belum-ditelaah,tiu.deret-bilangan
+b59-055,55,17,37,TIU,Perbandingan Kuantitatif,B,draf,belum-ditelaah,tiu.perbandingan-kuantitatif
+b59-056,56,17,37,TIU,Berhitung & Aritmetika Sosial,E,draf,belum-ditelaah,tiu.aritmetika-sosial
+b59-057,57,18,37,TIU,Kecepatan & Jarak,B,draf,belum-ditelaah,tiu.kecepatan-dan-jarak
+b59-058,58,18,37,TIU,Analogi Verbal,A,draf,belum-ditelaah,tiu.analogi-verbal
+b59-059,59,18,37,TIU,Penalaran Logis,A,draf,belum-ditelaah,tiu.penalaran-logis
+b59-060,60,18,37,TIU,Penalaran Analitis,D,draf,belum-ditelaah,tiu.penalaran-analitis
+b59-061,61,19,37,TIU,Deret Bilangan,C,draf,belum-ditelaah,tiu.deret-bilangan
+b59-062,62,19,37,TIU,Perbandingan Kuantitatif,B,draf,belum-ditelaah,tiu.perbandingan-kuantitatif
+b59-063,63,19,37,TIU,Berhitung & Aritmetika Sosial,E,draf,belum-ditelaah,tiu.aritmetika-sosial
+b59-064,64,19,37,TIU,Kecepatan & Jarak,A,draf,belum-ditelaah,tiu.kecepatan-dan-jarak
+b59-065,65,20,37,TIU,Analogi Verbal,D,draf,belum-ditelaah,tiu.analogi-verbal
+b59-066,66,20,37,TKP,Anti-Radikalisme,B,pilot,belum-ditelaah,tkp.sikap-inklusif
+b59-067,67,20,37,TKP,Pelayanan Publik,C,draf,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b59-068,68,21,37,TKP,Jejaring Kerja,D,draf,belum-ditelaah,tkp.koordinasi-lintas-unit
+b59-069,69,21,37,TKP,Sosial Budaya,A,draf,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b59-070,70,21,37,TKP,Teknologi Informasi & Komunikasi,A,draf,belum-ditelaah,tkp.pemanfaatan-tik
+b59-071,71,22,37,TKP,Profesionalisme,C,draf,belum-ditelaah,tkp.tanggung-jawab-kerja
+b59-072,72,22,37,TKP,Anti-Radikalisme,E,draf,belum-ditelaah,tkp.sikap-inklusif
+b59-073,73,22,37,TKP,Pelayanan Publik,D,draf,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b59-074,74,23,37,TKP,Jejaring Kerja,E,draf,belum-ditelaah,tkp.koordinasi-lintas-unit
+b59-075,75,23,37,TKP,Sosial Budaya,A,draf,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b59-076,76,23,37,TKP,Teknologi Informasi & Komunikasi,A,draf,belum-ditelaah,tkp.pemanfaatan-tik
+b59-077,77,24,37,TKP,Profesionalisme,B,draf,belum-ditelaah,tkp.tanggung-jawab-kerja
+b59-078,78,24,38,TKP,Anti-Radikalisme,D,draf,belum-ditelaah,tkp.sikap-inklusif
+b59-079,79,24,38,TKP,Pelayanan Publik,E,draf,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b59-080,80,25,38,TKP,Jejaring Kerja,B,draf,belum-ditelaah,tkp.koordinasi-lintas-unit
+b59-081,81,25,38,TKP,Sosial Budaya,E,draf,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b59-082,82,25,38,TKP,Teknologi Informasi & Komunikasi,A,draf,belum-ditelaah,tkp.pemanfaatan-tik
+b59-083,83,26,38,TKP,Profesionalisme,B,draf,belum-ditelaah,tkp.tanggung-jawab-kerja
+b59-084,84,26,38,TKP,Anti-Radikalisme,E,draf,belum-ditelaah,tkp.sikap-inklusif
+b59-085,85,26,38,TKP,Pelayanan Publik,D,draf,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b59-086,86,27,38,TKP,Jejaring Kerja,D,draf,belum-ditelaah,tkp.koordinasi-lintas-unit
+b59-087,87,27,38,TKP,Sosial Budaya,C,draf,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b59-088,88,27,38,TKP,Teknologi Informasi & Komunikasi,D,draf,belum-ditelaah,tkp.pemanfaatan-tik
+b59-089,89,28,38,TKP,Profesionalisme,E,draf,belum-ditelaah,tkp.tanggung-jawab-kerja
+b59-090,90,28,38,TKP,Anti-Radikalisme,D,draf,belum-ditelaah,tkp.sikap-inklusif
+b59-091,91,28,38,TKP,Pelayanan Publik,B,draf,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b59-092,92,29,38,TKP,Jejaring Kerja,A,draf,belum-ditelaah,tkp.koordinasi-lintas-unit
+b59-093,93,29,38,TKP,Sosial Budaya,D,draf,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b59-094,94,29,38,TKP,Teknologi Informasi & Komunikasi,B,draf,belum-ditelaah,tkp.pemanfaatan-tik
+b59-095,95,30,38,TKP,Profesionalisme,C,draf,belum-ditelaah,tkp.tanggung-jawab-kerja
+b59-096,96,30,38,TKP,Anti-Radikalisme,B,draf,belum-ditelaah,tkp.sikap-inklusif
+b59-097,97,30,38,TKP,Pelayanan Publik,D,draf,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b59-098,98,31,38,TKP,Jejaring Kerja,B,draf,belum-ditelaah,tkp.koordinasi-lintas-unit
+b59-099,99,31,38,TKP,Sosial Budaya,C,draf,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b59-100,100,31,38,TKP,Teknologi Informasi & Komunikasi,B,draf,belum-ditelaah,tkp.pemanfaatan-tik
+b59-101,101,32,38,TKP,Profesionalisme,A,draf,belum-ditelaah,tkp.tanggung-jawab-kerja
+b59-102,102,32,38,TKP,Anti-Radikalisme,C,draf,belum-ditelaah,tkp.sikap-inklusif
+b59-103,103,32,38,TKP,Pelayanan Publik,E,draf,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b59-104,104,33,38,TKP,Jejaring Kerja,A,draf,belum-ditelaah,tkp.koordinasi-lintas-unit
+b59-105,105,33,38,TKP,Sosial Budaya,A,draf,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b59-106,106,33,39,TKP,Teknologi Informasi & Komunikasi,B,draf,belum-ditelaah,tkp.pemanfaatan-tik
+b59-107,107,34,39,TKP,Profesionalisme,A,draf,belum-ditelaah,tkp.tanggung-jawab-kerja
+b59-108,108,34,39,TKP,Anti-Radikalisme,E,draf,belum-ditelaah,tkp.sikap-inklusif
+b59-109,109,34,39,TKP,Pelayanan Publik,C,draf,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b59-110,110,35,39,TKP,Jejaring Kerja,B,draf,belum-ditelaah,tkp.koordinasi-lintas-unit

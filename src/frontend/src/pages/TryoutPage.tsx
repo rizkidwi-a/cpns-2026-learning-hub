@@ -47,6 +47,14 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import {
+  labelBab,
+  questionsBab,
+  nilaiBab,
+  riwayatBab,
+  simpanBab,
+} from "@/lib/tryoutBab";
+
 const DURATION_SECONDS = SKD.durationMinutes * 60;
 
 const RULES = [
@@ -57,10 +65,13 @@ const RULES = [
   "Soal yang tidak dijawab tetap dikirim dan bernilai 0.",
 ];
 
-export default function TryoutPage() {
+export default function TryoutPage({
+  paketBab = false,
+}: { paketBab?: boolean } = {}) {
   const navigate = useNavigate();
-  const { isAuthenticated } = useInternetIdentity();
-  const tryout = useTryoutPackage();
+  const { isAuthenticated, identity } = useInternetIdentity();
+  const owner = identity?.getPrincipal().toText() ?? "2vxsx-fae";
+  const tryout = useTryoutPackage(!paketBab);
   const score = useScoreTryout();
   const submit = useSubmitTryout();
   const setResult = useLatestResultStore((s) => s.setResult);
@@ -74,7 +85,9 @@ export default function TryoutPage() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [gridOpen, setGridOpen] = useState(false);
 
-  const questions: TryoutQuestion[] = tryout.data ?? [];
+  const questions: TryoutQuestion[] = paketBab
+    ? questionsBab
+    : (tryout.data ?? []);
   const pending = score.isPending || submit.isPending;
   const finishError = score.error ?? submit.error;
   const answeredCount = questions.filter(
@@ -88,6 +101,16 @@ export default function TryoutPage() {
       questionId: q.id,
       chosen: answers[q.id.toString()],
     }));
+    if (paketBab) {
+      const result = nilaiBab(answers);
+      setResult({
+        ...result,
+        paketLabel: labelBab,
+        ringkasanLokal: simpanBab(owner, result),
+      });
+      navigate({ to: "/hasil" });
+      return;
+    }
     if (isAuthenticated) {
       submit.mutate(payload, {
         onSuccess: (id) =>
@@ -148,7 +171,7 @@ export default function TryoutPage() {
             Simulasi Ujian CAT
           </p>
           <h1 className="mt-2 text-3xl font-bold md:text-4xl">
-            Tryout SKD CPNS 2026
+            {paketBab ? `Tryout ${labelBab}` : "Tryout SKD CPNS 2026"}
           </h1>
           <p className="mt-3 text-muted-foreground">
             Kerjakan paket lengkap seperti ujian sungguhan di gedung BKN.
@@ -181,21 +204,45 @@ export default function TryoutPage() {
               </li>
             ))}
           </ul>
-          {!isAuthenticated && (
+          {paketBab && (
+            <div className="mt-6 rounded-md bg-muted p-3 text-sm">
+              <p>
+                Pembahasan dibuka setelah selesai. Ringkasan 50 hasil terakhir
+                disimpan di browser ini, tidak disinkronkan ke akun.
+              </p>
+              <details className="mt-2">
+                <summary>Riwayat paket di perangkat ini</summary>
+                {riwayatBab(owner).length === 0 ? (
+                  <p>Belum ada hasil.</p>
+                ) : (
+                  <ul>
+                    {riwayatBab(owner).map((r, i) => (
+                      <li key={`${r.waktu}-${i}`}>
+                        {new Date(r.waktu).toLocaleString("id-ID")} · Bab{" "}
+                        {r.bab} v{r.versi} · TWK {r.twk} / TIU {r.tiu} / TKP{" "}
+                        {r.tkp} · Total {r.total}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </details>
+            </div>
+          )}
+          {!paketBab && !isAuthenticated && (
             <p className="mt-6 rounded-md bg-muted p-3 text-sm text-muted-foreground">
               Anda belum masuk. Skor tetap ditampilkan, tetapi tidak tersimpan
               di riwayat. Masuk lewat tombol di header untuk menyimpan hasil.
             </p>
           )}
           <div className="mt-8">
-            {tryout.isLoading ? (
+            {!paketBab && tryout.isLoading ? (
               <div data-ocid="tryout.loading_state" className="space-y-2">
                 <Skeleton className="h-11 w-48" />
                 <p className="text-sm text-muted-foreground">
                   Menyiapkan paket soal…
                 </p>
               </div>
-            ) : tryout.isError ? (
+            ) : !paketBab && tryout.isError ? (
               <div
                 data-ocid="tryout.error_state"
                 className="flex flex-wrap items-center gap-3 text-sm text-destructive"
