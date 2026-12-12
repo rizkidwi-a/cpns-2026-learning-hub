@@ -70,7 +70,7 @@ var __toCommonJS = (mod) => __hasOwnProp.call(mod, "module.exports") ? mod["modu
 	}
 })();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/blob.js
+//#region ../../node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/blob.js
 var ExternalBlob = class ExternalBlob {
 	_blob;
 	directURL;
@@ -106,7 +106,7 @@ var ExternalBlob = class ExternalBlob {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/api.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/api.js
 /**
 * Codes used by the replica for rejecting a message.
 * See {@link https://sdk.dfinity.org/docs/interface-spec/#reject-codes | the interface spec}.
@@ -141,7 +141,7 @@ function isV4ResponseBody(body) {
 	return body !== null && body !== void 0 && "certificate" in body;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/principal/utils/base32.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/principal/utils/base32.js
 var alphabet = "abcdefghijklmnopqrstuvwxyz234567";
 var lookupTable = Object.create(null);
 for (let i = 0; i < 32; i++) lookupTable[alphabet[i]] = i;
@@ -196,7 +196,7 @@ function base32Decode(input) {
 	return output.slice(0, o);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/principal/utils/getCrc.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/principal/utils/getCrc.js
 var lookUpTable = new Uint32Array([
 	0,
 	1996959894,
@@ -465,10 +465,10 @@ function getCrc32(buf) {
 	return (crc ^ -1) >>> 0;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/crypto.js
+//#region ../../node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/crypto.js
 var crypto$1 = typeof globalThis === "object" && "crypto" in globalThis ? globalThis.crypto : void 0;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/utils.js
+//#region ../../node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/utils.js
 /**
 * Utilities for hex, bytes, CSPRNG.
 * @module
@@ -610,7 +610,7 @@ function randomBytes(bytesLength = 32) {
 	throw new Error("crypto.getRandomValues must be defined");
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/_md.js
+//#region ../../node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/_md.js
 /**
 * Internal Merkle-Damgard hash utils.
 * @module
@@ -769,7 +769,7 @@ var SHA512_IV = /* @__PURE__ */ Uint32Array.from([
 	327033209
 ]);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/_u64.js
+//#region ../../node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/_u64.js
 /**
 * Internal helpers for u64. BigUint64Array is too slow as per 2025, so we implement it using Uint32Array.
 * @todo re-check https://issues.chromium.org/issues/42212588
@@ -817,7 +817,7 @@ var add4H = (low, Ah, Bh, Ch, Dh) => Ah + Bh + Ch + Dh + (low / 2 ** 32 | 0) | 0
 var add5L = (Al, Bl, Cl, Dl, El) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0) + (El >>> 0);
 var add5H = (low, Ah, Bh, Ch, Dh, Eh) => Ah + Bh + Ch + Dh + Eh + (low / 2 ** 32 | 0) | 0;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/sha2.js
+//#region ../../node_modules/.pnpm/@noble+hashes@1.8.0/node_modules/@noble/hashes/esm/sha2.js
 /**
 * SHA2 hash function. A.k.a. sha256, sha384, sha512, sha512_224, sha512_256.
 * SHA256 is the fastest hash implementable in JS, even faster than Blake3.
@@ -1210,7 +1210,7 @@ var sha224 = /* @__PURE__ */ createHasher$1(() => new SHA224());
 /** SHA2-512 hash function from RFC 4634. */
 var sha512 = /* @__PURE__ */ createHasher$1(() => new SHA512());
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/principal/principal.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/principal/principal.js
 var JSON_KEY_PRINCIPAL = "__principal__";
 var SELF_AUTHENTICATING_SUFFIX = 2;
 var ANONYMOUS_SUFFIX = 4;
@@ -1322,7 +1322,7 @@ var Principal$1 = class Principal$1 {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/errors.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/errors.js
 var ErrorKindEnum;
 (function(ErrorKindEnum) {
 	ErrorKindEnum["Trust"] = "Trust";
@@ -1968,7 +1968,7 @@ function formatUnknownError(error) {
 */
 var UNREACHABLE_ERROR = /* @__PURE__ */ new Error("unreachable");
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/utils/buffer.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/utils/buffer.js
 /**
 * Concatenate multiple Uint8Arrays.
 * @param uint8Arrays The Uint8Arrays to concatenate.
@@ -2101,7 +2101,7 @@ function uint8ToDataView(uint8) {
 	return new DataView(uint8.buffer, uint8.byteOffset, uint8.byteLength);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/utils/hash.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/utils/hash.js
 /**
 * Hashes a string to a number. Algorithm can be found here:
 * https://caml.inria.fr/pub/papers/garrigue-polymorphic_variants-ml98.pdf
@@ -2127,7 +2127,7 @@ function idlLabelToId(label) {
 	return idlHash(label);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/utils/bigint-math.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/utils/bigint-math.js
 /**
 * Equivalent to `Math.log2(n)` with support for `BigInt` values
 * @param n bigint or integer
@@ -2150,7 +2150,7 @@ function iexp2(n) {
 	return BigInt(1) << nBig;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/utils/leb128.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/utils/leb128.js
 function eob() {
 	throw new Error("unexpected end of buffer");
 }
@@ -2315,7 +2315,7 @@ function readIntLE(pipe, byteLength) {
 	return val;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/idl.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/idl.js
 var idl_exports = /* @__PURE__ */ __exportAll({
 	Bool: () => Bool,
 	BoolClass: () => BoolClass,
@@ -4101,7 +4101,7 @@ function subtype_(relations, t1, t2) {
 	return false;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/candid-core.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/candid-core.js
 var InputBox = class {
 	constructor(idl, ui) {
 		this.idl = idl;
@@ -4303,7 +4303,7 @@ var VecForm = class extends InputForm {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/candid-ui.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/candid/candid-ui.js
 var InputConfig = { parse: parsePrimitive };
 var FormConfig = { render: renderInput };
 var inputBox = (t, config) => {
@@ -4565,7 +4565,7 @@ var RenderValue = class extends Visitor {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/buffer.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/buffer.js
 /**
 * Returns a true Uint8Array from an ArrayBufferLike object.
 * @param bufLike a buffer-like object
@@ -4591,7 +4591,7 @@ function uint8Equals(a, b) {
 	return true;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/request_id.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/request_id.js
 /**
 *
 * @param value unknown value
@@ -4634,7 +4634,7 @@ function hashOfMap(map) {
 	}).map((x) => concatBytes(...x))));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/constants.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/constants.js
 /**
 * The `\x0Dic-state-root` domain separator used in the root hash of IC certificates.
 */
@@ -4652,7 +4652,7 @@ var IC_RESPONSE_DOMAIN_SEPARATOR = new TextEncoder().encode("\vic-response");
 */
 var IC_REQUEST_AUTH_DELEGATION_DOMAIN_SEPARATOR = new TextEncoder().encode("ic-request-auth-delegation");
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/auth.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/auth.js
 /**
 * An Identity that can sign blobs.
 */
@@ -4696,7 +4696,7 @@ var AnonymousIdentity = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@dfinity+cbor@0.2.3/node_modules/@dfinity/cbor/dist/cbor.mjs
+//#region ../../node_modules/.pnpm/@dfinity+cbor@0.2.3/node_modules/@dfinity/cbor/dist/cbor.mjs
 var w = class extends Error {
 	constructor(e) {
 		super(e), this.name = "DecodingError";
@@ -4951,7 +4951,7 @@ function ft(t, e, n) {
 	E$1(c.Tag, t), _$1(e, n);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/http/expiry.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/http/expiry.js
 var JSON_KEY_EXPIRY = "__expiry__";
 var SECONDS_TO_MILLISECONDS = BigInt(1e3);
 var MILLISECONDS_TO_NANOSECONDS = BigInt(1e6);
@@ -5023,7 +5023,7 @@ var Expiry = class Expiry {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/cbor.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/cbor.js
 function hasCborValueMethod(value) {
 	return typeof value === "object" && value !== null && "toCborValue" in value;
 }
@@ -5060,7 +5060,7 @@ var Cbor = {
 	decode: decode$1
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/random.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/random.js
 /**
 * Generates a random unsigned 32-bit integer between 0 and 0xffffffff
 * @returns {number} a random number
@@ -5080,7 +5080,7 @@ var randomNumber = () => {
 	return Math.floor(Math.random() * 4294967295);
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/http/types.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/http/types.js
 /**
 * @internal
 */
@@ -5135,7 +5135,7 @@ function makeNonce() {
 	return Object.assign(new Uint8Array(buffer), { __nonce__: void 0 });
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/http/transforms.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/http/transforms.js
 /**
 * Create a Nonce transform, which takes a function that returns a Buffer, and adds it
 * as the nonce to every call requests.
@@ -5161,7 +5161,7 @@ function httpHeadersTransform(headers) {
 	return headerFields;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/utils.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/utils.js
 /**
 * Hex, bytes and number utilities.
 * @module
@@ -5318,7 +5318,7 @@ function memoized(fn) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/modular.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/modular.js
 /**
 * Utils for modular division and fields.
 * Field over 11 is a finite (Galois) field is integer number operations `mod 11`.
@@ -5708,7 +5708,7 @@ function mapHashToField(key, fieldOrder, isLE = false) {
 	return isLE ? numberToBytesLE(reduced, fieldLen) : numberToBytesBE(reduced, fieldLen);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/curve.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/curve.js
 /**
 * Methods for elliptic curve multiplication by scalars.
 * Contains wNAF, pippenger.
@@ -6022,7 +6022,7 @@ function _createCurveFields(type, CURVE, curveOpts = {}, FpFnLE) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/hash-to-curve.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/hash-to-curve.js
 var os2ip = bytesToNumberBE;
 function i2osp(value, length) {
 	anum(value);
@@ -6187,7 +6187,7 @@ function createHasher(Point, mapToCurve, defaults) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/weierstrass.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/weierstrass.js
 /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 var divNearest = (num, den) => (num + (num >= 0 ? den : -den) / _2n$5) / den;
 /**
@@ -6861,7 +6861,7 @@ function _weierstrass_new_output_to_legacy(c, Point) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/bls.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/bls.js
 /**
 * BLS != BLS.
 * The file implements BLS (Boneh-Lynn-Shacham) signatures.
@@ -7220,7 +7220,7 @@ function bls(CURVE) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/tower.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/tower.js
 /**
 * Towered extension fields.
 * Rather than implementing a massive 12th-degree extension directly, it is more efficient
@@ -7940,7 +7940,7 @@ function tower12(opts) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/bls12-381.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/bls12-381.js
 /**
 * bls12-381 is pairing-friendly Barreto-Lynn-Scott elliptic curve construction allowing to:
 
@@ -8537,7 +8537,7 @@ function mapToG2(scalars) {
 	return isogenyMapG2(x, y);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/bls.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/bls.js
 /**
 *
 * @param pk primary key: Uint8Array
@@ -8552,7 +8552,7 @@ function blsVerify(pk, sig, msg) {
 	return bls12_381.verifyShortSignature(signature, message, primaryKey);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/leb.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/leb.js
 var MILLISECOND_TO_NANOSECONDS = BigInt(1e6);
 var decodeLeb128 = (buf) => {
 	return lebDecode(new PipeArrayBuffer(buf));
@@ -8562,7 +8562,7 @@ var decodeTime = (buf) => {
 	return new Date(Number(timestampMs));
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/certificate.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/certificate.js
 var MINUTES_TO_MSEC = 6e4;
 var DAYS_TO_MINUTES = 1440;
 var DEFAULT_CERTIFICATE_MAX_AGE_IN_MINUTES = 5;
@@ -8995,7 +8995,7 @@ function getSubnetIdFromCertificate(certificate, rootKey) {
 	return Principal$1.selfAuthenticating(rootKey);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/readState.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/readState.js
 /**
 * The root subnet ID for IC mainnet
 */
@@ -9076,7 +9076,7 @@ function lookupNodeKeysFromCertificate(certificate, subnetId) {
 	return nodeKeys;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/canisterStatus/index.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/canisterStatus/index.js
 /**
 * Requests information from a canister's `read_state` endpoint.
 * Can be used to request information about the canister's controllers, time, module hash, candid interface, and more.
@@ -9207,7 +9207,7 @@ var encodePath$1 = (path, canisterId) => {
 	throw UnknownError.fromCode(new UnexpectedErrorCode(`Error while encoding your path for canister status. Please ensure that your path ${path} was formatted correctly.`));
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/subnetStatus/index.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/subnetStatus/index.js
 /**
 * Requests information from a subnet's `read_state` endpoint.
 * Can be used to request information about the subnet's time, canister ranges, public key, node keys, and metrics.
@@ -9318,7 +9318,7 @@ function encodePath(path, subnetId) {
 	throw UnknownError.fromCode(new UnexpectedErrorCode(`Error while encoding your path for subnet status. Please ensure that your path ${path} was formatted correctly.`));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/certificateReject.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/certificateReject.js
 /**
 * Read certified reject details from a certificate at the given request status path.
 * @param certificate The certificate to read reject details from.
@@ -9332,7 +9332,7 @@ function readCertifiedReject(certificate, path, requestId) {
 	return new CertifiedRejectErrorCode(requestId, rejectCode, rejectMessage, errorCodeBuf ? new TextDecoder().decode(errorCodeBuf) : void 0);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/edwards.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/abstract/edwards.js
 /**
 * Twisted Edwards curve. The formula is: ax² + y² = 1 + dx²y².
 * For design rationale of types / exports, see weierstrass module documentation.
@@ -9879,7 +9879,7 @@ function twistedEdwards(c) {
 	return _eddsa_new_output_to_legacy(c, eddsa(edwards(CURVE, curveOpts), hash, eddsaOpts));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/ed25519.js
+//#region ../../node_modules/.pnpm/@noble+curves@1.9.7/node_modules/@noble/curves/esm/ed25519.js
 /**
 * ed25519 Twisted Edwards curve with following addons:
 * - X25519 ECDH
@@ -10112,7 +10112,7 @@ _RistrettoPoint.ZERO = /* @__PURE__ */ (() => new _RistrettoPoint(ed25519.Point.
 _RistrettoPoint.Fp = /* @__PURE__ */ (() => Fp)();
 _RistrettoPoint.Fn = /* @__PURE__ */ (() => Fn)();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/expirableStore.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/expirableStore.js
 /**
 * Validates that expirationTime is a positive finite number.
 * @param expirationTime - Time in milliseconds after which entries expire.
@@ -10122,7 +10122,7 @@ function validateExpirationTime(expirationTime) {
 	if (!Number.isFinite(expirationTime) || expirationTime <= 0) throw new Error(`expirationTime must be a positive finite number, got ${expirationTime}`);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/indexedDBExpirableStore.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/indexedDBExpirableStore.js
 /**
 * Key-value store backed by IndexedDB with time-based expiration.
 * Enables sharing cached data across multiple instances and page reloads.
@@ -10234,7 +10234,7 @@ var IndexedDBExpirableStore = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/inMemoryExpirableStore.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/inMemoryExpirableStore.js
 /**
 * In-memory key-value store with timestamp-based expiration.
 * Prunes all expired entries on every {@link set} call.
@@ -10273,7 +10273,7 @@ var InMemoryExpirableStore = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/createExpirableStore.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/utils/createExpirableStore.js
 /**
 * Creates an {@link ExpirableStore} with automatic runtime detection.
 * Uses {@link IndexedDBExpirableStore} in browser environments (when IndexedDB is available),
@@ -10285,7 +10285,7 @@ function createExpirableStore(options) {
 	return new InMemoryExpirableStore({ expirationTime: options.expirationTime });
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/der.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/der.js
 var encodeLenBytes = (len) => {
 	if (len <= 127) return 1;
 	if (len <= 255) return 2;
@@ -10465,7 +10465,7 @@ var unwrapDER = (derEncoded, oid) => {
 	return result;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/public_key.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/public_key.js
 var Ed25519PublicKey$1 = class Ed25519PublicKey$1 {
 	static from(key) {
 		return this.fromDer(key.toDer());
@@ -10508,7 +10508,7 @@ var Ed25519PublicKey$1 = class Ed25519PublicKey$1 {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/observable.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/observable.js
 var Observable = class {
 	constructor() {
 		this.observers = [];
@@ -10548,7 +10548,7 @@ var ObservableLog = class extends Observable {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/polling/backoff.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/polling/backoff.js
 var RANDOMIZATION_FACTOR = .5;
 var MULTIPLIER = 1.5;
 var INITIAL_INTERVAL_MSEC = 500;
@@ -10617,7 +10617,7 @@ var ExponentialBackoff = class ExponentialBackoff {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/polling/strategy.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/polling/strategy.js
 var FIVE_MINUTES_IN_MSEC = 3e5;
 /**
 * A best practices polling strategy: wait 2 seconds before the first poll, then 1 second
@@ -10686,7 +10686,7 @@ function chain(...strategies) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/polling/index.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/polling/index.js
 var DEFAULT_POLLING_OPTIONS = { preSignReadStateRequest: false };
 /**
 * Check if an object has a property
@@ -10785,7 +10785,7 @@ async function constructRequest(options) {
 	return request;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/http/index.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/agent/http/index.js
 var MINUTE_TO_MSECS = 6e4;
 var MSECS_TO_NANOSECONDS = 1e6;
 var DEFAULT_TIME_DIFF_MSECS = 0;
@@ -11736,7 +11736,7 @@ function isIngressExpiryInvalidResponse(responseText) {
 	return responseText.includes("Invalid request expiry: ");
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/actor.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/agent/actor.js
 var metadataSymbol = Symbol.for("ic-agent-metadata");
 /**
 * An actor base class. An actor is an object containing only functions that will
@@ -11990,7 +11990,7 @@ function _createActorMethod(actor, methodName, func, blsVerify) {
 	return handler;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/formatBlobContentDisposition.js
+//#region ../../node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/formatBlobContentDisposition.js
 /** Value for the `Content-Disposition` blob-tree header (gateway-persisted metadata). */
 function formatBlobContentDisposition(filename) {
 	const trimmed = filename?.trim();
@@ -12000,7 +12000,7 @@ function formatBlobContentDisposition(filename) {
 	return `attachment; filename="${trimmed.replace(/\\/g, "\\\\").replace(/"/g, "\\\"")}"`;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/formatCertificateRejectionError.js
+//#region ../../node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/formatCertificateRejectionError.js
 var CERTIFICATE_METHOD = "_immutableObjectStorageCreateCertificate";
 /**
 * Build an Error for a certified IC call rejection of
@@ -12025,7 +12025,7 @@ function formatCertificateRejectionError(options) {
 	return /* @__PURE__ */ new Error(details.length > 0 ? `backend canister rejected ${CERTIFICATE_METHOD} (${details})` : `backend canister rejected ${CERTIFICATE_METHOD}`);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@borewit+text-codec@0.2.2/node_modules/@borewit/text-codec/lib/index.js
+//#region ../../node_modules/.pnpm/@borewit+text-codec@0.2.2/node_modules/@borewit/text-codec/lib/index.js
 var WINDOWS_1252_EXTRA = {
 	128: "€",
 	130: "‚",
@@ -12235,7 +12235,7 @@ function decodeWindows1252(bytes) {
 	return parts.join("");
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/token-types@6.1.2/node_modules/token-types/lib/index.js
+//#region ../../node_modules/.pnpm/token-types@6.1.2/node_modules/token-types/lib/index.js
 function dv(array) {
 	return new DataView(array.buffer, array.byteOffset);
 }
@@ -12341,7 +12341,7 @@ var StringType = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/Errors.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/Errors.js
 var defaultMessages = "End-Of-Stream";
 /**
 * Thrown on read operation of the end of file or stream has been reached
@@ -12359,7 +12359,7 @@ var AbortError = class extends Error {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/AbstractStreamReader.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/AbstractStreamReader.js
 var AbstractStreamReader = class {
 	constructor() {
 		this.endOfStream = false;
@@ -12414,7 +12414,7 @@ var AbstractStreamReader = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/WebStreamReader.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/WebStreamReader.js
 var WebStreamReader = class extends AbstractStreamReader {
 	constructor(reader) {
 		super();
@@ -12428,7 +12428,7 @@ var WebStreamReader = class extends AbstractStreamReader {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/WebStreamByobReader.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/WebStreamByobReader.js
 /**
 * Read from a WebStream using a BYOB reader
 * Reference: https://nodejs.org/api/webstreams.html#class-readablestreambyobreader
@@ -12452,7 +12452,7 @@ var WebStreamByobReader = class extends WebStreamReader {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/WebStreamDefaultReader.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/WebStreamDefaultReader.js
 var WebStreamDefaultReader = class extends AbstractStreamReader {
 	constructor(reader) {
 		super();
@@ -12500,7 +12500,7 @@ var WebStreamDefaultReader = class extends AbstractStreamReader {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/WebStreamReaderFactory.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/stream/WebStreamReaderFactory.js
 function makeWebStreamReader(stream) {
 	try {
 		const reader = stream.getReader({ mode: "byob" });
@@ -12512,7 +12512,7 @@ function makeWebStreamReader(stream) {
 	}
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/AbstractTokenizer.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/AbstractTokenizer.js
 /**
 * Core tokenizer
 */
@@ -12609,7 +12609,7 @@ var AbstractTokenizer = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/ReadStreamTokenizer.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/ReadStreamTokenizer.js
 var maxBufferSize = 256e3;
 var ReadStreamTokenizer = class extends AbstractTokenizer {
 	/**
@@ -12699,7 +12699,7 @@ var ReadStreamTokenizer = class extends AbstractTokenizer {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/BufferTokenizer.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/BufferTokenizer.js
 var BufferTokenizer = class extends AbstractTokenizer {
 	/**
 	* Construct BufferTokenizer
@@ -12750,7 +12750,7 @@ var BufferTokenizer = class extends AbstractTokenizer {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/BlobTokenizer.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/BlobTokenizer.js
 var BlobTokenizer = class extends AbstractTokenizer {
 	/**
 	* Construct BufferTokenizer
@@ -12803,7 +12803,7 @@ var BlobTokenizer = class extends AbstractTokenizer {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/core.js
+//#region ../../node_modules/.pnpm/strtok3@10.3.5/node_modules/strtok3/lib/core.js
 /**
 * Construct ReadStreamTokenizer from given ReadableStream (WebStream API).
 * Will set fileSize, if provided given Stream has set the .path property/
@@ -12840,7 +12840,7 @@ function fromBlob(blob, options) {
 	return new BlobTokenizer(blob, options);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js
+//#region ../../node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js
 var require_ms = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* Helpers.
@@ -12958,7 +12958,7 @@ var require_ms = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	}
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/common.js
+//#region ../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/common.js
 var require_common = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* This is the common logic for both the Node.js and web browser
@@ -13161,7 +13161,7 @@ var require_common = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = setup;
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tokenizer+inflate@0.4.1/node_modules/@tokenizer/inflate/lib/ZipToken.js
+//#region ../../node_modules/.pnpm/@tokenizer+inflate@0.4.1/node_modules/@tokenizer/inflate/lib/ZipToken.js
 var import_browser = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	/**
 	* This is the web browser implementation of `debug()`.
@@ -13477,7 +13477,7 @@ var FileHeader = {
 	len: 46
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tokenizer+inflate@0.4.1/node_modules/@tokenizer/inflate/lib/ZipHandler.js
+//#region ../../node_modules/.pnpm/@tokenizer+inflate@0.4.1/node_modules/@tokenizer/inflate/lib/ZipHandler.js
 function signatureToArray(signature) {
 	const signatureBytes = new Uint8Array(UINT32_LE.len);
 	UINT32_LE.put(signatureBytes, 0, signature);
@@ -13650,7 +13650,7 @@ function mergeArrays(chunks) {
 	return mergedArray;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tokenizer+inflate@0.4.1/node_modules/@tokenizer/inflate/lib/GzipHandler.js
+//#region ../../node_modules/.pnpm/@tokenizer+inflate@0.4.1/node_modules/@tokenizer/inflate/lib/GzipHandler.js
 var GzipHandler = class {
 	constructor(tokenizer) {
 		this.tokenizer = tokenizer;
@@ -13685,7 +13685,7 @@ function getUintBE(view) {
 	if (byteLength === 1) return view.getUint8(0);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/file-type@21.3.4/node_modules/file-type/util.js
+//#region ../../node_modules/.pnpm/file-type@21.3.4/node_modules/file-type/util.js
 function stringToBytes(string, encoding) {
 	if (encoding === "utf-16le") {
 		const bytes = [];
@@ -13729,7 +13729,7 @@ var uint32SyncSafeToken = {
 	len: 4
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/file-type@21.3.4/node_modules/file-type/supported.js
+//#region ../../node_modules/.pnpm/file-type@21.3.4/node_modules/file-type/supported.js
 var extensions = [
 	"jpg",
 	"png",
@@ -14090,7 +14090,7 @@ var mimeTypes = [
 	"application/x-jmp-data"
 ];
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/file-type@21.3.4/node_modules/file-type/core.js
+//#region ../../node_modules/.pnpm/file-type@21.3.4/node_modules/file-type/core.js
 /**
 Primary entry point, Node.js specific entry point is index.js
 */
@@ -16477,7 +16477,7 @@ var FileTypeParser = class FileTypeParser {
 new Set(extensions);
 new Set(mimeTypes);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/resolveBlobContentType.js
+//#region ../../node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/resolveBlobContentType.js
 var DEFAULT_CONTENT_TYPE = "application/octet-stream";
 function isUsableContentType(contentType) {
 	if (!contentType) return false;
@@ -16489,7 +16489,7 @@ async function resolveBlobContentType(bytes, hint) {
 	return (await fileTypeFromBuffer(bytes))?.mime ?? DEFAULT_CONTENT_TYPE;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/StorageClient.js
+//#region ../../node_modules/.pnpm/@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/object-storage/dist/StorageClient.js
 var MAXIMUM_CONCURRENT_UPLOADS = 10;
 var MAX_RETRIES = 3;
 var BASE_DELAY_MS = 1e3;
@@ -16847,7 +16847,7 @@ var StorageClient = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@caffeineai+core-infrastructure@2.0.1_@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/core-infrastructure/dist/config.js
+//#region ../../node_modules/.pnpm/@caffeineai+core-infrastructure@2.0.1_@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/core-infrastructure/dist/config.js
 var DEFAULT_BUCKET_NAME = "default-bucket";
 var DEFAULT_PROJECT_ID = "0000000-0000-0000-0000-00000000000";
 var configCache = null;
@@ -16950,7 +16950,7 @@ async function createActorWithConfig(createActor, options) {
 	return createActor(config.backend_canister_id, uploadFile, downloadFile, actorOptions);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/subscribable.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/subscribable.js
 var Subscribable = class {
 	constructor() {
 		this.listeners = /* @__PURE__ */ new Set();
@@ -16971,7 +16971,7 @@ var Subscribable = class {
 	onUnsubscribe() {}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/focusManager.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/focusManager.js
 var FocusManager = class extends Subscribable {
 	#focused;
 	#cleanup;
@@ -17024,7 +17024,7 @@ var FocusManager = class extends Subscribable {
 };
 var focusManager = new FocusManager();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/timeoutManager.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/timeoutManager.js
 var defaultTimeoutProvider = {
 	setTimeout: (callback, delay) => setTimeout(callback, delay),
 	clearTimeout: (timeoutId) => clearTimeout(timeoutId),
@@ -17055,7 +17055,7 @@ function systemSetTimeoutZero(callback) {
 	setTimeout(callback, 0);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/utils.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/utils.js
 var isServer = typeof window === "undefined" || "Deno" in globalThis;
 function noop$1() {}
 function functionalUpdate$1(updater, input) {
@@ -17213,7 +17213,7 @@ function addConsumeAwareSignal(object, getSignal, onCancelled) {
 	return object;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/environmentManager.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/environmentManager.js
 var environmentManager = /* @__PURE__ */ (() => {
 	let isServerFn = () => isServer;
 	return {
@@ -17232,7 +17232,7 @@ var environmentManager = /* @__PURE__ */ (() => {
 	};
 })();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/thenable.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/thenable.js
 function pendingThenable() {
 	let resolve;
 	let reject;
@@ -17264,7 +17264,7 @@ function pendingThenable() {
 	return thenable;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/notifyManager.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/notifyManager.js
 var defaultScheduler = systemSetTimeoutZero;
 function createNotifyManager() {
 	let queue = [];
@@ -17337,7 +17337,7 @@ function createNotifyManager() {
 }
 var notifyManager = createNotifyManager();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/onlineManager.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/onlineManager.js
 var OnlineManager = class extends Subscribable {
 	#online = true;
 	#cleanup;
@@ -17385,7 +17385,7 @@ var OnlineManager = class extends Subscribable {
 };
 var onlineManager = new OnlineManager();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/retryer.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/retryer.js
 function defaultRetryDelay(failureCount) {
 	return Math.min(1e3 * 2 ** failureCount, 3e4);
 }
@@ -17491,7 +17491,7 @@ function createRetryer(config) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/removable.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/removable.js
 var Removable = class {
 	#gcTimeout;
 	destroy() {
@@ -17514,7 +17514,7 @@ var Removable = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/query.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/query.js
 var Query = class extends Removable {
 	#initialState;
 	#revertState;
@@ -17884,7 +17884,7 @@ function getDefaultState$1(options) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/queryObserver.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/queryObserver.js
 var QueryObserver = class extends Subscribable {
 	constructor(client, options) {
 		super();
@@ -18228,7 +18228,7 @@ function shouldAssignObserverCurrentProperties(observer, optimisticResult) {
 	return false;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/infiniteQueryBehavior.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/infiniteQueryBehavior.js
 function infiniteQueryBehavior(pages) {
 	return { onFetch: (context, query) => {
 		const options = context.options;
@@ -18307,7 +18307,7 @@ function getPreviousPageParam(options, { pages, pageParams }) {
 	return pages.length > 0 ? options.getPreviousPageParam?.(pages[0], pages, pageParams[0], pageParams) : void 0;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/mutation.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/mutation.js
 var Mutation = class extends Removable {
 	#client;
 	#observers;
@@ -18523,7 +18523,7 @@ function getDefaultState() {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/mutationCache.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/mutationCache.js
 var MutationCache = class extends Subscribable {
 	constructor(config = {}) {
 		super();
@@ -18630,7 +18630,7 @@ function scopeFor(mutation) {
 	return mutation.options.scope?.id;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/mutationObserver.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/mutationObserver.js
 var MutationObserver$1 = class extends Subscribable {
 	#client;
 	#currentResult = void 0;
@@ -18734,7 +18734,7 @@ var MutationObserver$1 = class extends Subscribable {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/queryCache.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/queryCache.js
 var QueryCache = class extends Subscribable {
 	constructor(config = {}) {
 		super();
@@ -18826,7 +18826,7 @@ var QueryCache = class extends Subscribable {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/queryClient.js
+//#region ../../node_modules/.pnpm/@tanstack+query-core@5.95.2/node_modules/@tanstack/query-core/build/modern/queryClient.js
 var QueryClient = class {
 	#queryCache;
 	#mutationCache;
@@ -19067,7 +19067,7 @@ var QueryClient = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react@19.1.5/node_modules/react/cjs/react.production.js
+//#region ../../node_modules/.pnpm/react@19.1.5/node_modules/react/cjs/react.production.js
 /**
 * @license React
 * react.production.js
@@ -19438,12 +19438,12 @@ var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.version = "19.1.5";
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react@19.1.5/node_modules/react/index.js
+//#region ../../node_modules/.pnpm/react@19.1.5/node_modules/react/index.js
 var require_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_production();
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react@19.1.5/node_modules/react/cjs/react-jsx-runtime.production.js
+//#region ../../node_modules/.pnpm/react@19.1.5/node_modules/react/cjs/react-jsx-runtime.production.js
 /**
 * @license React
 * react-jsx-runtime.production.js
@@ -19478,12 +19478,12 @@ var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((expor
 	exports.jsxs = jsxProd;
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react@19.1.5/node_modules/react/jsx-runtime.js
+//#region ../../node_modules/.pnpm/react@19.1.5/node_modules/react/jsx-runtime.js
 var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js
+//#region ../../node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var import_jsx_runtime = require_jsx_runtime();
 var QueryClientContext = import_react.createContext(void 0);
@@ -19506,12 +19506,12 @@ var QueryClientProvider = ({ client, children }) => {
 	});
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/IsRestoringProvider.js
+//#region ../../node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/IsRestoringProvider.js
 var IsRestoringContext = import_react.createContext(false);
 var useIsRestoring = () => import_react.useContext(IsRestoringContext);
 IsRestoringContext.Provider;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/QueryErrorResetBoundary.js
+//#region ../../node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/QueryErrorResetBoundary.js
 function createValue() {
 	let isReset = false;
 	return {
@@ -19529,7 +19529,7 @@ function createValue() {
 var QueryErrorResetBoundaryContext = import_react.createContext(createValue());
 var useQueryErrorResetBoundary = () => import_react.useContext(QueryErrorResetBoundaryContext);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/errorBoundaryUtils.js
+//#region ../../node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/errorBoundaryUtils.js
 var ensurePreventErrorBoundaryRetry = (options, errorResetBoundary, query) => {
 	const throwOnError = query?.state.error && typeof options.throwOnError === "function" ? shouldThrowError(options.throwOnError, [query.state.error, query]) : options.throwOnError;
 	if (options.suspense || options.experimental_prefetchInRender || throwOnError) {
@@ -19545,7 +19545,7 @@ var getHasError = ({ result, errorResetBoundary, throwOnError, query, suspense }
 	return result.isError && !errorResetBoundary.isReset() && !result.isFetching && query && (suspense && result.data === void 0 || shouldThrowError(throwOnError, [result.error, query]));
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/suspense.js
+//#region ../../node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/suspense.js
 var ensureSuspenseTimers = (defaultedOptions) => {
 	if (defaultedOptions.suspense) {
 		const MIN_SUSPENSE_TIME_MS = 1e3;
@@ -19561,7 +19561,7 @@ var fetchOptimistic = (defaultedOptions, observer, errorResetBoundary) => observ
 	errorResetBoundary.clearReset();
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/useBaseQuery.js
+//#region ../../node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/useBaseQuery.js
 function useBaseQuery(options, Observer, queryClient) {
 	const isRestoring = useIsRestoring();
 	const errorResetBoundary = useQueryErrorResetBoundary();
@@ -19600,12 +19600,12 @@ function useBaseQuery(options, Observer, queryClient) {
 	return !defaultedOptions.notifyOnChangeProps ? observer.trackResult(result) : result;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/useQuery.js
+//#region ../../node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/useQuery.js
 function useQuery(options, queryClient) {
 	return useBaseQuery(options, QueryObserver, queryClient);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/useMutation.js
+//#region ../../node_modules/.pnpm/@tanstack+react-query@5.95.2_react@19.1.5/node_modules/@tanstack/react-query/build/modern/useMutation.js
 function useMutation(options, queryClient) {
 	const client = useQueryClient(queryClient);
 	const [observer] = import_react.useState(() => new MutationObserver$1(client, options));
@@ -19624,7 +19624,7 @@ function useMutation(options, queryClient) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/app-delegation-source.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/app-delegation-source.js
 /**
 * Thrown when the canister has no session behind the caller: revoked, expired,
 * pruned, or never one at all.
@@ -19683,7 +19683,7 @@ var chainAuthorisesKey = (chain, keyDer) => {
 	return leaf !== void 0 && sameKey(new Uint8Array(leaf), new Uint8Array(keyDer));
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/ed25519.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/ed25519.js
 function isObject$1(value) {
 	return value !== null && typeof value === "object";
 }
@@ -19752,7 +19752,7 @@ function isObject$1(value) {
 	}
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/ecdsa.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/ecdsa.js
 var CryptoError = class CryptoError extends Error {
 	constructor(message) {
 		super(message);
@@ -19846,7 +19846,7 @@ var ECDSAKeyIdentity = class ECDSAKeyIdentity extends SignIdentity {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/delegation.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/delegation.js
 /**
 * Safe wrapper around bytesToHex that handles ArrayBuffer/Uint8Array type conversion.
 * Required because `@noble/hashes` v1.8+ strictly expects Uint8Array inputs.
@@ -20067,7 +20067,7 @@ function isDelegationValid(chain, checks) {
 	return true;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/attributes.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/attributes.js
 /**
 * An Identity decorator that injects `sender_info` into the request body
 * before delegating to an inner identity for signing.
@@ -20125,13 +20125,13 @@ var AttributesIdentity = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/webauthn.js
+//#region ../../node_modules/.pnpm/@icp-sdk+core@5.4.0/node_modules/@icp-sdk/core/lib/esm/identity/identity/webauthn.js
 var PubKeyCoseAlgo;
 (function(PubKeyCoseAlgo) {
 	PubKeyCoseAlgo[PubKeyCoseAlgo["ECDSA_WITH_SHA256"] = -7] = "ECDSA_WITH_SHA256";
 })(PubKeyCoseAlgo || (PubKeyCoseAlgo = {}));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/signer.js
+//#region ../../node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/signer.js
 var GENERIC_ERROR = 1e3;
 var NETWORK_ERROR = 4e3;
 var toBase64$1 = (bytes) => {
@@ -20599,10 +20599,10 @@ var Signer = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/transport.js
+//#region ../../node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/transport.js
 var isJsonRpcResponse = (message) => typeof message === "object" && message !== null && message.jsonrpc === "2.0" && "id" in message && (typeof message.id === "string" || typeof message.id === "number");
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/heartbeat/client.js
+//#region ../../node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/heartbeat/client.js
 var HeartbeatClient = class {
 	#options;
 	#status;
@@ -20697,7 +20697,7 @@ var HeartbeatClient = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/postMessageTransport.js
+//#region ../../node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/postMessageTransport.js
 var NON_CLICK_ESTABLISHMENT_LINK = "https://github.com/slide-computer/signer-js/blob/main/packages/signer-web/README.md#channels-must-be-established-in-a-click-handler";
 /** Error thrown by {@link PostMessageTransport} for transport-level failures. */
 var PostMessageTransportError = class extends Error {};
@@ -20791,7 +20791,7 @@ var PostMessageTransport = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/postMessageChannel.js
+//#region ../../node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/postMessageChannel.js
 /**
 * A {@link Channel} implementation that communicates with a signer
 * via `window.postMessage`. Created by {@link PostMessageTransport}
@@ -20883,7 +20883,7 @@ var PostMessageChannel = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/urlChannel.js
+//#region ../../node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/urlChannel.js
 var requestKey = (request) => JSON.stringify({
 	method: request.method,
 	params: request.params ?? null
@@ -20966,7 +20966,7 @@ var UrlChannel = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/urlFlow.js
+//#region ../../node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/urlFlow.js
 var isLoopbackHost$1 = (hostname) => hostname === "localhost" || hostname.endsWith(".localhost") || hostname === "[::1]" || /^127(?:\.\d{1,3}){3}$/.test(hostname);
 var isSecureContextUrl = (value) => {
 	try {
@@ -21166,7 +21166,7 @@ var UrlFlow = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/urlTransport.js
+//#region ../../node_modules/.pnpm/@icp-sdk+signer@5.6.3_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/signer/lib/esm/web/urlTransport.js
 /** Error thrown by {@link UrlTransport} for transport-level failures. */
 var UrlTransportError = class extends Error {};
 /**
@@ -21246,7 +21246,7 @@ var UrlTransport = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/app-lock.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/app-lock.js
 /**
 * Runs `mint` while holding a named lock, where the environment has one.
 *
@@ -21322,7 +21322,7 @@ function stealLock(name) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/base64.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/base64.js
 /**
 * Base64 for the JSON-RPC wire, which carries bytes as strings.
 *
@@ -21343,7 +21343,7 @@ function fromBase64(str) {
 	return bytes;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/foreground-refresh.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/foreground-refresh.js
 /**
 * Calls back when the page is shown or the window regains focus.
 *
@@ -21407,7 +21407,7 @@ function watchActivity(onActivity) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/idb@7.1.1/node_modules/idb/build/wrap-idb-value.js
+//#region ../../node_modules/.pnpm/idb@7.1.1/node_modules/idb/build/wrap-idb-value.js
 var instanceOfAny = (object, constructors) => constructors.some((c) => object instanceof c);
 var idbProxyableTypes;
 var cursorAdvanceMethods;
@@ -21530,7 +21530,7 @@ function wrap(value) {
 }
 var unwrap = (value) => reverseTransformCache.get(value);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/idb@7.1.1/node_modules/idb/build/index.js
+//#region ../../node_modules/.pnpm/idb@7.1.1/node_modules/idb/build/index.js
 /**
 * Open a database.
 *
@@ -21687,7 +21687,7 @@ var IdbKeyVal = class IdbKeyVal {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/idb-credential-storage.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/idb-credential-storage.js
 /**
 * Credentials in IndexedDB, which is what a browser offers that can hold a key
 * whose private half is unreadable.
@@ -21744,7 +21744,7 @@ var IdbCredentialStorage = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/session-delegation.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/session-delegation.js
 /**
 * The method Internet Identity answers with a session rather than a long-lived
 * delegation. Named for its provider because a JSON-RPC method travels over a
@@ -21825,7 +21825,7 @@ async function requestSessionDelegation(signer, params) {
 	})), fromBase64(result.publicKey));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/session-identity.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/session-identity.js
 /**
 * How much life a delegation needs left to be handed to a caller. Covers a
 * request's flight time, because the delegation has to still be valid when the
@@ -22155,7 +22155,7 @@ var SessionIdentity = class SessionIdentity extends DelegationIdentity {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/session-minter.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/session-minter.js
 /**
 * Just the three methods an app calls with a session chain. Written out rather
 * than generated because this package carries no Internet Identity declarations,
@@ -22319,7 +22319,7 @@ function assertChainReaches(chain, canisterId) {
 	if (elsewhere.length > 0) throw new Error(`A session chain must be restricted to ${canisterId.toText()}, but this one also names ${[...new Set(elsewhere)].join(", ")}`);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/slots.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/slots.js
 /**
 * Every name one client writes under, and the one thing that knows the whole set.
 *
@@ -22387,7 +22387,7 @@ function slotsFor(namespace) {
 	return Object.fromEntries(Object.entries(SLOT_NAMES).map(([key, name]) => [key, `${prefix}${name}`]));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/sso.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/sso.js
 var MAX_AUTHORITY_LENGTH = 255;
 /**
 * `localhost` / `127.0.0.1`, optionally followed by `:<port>`. IPv6 loopback
@@ -22428,7 +22428,7 @@ function normalizeSsoDomain(domain) {
 	return authority;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/state-storage.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/state-storage.js
 /**
 * State in `localStorage`, so every tab of an origin agrees on it and it
 * survives a reload.
@@ -22522,7 +22522,7 @@ var LocalStateStorage = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/auth-client.js
+//#region ../../node_modules/.pnpm/@icp-sdk+auth@9.0.0_@icp-sdk+core@5.4.0/node_modules/@icp-sdk/auth/dist/esm/client/auth-client.js
 /**
 * The lock one signer interaction at a time holds.
 *
@@ -23391,7 +23391,7 @@ function nextLoginStatus(sessionState, previous) {
 	return "idle";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@caffeineai+core-infrastructure@2.0.1_@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/core-infrastructure/dist/hooks/useInternetIdentity.js
+//#region ../../node_modules/.pnpm/@caffeineai+core-infrastructure@2.0.1_@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/core-infrastructure/dist/hooks/useInternetIdentity.js
 var iiAttributesIDL = ({ IDL: I }) => I.Service({
 	_internet_identity_sign_in_start: I.Func([], [I.Vec(I.Nat8)], []),
 	_internet_identity_sign_in_finish: I.Func([], [I.Variant({
@@ -23679,7 +23679,7 @@ function InternetIdentityProvider({ children, createOptions, withAttributes = {}
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@caffeineai+core-infrastructure@2.0.1_@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/core-infrastructure/dist/hooks/useActor.js
+//#region ../../node_modules/.pnpm/@caffeineai+core-infrastructure@2.0.1_@caffeineai+object-storage@1.1.2/node_modules/@caffeineai/core-infrastructure/dist/hooks/useActor.js
 var ACTOR_QUERY_KEY = "actor";
 function useActor(createActor, options) {
 	const { identity, isAuthenticated } = useInternetIdentity();
@@ -23713,7 +23713,7 @@ function useActor(createActor, options) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/scheduler@0.26.0/node_modules/scheduler/cjs/scheduler.production.js
+//#region ../../node_modules/.pnpm/scheduler@0.26.0/node_modules/scheduler/cjs/scheduler.production.js
 /**
 * @license React
 * scheduler.production.js
@@ -23968,12 +23968,12 @@ var require_scheduler_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	};
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/scheduler@0.26.0/node_modules/scheduler/index.js
+//#region ../../node_modules/.pnpm/scheduler@0.26.0/node_modules/scheduler/index.js
 var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_scheduler_production();
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-dom@19.1.5_react@19.1.5/node_modules/react-dom/cjs/react-dom.production.js
+//#region ../../node_modules/.pnpm/react-dom@19.1.5_react@19.1.5/node_modules/react-dom/cjs/react-dom.production.js
 /**
 * @license React
 * react-dom.production.js
@@ -24115,7 +24115,7 @@ var require_react_dom_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.version = "19.1.5";
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-dom@19.1.5_react@19.1.5/node_modules/react-dom/index.js
+//#region ../../node_modules/.pnpm/react-dom@19.1.5_react@19.1.5/node_modules/react-dom/index.js
 var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function checkDCE() {
 		if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") return;
@@ -24129,7 +24129,7 @@ var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_dom_production();
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-dom@19.1.5_react@19.1.5/node_modules/react-dom/cjs/react-dom-client.production.js
+//#region ../../node_modules/.pnpm/react-dom@19.1.5_react@19.1.5/node_modules/react-dom/cjs/react-dom-client.production.js
 /**
 * @license React
 * react-dom-client.production.js
@@ -33131,7 +33131,7 @@ function RequireSignIn({ children, fallback }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PrivateQueryBoundary, { children }, principal);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-compose-refs/dist/index.mjs
 function setRef(ref, value) {
 	if (typeof ref === "function") return ref(value);
 	else if (ref !== null && ref !== void 0) ref.current = value;
@@ -33157,7 +33157,7 @@ function useComposedRefs(...refs) {
 	return import_react.useCallback(composeRefs(...refs), refs);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-slot@1.2.4_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-slot/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-slot@1.2.4_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-slot/dist/index.mjs
 var REACT_LAZY_TYPE = Symbol.for("react.lazy");
 var use = import_react[" use ".trim().toString()];
 function isPromiseLike(value) {
@@ -33251,7 +33251,7 @@ function getElementRef$2(element) {
 	return element.props.ref || element.ref;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+//#region ../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
 function r(e) {
 	var t, f, n = "";
 	if ("string" == typeof e || "number" == typeof e) n += e;
@@ -33266,7 +33266,7 @@ function clsx() {
 	return n;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority/dist/index.mjs
+//#region ../../node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority/dist/index.mjs
 /**
 * Copyright 2022 Joe Bell. All rights reserved.
 *
@@ -33319,7 +33319,7 @@ var cva = (base, config) => (props) => {
 	}, []), props === null || props === void 0 ? void 0 : props.class, props === null || props === void 0 ? void 0 : props.className);
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/tailwind-merge@2.6.1/node_modules/tailwind-merge/dist/bundle-mjs.mjs
+//#region ../../node_modules/.pnpm/tailwind-merge@2.6.1/node_modules/tailwind-merge/dist/bundle-mjs.mjs
 var CLASS_PART_SEPARATOR = "-";
 var createClassGroupUtils = (config) => {
 	const classMap = createClassMap(config);
@@ -35901,7 +35901,7 @@ function composeEventHandlers(originalEventHandler, ourEventHandler, { checkForD
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-context@1.1.2_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-context/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-context@1.1.2_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-context/dist/index.mjs
 function createContext2(rootComponentName, defaultContext) {
 	const Context = import_react.createContext(defaultContext);
 	const Provider = (props) => {
@@ -35984,10 +35984,10 @@ function composeContextScopes(...scopes) {
 	return createScope;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs
 var useLayoutEffect2 = globalThis?.document ? import_react.useLayoutEffect : () => {};
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-id@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-id/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-id@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-id/dist/index.mjs
 var useReactId = import_react[" useId ".trim().toString()] || (() => void 0);
 var count$1 = 0;
 function useId$1(deterministicId) {
@@ -35998,7 +35998,7 @@ function useId$1(deterministicId) {
 	return deterministicId || (id ? `radix-${id}` : "");
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.2.2_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.2.2_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs
 var useInsertionEffect$2 = import_react[" useInsertionEffect ".trim().toString()] || useLayoutEffect2;
 function useControllableState({ prop, defaultProp, onChange = () => {}, caller }) {
 	const [uncontrolledProp, setUncontrolledProp, onChangeRef] = useUncontrolledState({
@@ -36050,7 +36050,7 @@ function isFunction$1(value) {
 	return typeof value === "function";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-slot@1.2.3_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-slot/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-slot@1.2.3_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-slot/dist/index.mjs
 var import_react_dom = /* @__PURE__ */ __toESM(require_react_dom(), 1);
 // @__NO_SIDE_EFFECTS__
 function createSlot(ownerName) {
@@ -36143,7 +36143,7 @@ function getElementRef$1(element) {
 	return element.props.ref || element.ref;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-primitive@2.1.3_@types+react-dom@19.1.11_@types+react@19.1.17__@types+r_309699a331ceb1f69dcb31d3df00e5e5/node_modules/@radix-ui/react-primitive/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-primitive@2.1.3_@types+react-dom@19.1.11_@types+react@19.1.17__@types+r_309699a331ceb1f69dcb31d3df00e5e5/node_modules/@radix-ui/react-primitive/dist/index.mjs
 var Primitive = [
 	"a",
 	"button",
@@ -36183,7 +36183,7 @@ function dispatchDiscreteCustomEvent(target, event) {
 	if (target) import_react_dom.flushSync(() => target.dispatchEvent(event));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs
 function useCallbackRef$1(callback) {
 	const callbackRef = import_react.useRef(callback);
 	import_react.useEffect(() => {
@@ -36192,7 +36192,7 @@ function useCallbackRef$1(callback) {
 	return import_react.useMemo(() => (...args) => callbackRef.current?.(...args), []);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-use-escape-keydown@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-escape-keydown/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-use-escape-keydown@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-use-escape-keydown/dist/index.mjs
 function useEscapeKeydown(onEscapeKeyDownProp, ownerDocument = globalThis?.document) {
 	const onEscapeKeyDown = useCallbackRef$1(onEscapeKeyDownProp);
 	import_react.useEffect(() => {
@@ -36204,7 +36204,7 @@ function useEscapeKeydown(onEscapeKeyDownProp, ownerDocument = globalThis?.docum
 	}, [onEscapeKeyDown, ownerDocument]);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-dismissable-layer@1.1.11_@types+react-dom@19.1.11_@types+react@19.1.17__04759484545efd16289eb59f8087867a/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-dismissable-layer@1.1.11_@types+react-dom@19.1.11_@types+react@19.1.17__04759484545efd16289eb59f8087867a/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs
 var DISMISSABLE_LAYER_NAME = "DismissableLayer";
 var CONTEXT_UPDATE = "dismissableLayer.update";
 var POINTER_DOWN_OUTSIDE = "dismissableLayer.pointerDownOutside";
@@ -36378,7 +36378,7 @@ function handleAndDispatchCustomEvent(name, handler, detail, { discrete }) {
 	else target.dispatchEvent(event);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-focus-scope@1.1.7_@types+react-dom@19.1.11_@types+react@19.1.17__@types_743eb681fa5947458d78d51e929a6f1d/node_modules/@radix-ui/react-focus-scope/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-focus-scope@1.1.7_@types+react-dom@19.1.11_@types+react@19.1.17__@types_743eb681fa5947458d78d51e929a6f1d/node_modules/@radix-ui/react-focus-scope/dist/index.mjs
 var AUTOFOCUS_ON_MOUNT = "focusScope.autoFocusOnMount";
 var AUTOFOCUS_ON_UNMOUNT = "focusScope.autoFocusOnUnmount";
 var EVENT_OPTIONS$1 = {
@@ -36567,7 +36567,7 @@ function removeLinks(items) {
 	return items.filter((item) => item.tagName !== "A");
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-portal@1.1.9_@types+react-dom@19.1.11_@types+react@19.1.17__@types+reac_00d6c26182c5d909cf1a6f84c4ed5dcf/node_modules/@radix-ui/react-portal/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-portal@1.1.9_@types+react-dom@19.1.11_@types+react@19.1.17__@types+reac_00d6c26182c5d909cf1a6f84c4ed5dcf/node_modules/@radix-ui/react-portal/dist/index.mjs
 var PORTAL_NAME$2 = "Portal";
 var Portal$1 = import_react.forwardRef((props, forwardedRef) => {
 	const { container: containerProp, ...portalProps } = props;
@@ -36581,7 +36581,7 @@ var Portal$1 = import_react.forwardRef((props, forwardedRef) => {
 });
 Portal$1.displayName = PORTAL_NAME$2;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-presence@1.1.5_@types+react-dom@19.1.11_@types+react@19.1.17__@types+re_21e2bb85425f53f6c7108cfe0018fd7c/node_modules/@radix-ui/react-presence/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-presence@1.1.5_@types+react-dom@19.1.11_@types+react@19.1.17__@types+re_21e2bb85425f53f6c7108cfe0018fd7c/node_modules/@radix-ui/react-presence/dist/index.mjs
 function useStateMachine(initialState, machine) {
 	return import_react.useReducer((state, event) => {
 		return machine[state][event] ?? state;
@@ -36680,7 +36680,7 @@ function getElementRef(element) {
 	return element.props.ref || element.ref;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-focus-guards@1.1.3_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-focus-guards/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-focus-guards@1.1.3_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-focus-guards/dist/index.mjs
 var count = 0;
 function useFocusGuards() {
 	import_react.useEffect(() => {
@@ -36705,7 +36705,7 @@ function createFocusGuard() {
 	return element;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/tslib@2.8.1/node_modules/tslib/tslib.es6.mjs
+//#region ../../node_modules/.pnpm/tslib@2.8.1/node_modules/tslib/tslib.es6.mjs
 var __assign = function() {
 	__assign = Object.assign || function __assign(t) {
 		for (var s, i = 1, n = arguments.length; i < n; i++) {
@@ -36734,7 +36734,7 @@ function __spreadArray(to, from, pack) {
 	return to.concat(ar || Array.prototype.slice.call(from));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll-bar@2.3.8_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll-bar/dist/es2015/constants.js
+//#region ../../node_modules/.pnpm/react-remove-scroll-bar@2.3.8_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll-bar/dist/es2015/constants.js
 var zeroRightClassName = "right-scroll-bar-position";
 var fullWidthClassName = "width-before-scroll-bar";
 var noScrollbarsClassName = "with-scroll-bars-hidden";
@@ -36744,7 +36744,7 @@ var noScrollbarsClassName = "with-scroll-bars-hidden";
 */
 var removedBarSizeVariable = "--removed-body-scroll-bar-size";
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.1.17_react@19.1.5/node_modules/use-callback-ref/dist/es2015/assignRef.js
+//#region ../../node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.1.17_react@19.1.5/node_modules/use-callback-ref/dist/es2015/assignRef.js
 /**
 * Assigns a value for a given ref, no matter of the ref format
 * @param {RefObject} ref - a callback function or ref object
@@ -36764,7 +36764,7 @@ function assignRef(ref, value) {
 	return ref;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.1.17_react@19.1.5/node_modules/use-callback-ref/dist/es2015/useRef.js
+//#region ../../node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.1.17_react@19.1.5/node_modules/use-callback-ref/dist/es2015/useRef.js
 /**
 * creates a MutableRef with ref change callback
 * @param initialValue - initial ref value
@@ -36802,7 +36802,7 @@ function useCallbackRef(initialValue, callback) {
 	return ref.facade;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.1.17_react@19.1.5/node_modules/use-callback-ref/dist/es2015/useMergeRef.js
+//#region ../../node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.1.17_react@19.1.5/node_modules/use-callback-ref/dist/es2015/useMergeRef.js
 var useIsomorphicLayoutEffect$1 = typeof window !== "undefined" ? import_react.useLayoutEffect : import_react.useEffect;
 var currentValues = /* @__PURE__ */ new WeakMap();
 /**
@@ -36843,7 +36843,7 @@ function useMergeRefs(refs, defaultValue) {
 	return callbackRef;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/use-sidecar@1.1.3_@types+react@19.1.17_react@19.1.5/node_modules/use-sidecar/dist/es2015/medium.js
+//#region ../../node_modules/.pnpm/use-sidecar@1.1.3_@types+react@19.1.17_react@19.1.5/node_modules/use-sidecar/dist/es2015/medium.js
 function ItoI(a) {
 	return a;
 }
@@ -36923,7 +36923,7 @@ function createSidecarMedium(options) {
 	return medium;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/use-sidecar@1.1.3_@types+react@19.1.17_react@19.1.5/node_modules/use-sidecar/dist/es2015/exports.js
+//#region ../../node_modules/.pnpm/use-sidecar@1.1.3_@types+react@19.1.17_react@19.1.5/node_modules/use-sidecar/dist/es2015/exports.js
 var SideCar = function(_a) {
 	var sideCar = _a.sideCar, rest = __rest(_a, ["sideCar"]);
 	if (!sideCar) throw new Error("Sidecar: please provide `sideCar` property to import the right car");
@@ -36937,10 +36937,10 @@ function exportSidecar(medium, exported) {
 	return SideCar;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/medium.js
+//#region ../../node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/medium.js
 var effectCar = createSidecarMedium();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/UI.js
+//#region ../../node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/UI.js
 var nothing = function() {};
 /**
 * Removes scrollbar from the page and contain the scroll within the Lock
@@ -36999,7 +36999,7 @@ var getNonce = function() {
 	if (typeof __webpack_nonce__ !== "undefined") return __webpack_nonce__;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.1.17_react@19.1.5/node_modules/react-style-singleton/dist/es2015/singleton.js
+//#region ../../node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.1.17_react@19.1.5/node_modules/react-style-singleton/dist/es2015/singleton.js
 function makeStyleTag() {
 	if (!document) return null;
 	var tag = document.createElement("style");
@@ -37038,7 +37038,7 @@ var stylesheetSingleton = function() {
 	};
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.1.17_react@19.1.5/node_modules/react-style-singleton/dist/es2015/hook.js
+//#region ../../node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.1.17_react@19.1.5/node_modules/react-style-singleton/dist/es2015/hook.js
 /**
 * creates a hook to control style singleton
 * @see {@link styleSingleton} for a safer component version
@@ -37060,7 +37060,7 @@ var styleHookSingleton = function() {
 	};
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.1.17_react@19.1.5/node_modules/react-style-singleton/dist/es2015/component.js
+//#region ../../node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.1.17_react@19.1.5/node_modules/react-style-singleton/dist/es2015/component.js
 /**
 * create a Component to add styles on demand
 * - styles are added when first instance is mounted
@@ -37077,7 +37077,7 @@ var styleSingleton = function() {
 	return Sheet;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll-bar@2.3.8_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll-bar/dist/es2015/utils.js
+//#region ../../node_modules/.pnpm/react-remove-scroll-bar@2.3.8_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll-bar/dist/es2015/utils.js
 var zeroGap = {
 	left: 0,
 	top: 0,
@@ -37112,7 +37112,7 @@ var getGapWidth = function(gapMode) {
 	};
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll-bar@2.3.8_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll-bar/dist/es2015/component.js
+//#region ../../node_modules/.pnpm/react-remove-scroll-bar@2.3.8_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll-bar/dist/es2015/component.js
 var Style = styleSingleton();
 var lockAttribute = "data-scroll-locked";
 var getStyles = function(_a, allowRelative, gapMode, important) {
@@ -37150,7 +37150,7 @@ var RemoveScrollBar = function(_a) {
 	return import_react.createElement(Style, { styles: getStyles(gap, !noRelative, gapMode, !noImportant ? "!important" : "") });
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/aggresiveCapture.js
+//#region ../../node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/aggresiveCapture.js
 var passiveSupported = false;
 if (typeof window !== "undefined") try {
 	var options = Object.defineProperty({}, "passive", { get: function() {
@@ -37164,7 +37164,7 @@ if (typeof window !== "undefined") try {
 }
 var nonPassive = passiveSupported ? { passive: false } : false;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/handleScroll.js
+//#region ../../node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/handleScroll.js
 var alwaysContainsScroll = function(node) {
 	return node.tagName === "TEXTAREA";
 };
@@ -37247,7 +37247,7 @@ var handleScroll = function(axis, endTarget, event, sourceDelta, noOverscroll) {
 	return shouldCancelScroll;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/SideEffect.js
+//#region ../../node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/SideEffect.js
 var getTouchXY = function(event) {
 	return "changedTouches" in event ? [event.changedTouches[0].clientX, event.changedTouches[0].clientY] : [0, 0];
 };
@@ -37402,10 +37402,10 @@ function getOutermostShadowParent(node) {
 	return shadowParent;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/sidecar.js
+//#region ../../node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/sidecar.js
 var sidecar_default = exportSidecar(effectCar, RemoveScrollSideCar);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/Combination.js
+//#region ../../node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.1.17_react@19.1.5/node_modules/react-remove-scroll/dist/es2015/Combination.js
 var ReactRemoveScroll = import_react.forwardRef(function(props, ref) {
 	return import_react.createElement(RemoveScroll, __assign({}, props, {
 		ref,
@@ -37414,7 +37414,7 @@ var ReactRemoveScroll = import_react.forwardRef(function(props, ref) {
 });
 ReactRemoveScroll.classNames = RemoveScroll.classNames;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/aria-hidden@1.2.6/node_modules/aria-hidden/dist/es2015/index.js
+//#region ../../node_modules/.pnpm/aria-hidden@1.2.6/node_modules/aria-hidden/dist/es2015/index.js
 var getDefaultParent = function(originalTarget) {
 	if (typeof document === "undefined") return null;
 	return (Array.isArray(originalTarget) ? originalTarget[0] : originalTarget).ownerDocument.body;
@@ -37520,7 +37520,7 @@ var hideOthers = function(originalTarget, parentNode, markerName) {
 	return applyAttributeToOthers(targets, activeParentNode, markerName, "aria-hidden");
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-dialog@1.1.15_@types+react-dom@19.1.11_@types+react@19.1.17__@types+rea_8cda88dee65e27ab93300d895457061b/node_modules/@radix-ui/react-dialog/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-dialog@1.1.15_@types+react-dom@19.1.11_@types+react@19.1.17__@types+rea_8cda88dee65e27ab93300d895457061b/node_modules/@radix-ui/react-dialog/dist/index.mjs
 var DIALOG_NAME = "Dialog";
 var [createDialogContext, createDialogScope] = createContextScope(DIALOG_NAME);
 var [DialogProvider, useDialogContext] = createDialogContext(DIALOG_NAME);
@@ -37798,7 +37798,7 @@ var Title = DialogTitle;
 var Description = DialogDescription;
 var Close = DialogClose;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/shared/src/utils.js
+//#region ../../node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/shared/src/utils.js
 /**
 * @license lucide-react v0.511.0 - ISC
 *
@@ -37818,7 +37818,7 @@ var hasA11yProp = (props) => {
 	for (const prop in props) if (prop.startsWith("aria-") || prop === "role" || prop === "title") return true;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/defaultAttributes.js
+//#region ../../node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/defaultAttributes.js
 /**
 * @license lucide-react v0.511.0 - ISC
 *
@@ -37837,7 +37837,7 @@ var defaultAttributes = {
 	strokeLinejoin: "round"
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/Icon.js
+//#region ../../node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/Icon.js
 /**
 * @license lucide-react v0.511.0 - ISC
 *
@@ -37856,7 +37856,7 @@ var Icon = (0, import_react.forwardRef)(({ color = "currentColor", size = 24, st
 	...rest
 }, [...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)), ...Array.isArray(children) ? children : [children]]));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/createLucideIcon.js
+//#region ../../node_modules/.pnpm/lucide-react@0.511.0_react@19.1.5/node_modules/lucide-react/dist/esm/createLucideIcon.js
 /**
 * @license lucide-react v0.511.0 - ISC
 *
@@ -38595,7 +38595,7 @@ function SheetTitle({ className, ...props }) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/next-themes@0.4.6_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/next-themes/dist/index.mjs
+//#region ../../node_modules/.pnpm/next-themes@0.4.6_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/next-themes/dist/index.mjs
 var M$1 = (e, i, s, u, m, a, l, h) => {
 	let d = document.documentElement, w = ["light", "dark"];
 	function p(n) {
@@ -38644,7 +38644,7 @@ import_react.memo(({ forcedTheme: e, storageKey: i, attribute: s, enableSystem: 
 	});
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/sonner@1.7.4_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/sonner/dist/index.mjs
+//#region ../../node_modules/.pnpm/sonner@1.7.4_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/sonner/dist/index.mjs
 var jt = (n) => {
 	switch (n) {
 		case "success": return ee;
@@ -39304,14 +39304,14 @@ var Toaster = ({ ...props }) => {
 	});
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/tiny-invariant@1.3.3/node_modules/tiny-invariant/dist/esm/tiny-invariant.js
+//#region ../../node_modules/.pnpm/tiny-invariant@1.3.3/node_modules/tiny-invariant/dist/esm/tiny-invariant.js
 var prefix = "Invariant failed";
 function invariant$1(condition, message) {
 	if (condition) return;
 	throw new Error(prefix);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+store@0.7.7/node_modules/@tanstack/store/dist/esm/scheduler.js
+//#region ../../node_modules/.pnpm/@tanstack+store@0.7.7/node_modules/@tanstack/store/dist/esm/scheduler.js
 var __storeToDerived = /* @__PURE__ */ new WeakMap();
 var __derivedToStore = /* @__PURE__ */ new WeakMap();
 var __depsThatHaveWrittenThisTick = { current: [] };
@@ -39396,12 +39396,12 @@ function batch(fn) {
 	}
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+store@0.7.7/node_modules/@tanstack/store/dist/esm/types.js
+//#region ../../node_modules/.pnpm/@tanstack+store@0.7.7/node_modules/@tanstack/store/dist/esm/types.js
 function isUpdaterFunction(updater) {
 	return typeof updater === "function";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+store@0.7.7/node_modules/@tanstack/store/dist/esm/store.js
+//#region ../../node_modules/.pnpm/@tanstack+store@0.7.7/node_modules/@tanstack/store/dist/esm/store.js
 var Store = class {
 	constructor(initialState, options) {
 		this.listeners = /* @__PURE__ */ new Set();
@@ -39429,7 +39429,7 @@ var Store = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+store@0.7.7/node_modules/@tanstack/store/dist/esm/derived.js
+//#region ../../node_modules/.pnpm/@tanstack+store@0.7.7/node_modules/@tanstack/store/dist/esm/derived.js
 var Derived = class Derived {
 	constructor(options) {
 		this.listeners = /* @__PURE__ */ new Set();
@@ -39523,7 +39523,7 @@ var Derived = class Derived {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+history@1.131.2/node_modules/@tanstack/history/dist/esm/index.js
+//#region ../../node_modules/.pnpm/@tanstack+history@1.131.2/node_modules/@tanstack/history/dist/esm/index.js
 var stateIndexKey = "__TSR_index";
 var popStateEvent = "popstate";
 var beforeUnloadEvent = "beforeunload";
@@ -39881,7 +39881,7 @@ function createRandomKey() {
 	return (Math.random() + 1).toString(36).substring(7);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/utils.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/utils.js
 function last(arr) {
 	return arr[arr.length - 1];
 }
@@ -40397,7 +40397,7 @@ function isMatch(baseSegments, routeSegments, params, fuzzy, caseSensitive) {
 	return true;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/process-route-tree.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/process-route-tree.js
 var SLASH_SCORE = .75;
 var STATIC_SEGMENT_SCORE = 1;
 var REQUIRED_PARAM_BASE_SCORE = .5;
@@ -40498,12 +40498,12 @@ function processRouteTree({ routeTree, initRoute }) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/not-found.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/not-found.js
 function isNotFound(obj) {
 	return !!(obj == null ? void 0 : obj.isNotFound);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/scroll-restoration.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/scroll-restoration.js
 function getSafeSessionStorage() {
 	try {
 		if (typeof window !== "undefined" && typeof window.sessionStorage === "object") return window.sessionStorage;
@@ -40662,7 +40662,7 @@ function handleHashScroll(router) {
 	}
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/qss.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/qss.js
 function encode(obj, stringify = String) {
 	const result = new URLSearchParams();
 	for (const key in obj) {
@@ -40689,7 +40689,7 @@ function decode(str) {
 	return result;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/searchParams.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/searchParams.js
 var defaultParseSearch = parseSearchWith(JSON.parse);
 var defaultStringifySearch = stringifySearchWith(JSON.stringify, JSON.parse);
 function parseSearchWith(parser) {
@@ -40723,10 +40723,10 @@ function stringifySearchWith(stringify, parser) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/root.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/root.js
 var rootRouteId = "__root__";
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/redirect.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/redirect.js
 function redirect(opts) {
 	opts.statusCode = opts.statusCode || opts.code || 307;
 	if (!opts.reloadDocument && typeof opts.href === "string") try {
@@ -40747,7 +40747,7 @@ function isRedirect(obj) {
 	return obj instanceof Response && !!obj.options;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/lru-cache.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/lru-cache.js
 function createLRUCache(max) {
 	const cache = /* @__PURE__ */ new Map();
 	let oldest;
@@ -40809,7 +40809,7 @@ function createLRUCache(max) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/load-matches.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/load-matches.js
 var triggerOnReady = (inner) => {
 	var _a;
 	if (!inner.rendered) {
@@ -41373,7 +41373,7 @@ var componentTypes = [
 	"notFoundComponent"
 ];
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/router.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/router.js
 function getLocationChangeInfo(routerState) {
 	const fromLocation = routerState.resolvedLocation;
 	const toLocation = routerState.location;
@@ -42344,10 +42344,10 @@ function applySearchMiddleware({ search, dest, destRoutes, _includeValidateSearc
 	return applyNext(0, search);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/link.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/link.js
 var preloadWarning = "Error preloading route! ☝️";
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/route.js
+//#region ../../node_modules/.pnpm/@tanstack+router-core@1.131.50/node_modules/@tanstack/router-core/dist/esm/route.js
 var BaseRoute = class {
 	constructor(options) {
 		this.init = (opts) => {
@@ -42424,7 +42424,7 @@ var BaseRootRoute = class extends BaseRoute {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/CatchBoundary.js
 function CatchBoundary(props) {
 	const errorComponent = props.errorComponent ?? ErrorComponent;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatchBoundaryImpl, {
@@ -42514,7 +42514,7 @@ function ErrorComponent({ error }) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/ClientOnly.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/ClientOnly.js
 function ClientOnly({ children, fallback = null }) {
 	return useHydrated() ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.Fragment, { children }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.Fragment, { children: fallback });
 }
@@ -42525,7 +42525,7 @@ function subscribe() {
 	return () => {};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/use-sync-external-store@1.6.0_react@19.1.5/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js
+//#region ../../node_modules/.pnpm/use-sync-external-store@1.6.0_react@19.1.5/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js
 /**
 * @license React
 * use-sync-external-store-shim.production.js
@@ -42585,12 +42585,12 @@ var require_use_sync_external_store_shim_production = /* @__PURE__ */ __commonJS
 	exports.useSyncExternalStore = void 0 !== React.useSyncExternalStore ? React.useSyncExternalStore : shim;
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/use-sync-external-store@1.6.0_react@19.1.5/node_modules/use-sync-external-store/shim/index.js
+//#region ../../node_modules/.pnpm/use-sync-external-store@1.6.0_react@19.1.5/node_modules/use-sync-external-store/shim/index.js
 var require_shim = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_use_sync_external_store_shim_production();
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/use-sync-external-store@1.6.0_react@19.1.5/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.production.js
+//#region ../../node_modules/.pnpm/use-sync-external-store@1.6.0_react@19.1.5/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim/with-selector.production.js
 /**
 * @license React
 * use-sync-external-store-shim/with-selector.production.js
@@ -42662,7 +42662,7 @@ var require_with_selector_production = /* @__PURE__ */ __commonJSMin(((exports) 
 	};
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-store@0.7.7_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-store/dist/esm/index.js
+//#region ../../node_modules/.pnpm/@tanstack+react-store@0.7.7_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-store/dist/esm/index.js
 var import_with_selector = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_with_selector_production();
 })))();
@@ -42695,7 +42695,7 @@ function getOwnKeys(obj) {
 	return Object.keys(obj).concat(Object.getOwnPropertySymbols(obj));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/routerContext.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/routerContext.js
 var routerContext = import_react.createContext(null);
 function getRouterContext() {
 	if (typeof document === "undefined") return routerContext;
@@ -42704,14 +42704,14 @@ function getRouterContext() {
 	return routerContext;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useRouter.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useRouter.js
 function useRouter(opts) {
 	const value = import_react.useContext(getRouterContext());
 	opts == null || opts.warn;
 	return value;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useRouterState.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useRouterState.js
 function useRouterState(opts) {
 	const contextRouter = useRouter({ warn: (opts == null ? void 0 : opts.router) === void 0 });
 	const router = (opts == null ? void 0 : opts.router) || contextRouter;
@@ -42729,11 +42729,11 @@ function useRouterState(opts) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/matchContext.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/matchContext.js
 var matchContext = import_react.createContext(void 0);
 var dummyMatchContext = import_react.createContext(void 0);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useMatch.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useMatch.js
 function useMatch(opts) {
 	const nearestMatchId = import_react.useContext(opts.from ? dummyMatchContext : matchContext);
 	return useRouterState({
@@ -42747,7 +42747,7 @@ function useMatch(opts) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useLoaderData.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useLoaderData.js
 function useLoaderData(opts) {
 	return useMatch({
 		from: opts.from,
@@ -42759,7 +42759,7 @@ function useLoaderData(opts) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useLoaderDeps.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useLoaderDeps.js
 function useLoaderDeps(opts) {
 	const { select, ...rest } = opts;
 	return useMatch({
@@ -42770,7 +42770,7 @@ function useLoaderDeps(opts) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useParams.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useParams.js
 function useParams(opts) {
 	return useMatch({
 		from: opts.from,
@@ -42784,7 +42784,7 @@ function useParams(opts) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useSearch.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useSearch.js
 function useSearch(opts) {
 	return useMatch({
 		from: opts.from,
@@ -42797,7 +42797,7 @@ function useSearch(opts) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useNavigate.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/useNavigate.js
 function useNavigate(_defaultOpts) {
 	const router = useRouter();
 	return import_react.useCallback((options) => {
@@ -42808,7 +42808,7 @@ function useNavigate(_defaultOpts) {
 	}, [_defaultOpts == null ? void 0 : _defaultOpts.from, router]);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/utils.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/utils.js
 var useLayoutEffect$1 = typeof window !== "undefined" ? import_react.useLayoutEffect : import_react.useEffect;
 function usePrevious(value) {
 	const ref = import_react.useRef({
@@ -42845,7 +42845,7 @@ function useForwardedRef(ref) {
 	return innerRef;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/link.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/link.js
 function useLinkProps(options, forwardedRef) {
 	const router = useRouter();
 	const [isTransitioning, setIsTransitioning] = import_react.useState(false);
@@ -43056,7 +43056,7 @@ function isCtrlEvent(e) {
 	return !!(e.metaKey || e.altKey || e.ctrlKey || e.shiftKey);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/route.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/route.js
 var Route = class extends BaseRoute {
 	/**
 	* @deprecated Use the `createRoute` function instead.
@@ -43182,7 +43182,7 @@ function createRootRoute(options) {
 	return new RootRoute(options);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/fileRoute.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/fileRoute.js
 function createFileRoute(path) {
 	if (typeof path === "object") return new FileRoute(path, { silent: true }).createRoute(path);
 	return new FileRoute(path, { silent: true }).createRoute;
@@ -43255,7 +43255,7 @@ function createLazyFileRoute(id) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/Transitioner.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/Transitioner.js
 function Transitioner() {
 	const router = useRouter();
 	const mountLoadForRouter = import_react.useRef({
@@ -43356,7 +43356,7 @@ function Transitioner() {
 	return null;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/not-found.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/not-found.js
 function CatchNotFound(props) {
 	const resetKey = useRouterState({ select: (s) => `not-found-${s.location.pathname}-${s.status}` });
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CatchBoundary, {
@@ -43378,12 +43378,12 @@ function DefaultGlobalNotFound() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Not Found" });
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/SafeFragment.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/SafeFragment.js
 function SafeFragment(props) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: props.children });
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/renderRouteNotFound.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/renderRouteNotFound.js
 function renderRouteNotFound(router, route, data) {
 	if (!route.options.notFoundComponent) {
 		if (router.options.defaultNotFoundComponent) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(router.options.defaultNotFoundComponent, { data });
@@ -43392,7 +43392,7 @@ function renderRouteNotFound(router, route, data) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(route.options.notFoundComponent, { data });
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/ScriptOnce.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/ScriptOnce.js
 function ScriptOnce({ children }) {
 	if (typeof document !== "undefined") return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("script", {
@@ -43401,7 +43401,7 @@ function ScriptOnce({ children }) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/scroll-restoration.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/scroll-restoration.js
 function ScrollRestoration() {
 	const router = useRouter();
 	const userKey = (router.options.getScrollRestorationKey || defaultGetScrollRestorationKey)(router.latestLocation);
@@ -43415,7 +43415,7 @@ function ScrollRestoration() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScriptOnce, { children: `(${restoreScroll.toString()})(${JSON.stringify(restoreScrollOptions)})` });
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/Match.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/Match.js
 var Match = import_react.memo(function MatchImpl({ matchId }) {
 	var _a, _b;
 	const router = useRouter();
@@ -43597,7 +43597,7 @@ var Outlet = import_react.memo(function OutletImpl() {
 	return nextMatch;
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/Matches.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/Matches.js
 function Matches() {
 	const router = useRouter();
 	const pendingElement = router.options.defaultPendingComponent ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(router.options.defaultPendingComponent, {}) : null;
@@ -43629,7 +43629,7 @@ function MatchesInner() {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/router.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/router.js
 var createRouter = (options) => {
 	return new Router(options);
 };
@@ -43646,7 +43646,7 @@ if (typeof globalThis !== "undefined") {
 	window.createLazyFileRoute = createLazyFileRoute;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/RouterProvider.js
+//#region ../../node_modules/.pnpm/@tanstack+react-router@1.131.50_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/@tanstack/react-router/dist/esm/RouterProvider.js
 function RouterContextProvider({ router, children, ...rest }) {
 	if (Object.keys(rest).length > 0) router.update({
 		...router.options,
@@ -44998,7 +44998,7 @@ function sectionToTab(section) {
 	return SECTION_TAB[section];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/zustand@5.0.12_@types+react@19.1.17_react@19.1.5_use-sync-external-store@1.6.0_react@19.1.5_/node_modules/zustand/esm/vanilla.mjs
+//#region ../../node_modules/.pnpm/zustand@5.0.12_@types+react@19.1.17_react@19.1.5_use-sync-external-store@1.6.0_react@19.1.5_/node_modules/zustand/esm/vanilla.mjs
 var createStoreImpl = (createState) => {
 	let state;
 	const listeners = /* @__PURE__ */ new Set();
@@ -45027,7 +45027,7 @@ var createStoreImpl = (createState) => {
 };
 var createStore = ((createState) => createState ? createStoreImpl(createState) : createStoreImpl);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/zustand@5.0.12_@types+react@19.1.17_react@19.1.5_use-sync-external-store@1.6.0_react@19.1.5_/node_modules/zustand/esm/react.mjs
+//#region ../../node_modules/.pnpm/zustand@5.0.12_@types+react@19.1.17_react@19.1.5_use-sync-external-store@1.6.0_react@19.1.5_/node_modules/zustand/esm/react.mjs
 var identity = (arg) => arg;
 function useStore(api, selector = identity) {
 	const slice = import_react.useSyncExternalStore(api.subscribe, import_react.useCallback(() => selector(api.getState()), [api, selector]), import_react.useCallback(() => selector(api.getInitialState()), [api, selector]));
@@ -45102,7 +45102,13 @@ var SUBTEST_ORDER = [
 function subtestInfo(subtest) {
 	return SUBTESTS[subtest];
 }
-OptionKey.a, OptionKey.b, OptionKey.c, OptionKey.d, OptionKey.e;
+var OPTION_KEYS = [
+	OptionKey.a,
+	OptionKey.b,
+	OptionKey.c,
+	OptionKey.d,
+	OptionKey.e
+];
 function optionLetter(key) {
 	return key.toUpperCase();
 }
@@ -45752,10 +45758,10 @@ function HasilPage() {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/LayoutGroupContext.mjs
 var LayoutGroupContext = (0, import_react.createContext)({});
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/use-constant.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/use-constant.mjs
 /**
 * Creates a constant value over the lifecycle of a component.
 *
@@ -45769,16 +45775,16 @@ function useConstant(init) {
 	return ref.current;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/use-isomorphic-effect.mjs
 var useIsomorphicLayoutEffect = typeof window !== "undefined" ? import_react.useLayoutEffect : import_react.useEffect;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/PresenceContext.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/PresenceContext.mjs
 /**
 * @public
 */
 var PresenceContext = /* @__PURE__ */ (0, import_react.createContext)(null);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/array.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/array.mjs
 function addUniqueItem(arr, item) {
 	if (arr.indexOf(item) === -1) arr.push(item);
 }
@@ -45787,34 +45793,34 @@ function removeItem(arr, item) {
 	if (index > -1) arr.splice(index, 1);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/clamp.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/clamp.mjs
 var clamp = (min, max, v) => {
 	if (v > max) return max;
 	if (v < min) return min;
 	return v;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/global-config.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/global-config.mjs
 var MotionGlobalConfig = {};
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/is-numerical-string.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/is-numerical-string.mjs
 /**
 * Check if value is a numerical string, ie a string that is purely a number eg "100" or "-100.1"
 */
 var isNumericalString = (v) => /^-?(?:\d+(?:\.\d+)?|\.\d+)$/u.test(v);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/is-object.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/is-object.mjs
 function isObject(value) {
 	return typeof value === "object" && value !== null;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/is-zero-value-string.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/is-zero-value-string.mjs
 /**
 * Check if the value is a zero value string like "0px" or "0%"
 */
 var isZeroValueString = (v) => /^0[^.\s]+$/u.test(v);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/memo.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/memo.mjs
 /*#__NO_SIDE_EFFECTS__*/
 function memo(callback) {
 	let result;
@@ -45824,10 +45830,10 @@ function memo(callback) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/noop.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/noop.mjs
 var noop = /* @__NO_SIDE_EFFECTS__ */ (any) => any;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/pipe.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/pipe.mjs
 /**
 * Pipe
 * Compose other transformers to run linearily
@@ -45838,13 +45844,13 @@ var noop = /* @__NO_SIDE_EFFECTS__ */ (any) => any;
 var combineFunctions = (a, b) => (v) => b(a(v));
 var pipe = (...transformers) => transformers.reduce(combineFunctions);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/progress.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/progress.mjs
 var progress = /* @__NO_SIDE_EFFECTS__ */ (from, to, value) => {
 	const toFromDifference = to - from;
 	return toFromDifference === 0 ? 1 : (value - from) / toFromDifference;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/subscription-manager.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/subscription-manager.mjs
 var SubscriptionManager = class {
 	constructor() {
 		this.subscriptions = [];
@@ -45878,7 +45884,7 @@ var SubscriptionManager = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/time-conversion.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/time-conversion.mjs
 /**
 * Converts seconds to milliseconds
 *
@@ -45888,12 +45894,12 @@ var SubscriptionManager = class {
 var secondsToMilliseconds = /* @__NO_SIDE_EFFECTS__ */ (seconds) => seconds * 1e3;
 var millisecondsToSeconds = /* @__NO_SIDE_EFFECTS__ */ (milliseconds) => milliseconds / 1e3;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/velocity-per-second.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/velocity-per-second.mjs
 function velocityPerSecond(velocity, frameDuration) {
 	return frameDuration ? velocity * (1e3 / frameDuration) : 0;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/cubic-bezier.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/cubic-bezier.mjs
 var calcBezier = (t, a1, a2) => (((1 - 3 * a2 + 3 * a1) * t + (3 * a2 - 6 * a1)) * t + 3 * a1) * t;
 var subdivisionPrecision = 1e-7;
 var subdivisionMaxIterations = 12;
@@ -45915,39 +45921,39 @@ function cubicBezier(mX1, mY1, mX2, mY2) {
 	return (t) => t === 0 || t === 1 ? t : calcBezier(getTForX(t), mY1, mY2);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/modifiers/mirror.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/modifiers/mirror.mjs
 var mirrorEasing = (easing) => (p) => p <= .5 ? easing(2 * p) / 2 : (2 - easing(2 * (1 - p))) / 2;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/modifiers/reverse.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/modifiers/reverse.mjs
 var reverseEasing = (easing) => (p) => 1 - easing(1 - p);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/back.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/back.mjs
 var backOut = /*@__PURE__*/ cubicBezier(.33, 1.53, .69, .99);
 var backIn = /*@__PURE__*/ reverseEasing(backOut);
 var backInOut = /*@__PURE__*/ mirrorEasing(backIn);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/anticipate.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/anticipate.mjs
 var anticipate = (p) => p >= 1 ? 1 : (p *= 2) < 1 ? .5 * backIn(p) : .5 * (2 - Math.pow(2, -10 * (p - 1)));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/circ.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/circ.mjs
 var circIn = (p) => 1 - Math.sin(Math.acos(p));
 var circOut = reverseEasing(circIn);
 var circInOut = mirrorEasing(circIn);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/ease.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/ease.mjs
 var easeIn = /*@__PURE__*/ cubicBezier(.42, 0, 1, 1);
 var easeOut = /*@__PURE__*/ cubicBezier(0, 0, .58, 1);
 var easeInOut = /*@__PURE__*/ cubicBezier(.42, 0, .58, 1);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/utils/is-easing-array.mjs
 var isEasingArray = (ease) => {
 	return Array.isArray(ease) && typeof ease[0] !== "number";
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs
 var isBezierDefinition = (easing) => Array.isArray(easing) && typeof easing[0] === "number";
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/utils/map.mjs
+//#region ../../node_modules/.pnpm/motion-utils@12.36.0/node_modules/motion-utils/dist/es/easing/utils/map.mjs
 var easingLookup = {
 	linear: noop,
 	easeIn,
@@ -45976,7 +45982,7 @@ var easingDefinitionToFunction = (definition) => {
 	return definition;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/order.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/order.mjs
 var stepsOrder = [
 	"setup",
 	"read",
@@ -45988,13 +45994,13 @@ var stepsOrder = [
 	"postRender"
 ];
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/stats/buffer.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/stats/buffer.mjs
 var statsBuffer = {
 	value: null,
 	addProjectionMetrics: null
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/render-step.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/render-step.mjs
 function createRenderStep(runNextFrame, stepName) {
 	/**
 	* We create and reuse two queues, one to queue jobs for the current frame
@@ -46078,7 +46084,7 @@ function createRenderStep(runNextFrame, stepName) {
 	return step;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/batcher.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/batcher.mjs
 var maxElapsed = 40;
 function createRenderBatcher(scheduleNextBatch, allowKeepAlive) {
 	let runNextFrame = false;
@@ -46139,10 +46145,10 @@ function createRenderBatcher(scheduleNextBatch, allowKeepAlive) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/frame.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/frame.mjs
 var { schedule: frame, cancel: cancelFrame, state: frameData, steps: frameSteps } = /* @__PURE__ */ createRenderBatcher(typeof requestAnimationFrame !== "undefined" ? requestAnimationFrame : noop, true);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/sync-time.mjs
 var now;
 function clearTime() {
 	now = void 0;
@@ -46166,14 +46172,14 @@ var time = {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/stats/animation-count.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/stats/animation-count.mjs
 var activeAnimations = {
 	layout: 0,
 	mainThread: 0,
 	waapi: 0
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/is-css-variable.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/is-css-variable.mjs
 var checkStringStartsWith = (token) => (key) => typeof key === "string" && key.startsWith(token);
 var isCSSVariableName = /*@__PURE__*/ checkStringStartsWith("--");
 var startsAsVariableToken = /*@__PURE__*/ checkStringStartsWith("var(--");
@@ -46192,7 +46198,7 @@ function containsCSSVariable(value) {
 	return value.split("/*")[0].includes("var(--");
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/numbers/index.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/numbers/index.mjs
 var number = {
 	test: (v) => typeof v === "number",
 	parse: parseFloat,
@@ -46207,21 +46213,21 @@ var scale = {
 	default: 1
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/sanitize.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/sanitize.mjs
 var sanitize = (v) => Math.round(v * 1e5) / 1e5;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/float-regex.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/float-regex.mjs
 var floatRegex = /-?(?:\d+(?:\.\d+)?|\.\d+)/gu;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/is-nullish.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/is-nullish.mjs
 function isNullish(v) {
 	return v == null;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/single-color-regex.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/single-color-regex.mjs
 var singleColorRegex = /^(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))$/iu;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/utils.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/utils.mjs
 /**
 * Returns true if the provided string is a color, ie rgba(0,0,0,0) or #000,
 * but false if a number or multiple colors
@@ -46240,7 +46246,7 @@ var splitColor = (aName, bName, cName) => (v) => {
 	};
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/rgba.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/rgba.mjs
 var clampRgbUnit = (v) => clamp(0, 255, v);
 var rgbUnit = {
 	...number,
@@ -46252,7 +46258,7 @@ var rgba = {
 	transform: ({ red, green, blue, alpha: alpha$1 = 1 }) => "rgba(" + rgbUnit.transform(red) + ", " + rgbUnit.transform(green) + ", " + rgbUnit.transform(blue) + ", " + sanitize(alpha.transform(alpha$1)) + ")"
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/hex.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/hex.mjs
 function parseHex(v) {
 	let r = "";
 	let g = "";
@@ -46286,7 +46292,7 @@ var hex = {
 	transform: rgba.transform
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/numbers/units.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/numbers/units.mjs
 var createUnitType = /* @__NO_SIDE_EFFECTS__ */ (unit) => ({
 	test: (v) => typeof v === "string" && v.endsWith(unit) && v.split(" ").length === 1,
 	parse: parseFloat,
@@ -46303,7 +46309,7 @@ var progressPercentage = /*@__PURE__*/ (() => ({
 	transform: (v) => percent.transform(v * 100)
 }))();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/hsla.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/hsla.mjs
 var hsla = {
 	test: /*@__PURE__*/ isColorString("hsl", "hue"),
 	parse: /*@__PURE__*/ splitColor("hue", "saturation", "lightness"),
@@ -46312,7 +46318,7 @@ var hsla = {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/index.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/index.mjs
 var color = {
 	test: (v) => rgba.test(v) || hex.test(v) || hsla.test(v),
 	parse: (v) => {
@@ -46330,10 +46336,10 @@ var color = {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/color-regex.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/color-regex.mjs
 var colorRegex = /(?:#[\da-f]{3,8}|(?:rgb|hsl)a?\((?:-?[\d.]+%?[,\s]+){2}-?[\d.]+%?\s*(?:[,/]\s*)?(?:\b\d+(?:\.\d+)?|\.\d+)?%?\))/giu;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/complex/index.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/complex/index.mjs
 function test(v) {
 	return isNaN(v) && typeof v === "string" && (v.match(floatRegex)?.length || 0) + (v.match(colorRegex)?.length || 0) > 0;
 }
@@ -46428,7 +46434,7 @@ var complex = {
 	getAnimatableNone: getAnimatableNone$1
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/hsla-to-rgba.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/color/hsla-to-rgba.mjs
 function hueToRgb(p, q, t) {
 	if (t < 0) t += 1;
 	if (t > 1) t -= 1;
@@ -46460,17 +46466,17 @@ function hslaToRgba({ hue, saturation, lightness, alpha }) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/immediate.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/immediate.mjs
 function mixImmediate(a, b) {
 	return (p) => p > 0 ? b : a;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/number.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/number.mjs
 var mixNumber$1 = (from, to, progress) => {
 	return from + (to - from) * progress;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/color.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/color.mjs
 var mixLinearColor = (from, to, v) => {
 	const fromExpo = from * from;
 	const expo = v * (to * to - fromExpo) + fromExpo;
@@ -46504,7 +46510,7 @@ var mixColor = (from, to) => {
 	};
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/visibility.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/visibility.mjs
 var invisibleValues = /* @__PURE__ */ new Set(["none", "hidden"]);
 /**
 * Returns a function that, when provided a progress value between 0 and 1,
@@ -46516,7 +46522,7 @@ function mixVisibility(origin, target) {
 	else return (p) => p >= 1 ? target : origin;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/complex.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/complex.mjs
 function mixNumber(a, b) {
 	return (p) => mixNumber$1(a, b, p);
 }
@@ -46577,13 +46583,13 @@ var mixComplex = (origin, target) => {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/index.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/mix/index.mjs
 function mix(from, to, p) {
 	if (typeof from === "number" && typeof to === "number" && typeof p === "number") return mixNumber$1(from, to, p);
 	return getMixer(from)(from, to);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/drivers/frame.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/drivers/frame.mjs
 var frameloopDriver = (update) => {
 	const passTimestamp = ({ timestamp }) => update(timestamp);
 	return {
@@ -46597,7 +46603,7 @@ var frameloopDriver = (update) => {
 	};
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/linear.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/linear.mjs
 var generateLinearEasing = (easing, duration, resolution = 10) => {
 	let points = "";
 	const numPoints = Math.max(Math.round(duration / resolution), 2);
@@ -46605,7 +46611,7 @@ var generateLinearEasing = (easing, duration, resolution = 10) => {
 	return `linear(${points.substring(0, points.length - 2)})`;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/utils/calc-duration.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/utils/calc-duration.mjs
 /**
 * Implement a practical max duration for keyframe generation
 * to prevent infinite loops
@@ -46622,7 +46628,7 @@ function calcGeneratorDuration(generator) {
 	return duration >= 2e4 ? Infinity : duration;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/utils/create-generator-easing.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/utils/create-generator-easing.mjs
 /**
 * Create a progress => progress easing function from a generator.
 */
@@ -46641,7 +46647,7 @@ function createGeneratorEasing(options, scale = 100, createGenerator) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/spring.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/spring.mjs
 var springDefaults = {
 	stiffness: 100,
 	damping: 10,
@@ -46897,14 +46903,14 @@ spring.applyToOptions = (options) => {
 	return options;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/utils/velocity.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/utils/velocity.mjs
 var velocitySampleDuration = 5;
 function getGeneratorVelocity(resolveValue, t, current) {
 	const prevT = Math.max(t - velocitySampleDuration, 0);
 	return velocityPerSecond(current - resolveValue(prevT), t - prevT);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/inertia.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/inertia.mjs
 function inertia({ keyframes, velocity = 0, power = .8, timeConstant = 325, bounceDamping = 10, bounceStiffness = 500, modifyTarget, min, max, restDelta = .5, restSpeed }) {
 	const origin = keyframes[0];
 	const state = {
@@ -46982,7 +46988,7 @@ function inertia({ keyframes, velocity = 0, power = .8, timeConstant = 325, boun
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/interpolate.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/interpolate.mjs
 function createMixers(output, ease, customMixer) {
 	const mixers = [];
 	const mixerFactory = customMixer || MotionGlobalConfig.mix || mix;
@@ -47041,7 +47047,7 @@ function interpolate(input, output, { clamp: isClamp = true, ease, mixer } = {})
 	return isClamp ? (v) => interpolator(clamp(input[0], input[inputLength - 1], v)) : interpolator;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/offsets/fill.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/offsets/fill.mjs
 function fillOffset(offset, remaining) {
 	const min = offset[offset.length - 1];
 	for (let i = 1; i <= remaining; i++) {
@@ -47050,19 +47056,19 @@ function fillOffset(offset, remaining) {
 	}
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/offsets/default.mjs
 function defaultOffset(arr) {
 	const offset = [0];
 	fillOffset(offset, arr.length - 1);
 	return offset;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/offsets/time.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/offsets/time.mjs
 function convertOffsetToTimes(offset, duration) {
 	return offset.map((o) => o * duration);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/keyframes.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/keyframes.mjs
 function defaultEasing(values, easing) {
 	return values.map(() => easing || easeInOut).splice(0, values.length - 1);
 }
@@ -47091,7 +47097,7 @@ function keyframes({ duration = 300, keyframes: keyframeValues, times, ease = "e
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs
 var isNotNull = (value) => value !== null;
 function getFinalKeyframe(keyframes, { repeat, repeatType = "loop" }, finalKeyframe, speed = 1) {
 	const resolvedKeyframes = keyframes.filter(isNotNull);
@@ -47099,7 +47105,7 @@ function getFinalKeyframe(keyframes, { repeat, repeatType = "loop" }, finalKeyfr
 	return !index || finalKeyframe === void 0 ? resolvedKeyframes[index] : finalKeyframe;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/replace-transition-type.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/replace-transition-type.mjs
 var transitionTypeMap = {
 	decay: inertia,
 	inertia,
@@ -47111,7 +47117,7 @@ function replaceTransitionType(transition) {
 	if (typeof transition.type === "string") transition.type = transitionTypeMap[transition.type];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs
 var WithPromise = class {
 	constructor() {
 		this.updateFinished();
@@ -47137,7 +47143,7 @@ var WithPromise = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/JSAnimation.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/JSAnimation.mjs
 var percentToProgress = (percent) => percent / 100;
 var JSAnimation = class extends WithPromise {
 	constructor(options) {
@@ -47418,12 +47424,12 @@ var JSAnimation = class extends WithPromise {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs
 function fillWildcards(keyframes) {
 	for (let i = 1; i < keyframes.length; i++) keyframes[i] ?? (keyframes[i] = keyframes[i - 1]);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/parse-transform.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/parse-transform.mjs
 var radToDeg = (rad) => rad * 180 / Math.PI;
 var rotate = (v) => {
 	return rebaseAngle(radToDeg(Math.atan2(v[1], v[0])));
@@ -47497,7 +47503,7 @@ function convertTransformToNumber(value) {
 	return parseFloat(value.trim());
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/keys-transform.mjs
 /**
 * Generate a list of every possible transform key.
 */
@@ -47525,7 +47531,7 @@ var transformPropOrder = [
 */
 var transformProps = /*@__PURE__*/ (() => new Set(transformPropOrder))();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/utils/unit-conversion.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/utils/unit-conversion.mjs
 var isNumOrPxType = (v) => v === number || v === px;
 var transformKeys = /* @__PURE__ */ new Set([
 	"x",
@@ -47563,7 +47569,7 @@ var positionalValues = {
 positionalValues.translateX = positionalValues.x;
 positionalValues.translateY = positionalValues.y;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/KeyframesResolver.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/KeyframesResolver.mjs
 var toResolve = /* @__PURE__ */ new Set();
 var isScheduled = false;
 var anyNeedsMeasurement = false;
@@ -47683,31 +47689,31 @@ var KeyframeResolver = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/is-css-var.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/is-css-var.mjs
 var isCSSVar = (name) => name.startsWith("--");
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/style-set.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/style-set.mjs
 function setStyle(element, name, value) {
 	isCSSVar(name) ? element.style.setProperty(name, value) : element.style[name] = value;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/supports/flags.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/supports/flags.mjs
 /**
 * Add the ability for test suites to manually set support flags
 * to better test more environments.
 */
 var supportsFlags = {};
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/supports/memo.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/supports/memo.mjs
 function memoSupports(callback, supportsFlag) {
 	const memoized = /* @__PURE__ */ memo(callback);
 	return () => supportsFlags[supportsFlag] ?? memoized();
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs
 var supportsScrollTimeline = /* @__PURE__ */ memoSupports(() => window.ScrollTimeline !== void 0, "scrollTimeline");
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs
 var supportsLinearEasing = /*@__PURE__*/ memoSupports(() => {
 	try {
 		document.createElement("div").animate({ opacity: 0 }, { easing: "linear(0, 1)" });
@@ -47717,10 +47723,10 @@ var supportsLinearEasing = /*@__PURE__*/ memoSupports(() => {
 	return true;
 }, "linearEasing");
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/easing/cubic-bezier.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/easing/cubic-bezier.mjs
 var cubicBezierAsString = ([a, b, c, d]) => `cubic-bezier(${a}, ${b}, ${c}, ${d})`;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/easing/supported.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/easing/supported.mjs
 var supportedWaapiEasing = {
 	linear: "linear",
 	ease: "ease",
@@ -47753,7 +47759,7 @@ var supportedWaapiEasing = {
 	])
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs
 function mapEasingToNativeEasing(easing, duration) {
 	if (!easing) return;
 	else if (typeof easing === "function") return supportsLinearEasing() ? generateLinearEasing(easing, duration) : "ease-out";
@@ -47762,7 +47768,7 @@ function mapEasingToNativeEasing(easing, duration) {
 	else return supportedWaapiEasing[easing];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs
 function startWaapiAnimation(element, valueName, keyframes, { delay = 0, duration = 300, repeat = 0, repeatType = "loop", ease = "easeOut", times } = {}, pseudoElement = void 0) {
 	const keyframeOptions = { [valueName]: keyframes };
 	if (times) keyframeOptions.offset = times;
@@ -47788,12 +47794,12 @@ function startWaapiAnimation(element, valueName, keyframes, { delay = 0, duratio
 	return animation;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/utils/is-generator.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/generators/utils/is-generator.mjs
 function isGenerator(type) {
 	return typeof type === "function" && "applyToOptions" in type;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs
 function applyGeneratorOptions({ type, ...options }) {
 	if (isGenerator(type) && supportsLinearEasing()) return type.applyToOptions(options);
 	else {
@@ -47803,7 +47809,7 @@ function applyGeneratorOptions({ type, ...options }) {
 	return options;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs
 /**
 * NativeAnimation implements AnimationPlaybackControls for the browser's Web Animations API.
 */
@@ -47941,7 +47947,7 @@ var NativeAnimation = class extends WithPromise {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/unsupported-easing.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/unsupported-easing.mjs
 var unsupportedEasingFunctions = {
 	anticipate,
 	backInOut,
@@ -47954,7 +47960,7 @@ function replaceStringEasing(transition) {
 	if (typeof transition.ease === "string" && isUnsupportedEase(transition.ease)) transition.ease = unsupportedEasingFunctions[transition.ease];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/NativeAnimationExtended.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/NativeAnimationExtended.mjs
 /**
 * 10ms is chosen here as it strikes a balance between smooth
 * results (more than one keyframe per frame at 60fps) and
@@ -48029,7 +48035,7 @@ var NativeAnimationExtended = class extends NativeAnimation {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/is-animatable.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/is-animatable.mjs
 /**
 * Check if a value is animatable. Examples:
 *
@@ -48046,7 +48052,7 @@ var isAnimatable = (value, name) => {
 	return false;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/can-animate.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/can-animate.mjs
 function hasKeyframesChanged(keyframes) {
 	const current = keyframes[0];
 	if (keyframes.length === 1) return true;
@@ -48074,13 +48080,13 @@ function canAnimate(keyframes, name, type, velocity) {
 	return hasKeyframesChanged(keyframes) || (type === "spring" || isGenerator(type)) && velocity;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/make-animation-instant.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/make-animation-instant.mjs
 function makeAnimationInstant(options) {
 	options.duration = 0;
 	options.type = "keyframes";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/accelerated-values.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/accelerated-values.mjs
 /**
 * A list of values that can be hardware-accelerated.
 */
@@ -48091,14 +48097,14 @@ var acceleratedValues = /* @__PURE__ */ new Set([
 	"transform"
 ]);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/is-browser-color.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/utils/is-browser-color.mjs
 var browserColorFunctions = /^(?:oklch|oklab|lab|lch|color|color-mix|light-dark)\(/;
 function hasBrowserOnlyColors(keyframes) {
 	for (let i = 0; i < keyframes.length; i++) if (typeof keyframes[i] === "string" && browserColorFunctions.test(keyframes[i])) return true;
 	return false;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/waapi/supports/waapi.mjs
 var colorProperties = /* @__PURE__ */ new Set([
 	"color",
 	"backgroundColor",
@@ -48125,7 +48131,7 @@ function supportsBrowserAnimation(options) {
 	return supportsWaapi() && name && (acceleratedValues.has(name) || colorProperties.has(name) && hasBrowserOnlyColors(keyframes)) && (name !== "transform" || !transformTemplate) && !onUpdate && !repeatDelay && repeatType !== "mirror" && damping !== 0 && type !== "inertia";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/AsyncMotionValueAnimation.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/AsyncMotionValueAnimation.mjs
 /**
 * Maximum time allowed between an animation being created and it being
 * resolved for us to use the latter as the start time.
@@ -48274,7 +48280,7 @@ var AsyncMotionValueAnimation = class extends WithPromise {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/calc-child-stagger.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/calc-child-stagger.mjs
 function calcChildStagger(children, child, delayChildren, staggerChildren = 0, staggerDirection = 1) {
 	const index = Array.from(children).sort((a, b) => a.sortNodePosition(b)).indexOf(child);
 	const numChildren = children.size;
@@ -48282,7 +48288,7 @@ function calcChildStagger(children, child, delayChildren, staggerChildren = 0, s
 	return typeof delayChildren === "function" ? delayChildren(index, numChildren) : staggerDirection === 1 ? index * staggerChildren : maxStaggerDuration - index * staggerChildren;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/css-variables-conversion.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/css-variables-conversion.mjs
 /**
 * Parse Framer's special CSS variable format into a CSS token and a fallback.
 *
@@ -48311,7 +48317,7 @@ function getVariableValue(current, element, depth = 1) {
 	return isCSSVariableToken(fallback) ? getVariableValue(fallback, element, depth + 1) : fallback;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/default-transitions.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/default-transitions.mjs
 var underDampedSpring = {
 	type: "spring",
 	stiffness: 500,
@@ -48348,7 +48354,7 @@ var getDefaultTransition = (valueKey, { keyframes }) => {
 	return ease;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/resolve-transition.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/resolve-transition.mjs
 /**
 * If `transition` has `inherit: true`, shallow-merge it with
 * `parentTransition` (child keys win) and strip the `inherit` key.
@@ -48365,14 +48371,14 @@ function resolveTransition(transition, parentTransition) {
 	return transition;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs
 function getValueTransition(transition, key) {
 	const valueTransition = transition?.[key] ?? transition?.["default"] ?? transition;
 	if (valueTransition !== transition) return resolveTransition(valueTransition, transition);
 	return valueTransition;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/is-transition-defined.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/utils/is-transition-defined.mjs
 var orchestrationKeys = /* @__PURE__ */ new Set([
 	"when",
 	"delay",
@@ -48395,7 +48401,7 @@ function isTransitionDefined(transition) {
 	return false;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/interfaces/motion-value.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/interfaces/motion-value.mjs
 var animateMotionValue = (name, value, target, transition = {}, element, isHandoff) => (onComplete) => {
 	const valueTransition = getValueTransition(transition, name) || {};
 	/**
@@ -48477,7 +48483,7 @@ var animateMotionValue = (name, value, target, transition = {}, element, isHando
 	return valueTransition.isSync ? new JSAnimation(options) : new AsyncMotionValueAnimation(options);
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/resolve-variants.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/resolve-variants.mjs
 function getValueState(visualElement) {
 	const state = [{}, {}];
 	visualElement?.values.forEach((value, key) => {
@@ -48511,13 +48517,13 @@ function resolveVariantFromProps(props, definition, custom, visualElement) {
 	return definition;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/resolve-dynamic-variants.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/resolve-dynamic-variants.mjs
 function resolveVariant(visualElement, definition, custom) {
 	const props = visualElement.getProps();
 	return resolveVariantFromProps(props, definition, custom !== void 0 ? custom : props.custom, visualElement);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/keys-position.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/keys-position.mjs
 var positionalKeys = /* @__PURE__ */ new Set([
 	"width",
 	"height",
@@ -48528,7 +48534,7 @@ var positionalKeys = /* @__PURE__ */ new Set([
 	...transformPropOrder
 ]);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/index.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/index.mjs
 /**
 * Maximum time between the value of two frames, beyond which we
 * assume the velocity has since been 0.
@@ -48800,12 +48806,12 @@ function motionValue(init, options) {
 	return new MotionValue(init, options);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-keyframes-target.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-keyframes-target.mjs
 var isKeyframesTarget = (v) => {
 	return Array.isArray(v);
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/setters.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/setters.mjs
 /**
 * Set VisualElement's MotionValue, creating a new MotionValue for it if
 * it doesn't exist.
@@ -48826,15 +48832,15 @@ function setTarget(visualElement, definition) {
 	for (const key in target) setMotionValue(visualElement, key, resolveFinalValueInKeyframes(target[key]));
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/utils/is-motion-value.mjs
 var isMotionValue = (value) => Boolean(value && value.getVelocity);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/will-change/is.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/will-change/is.mjs
 function isWillChangeMotionValue(value) {
 	return Boolean(isMotionValue(value) && value.add);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/will-change/add-will-change.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/will-change/add-will-change.mjs
 function addValueToWillChange(visualElement, key) {
 	const willChange = visualElement.getValue("willChange");
 	/**
@@ -48849,18 +48855,18 @@ function addValueToWillChange(visualElement, key) {
 	}
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/utils/camel-to-dash.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/utils/camel-to-dash.mjs
 function camelToDash(str) {
 	return str.replace(/([A-Z])/g, (match) => `-${match.toLowerCase()}`);
 }
 var optimizedAppearDataAttribute = "data-" + camelToDash("framerAppearId");
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/optimized-appear/get-appear-id.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/optimized-appear/get-appear-id.mjs
 function getOptimisedAppearId(visualElement) {
 	return visualElement.props[optimizedAppearDataAttribute];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/interfaces/visual-element-target.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/interfaces/visual-element-target.mjs
 /**
 * Decide whether we should block this animation. Previously, we achieved this
 * just by checking whether the key was listed in protectedKeys, but this
@@ -48929,7 +48935,7 @@ function animateTarget(visualElement, targetAndTransition, { delay = 0, transiti
 	return animations;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/interfaces/visual-element-variant.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/interfaces/visual-element-variant.mjs
 function animateVariant(visualElement, variant, options = {}) {
 	const resolved = resolveVariant(visualElement, variant, options.type === "exit" ? visualElement.presenceContext?.custom : void 0);
 	let { transition = visualElement.getDefaultTransition() || {} } = resolved || {};
@@ -48969,7 +48975,7 @@ function animateChildren(visualElement, variant, delay = 0, delayChildren = 0, s
 	return Promise.all(animations);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/interfaces/visual-element.mjs
 function animateVisualElement(visualElement, definition, options = {}) {
 	visualElement.notify("AnimationStart", definition);
 	let animation;
@@ -48986,7 +48992,7 @@ function animateVisualElement(visualElement, definition, options = {}) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/auto.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/auto.mjs
 /**
 * ValueType for "auto"
 */
@@ -48995,13 +49001,13 @@ var auto = {
 	parse: (v) => v
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/test.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/test.mjs
 /**
 * Tests a provided value against a ValueType
 */
 var testValueType = (v) => (type) => type.test(v);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/dimensions.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/dimensions.mjs
 /**
 * A list of value types commonly used for dimensions
 */
@@ -49019,14 +49025,14 @@ var dimensionValueTypes = [
 */
 var findDimensionValueType = (v) => dimensionValueTypes.find(testValueType(v));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/utils/is-none.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/utils/is-none.mjs
 function isNone(value) {
 	if (typeof value === "number") return value === 0;
 	else if (value !== null) return value === "none" || value === "0" || isZeroValueString(value);
 	else return true;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/complex/filter.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/complex/filter.mjs
 /**
 * Properties that should default to 1 or 100%
 */
@@ -49055,7 +49061,7 @@ var filter = {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/complex/mask.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/complex/mask.mjs
 var mask = {
 	...complex,
 	getAnimatableNone: (v) => {
@@ -49067,13 +49073,13 @@ var mask = {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/int.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/int.mjs
 var int = {
 	...number,
 	transform: Math.round
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/maps/number.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/maps/number.mjs
 var numberValueTypes = {
 	borderWidth: px,
 	borderTopWidth: px,
@@ -49155,7 +49161,7 @@ var numberValueTypes = {
 	numOctaves: int
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/maps/defaults.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/maps/defaults.mjs
 /**
 * A map of default value types for common values
 */
@@ -49181,7 +49187,7 @@ var defaultValueTypes = {
 */
 var getDefaultValueType = (key) => defaultValueTypes[key];
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/animatable-none.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/animatable-none.mjs
 var customTypes = /*@__PURE__*/ new Set([filter, mask]);
 function getAnimatableNone(key, value) {
 	let defaultValueType = getDefaultValueType(key);
@@ -49189,7 +49195,7 @@ function getAnimatableNone(key, value) {
 	return defaultValueType.getAnimatableNone ? defaultValueType.getAnimatableNone(value) : void 0;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/utils/make-none-animatable.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/utils/make-none-animatable.mjs
 /**
 * If we encounter keyframes like "none" or "0" and we also have keyframes like
 * "#fff" or "200px 200px" we want to find a keyframe to serve as a template for
@@ -49212,7 +49218,7 @@ function makeNoneKeyframesAnimatable(unresolvedKeyframes, noneKeyframeIndexes, n
 	if (animatableTemplate && name) for (const noneIndex of noneKeyframeIndexes) unresolvedKeyframes[noneIndex] = getAnimatableNone(name, animatableTemplate);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/DOMKeyframesResolver.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/keyframes/DOMKeyframesResolver.mjs
 var DOMKeyframesResolver = class extends KeyframeResolver {
 	constructor(unresolvedKeyframes, onComplete, name, motionValue, element) {
 		super(unresolvedKeyframes, onComplete, name, motionValue, element, true);
@@ -49304,7 +49310,7 @@ var DOMKeyframesResolver = class extends KeyframeResolver {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/resolve-elements.mjs
 function resolveElements(elementOrSelector, scope, selectorCache) {
 	if (elementOrSelector == null) return [];
 	if (elementOrSelector instanceof EventTarget) return [elementOrSelector];
@@ -49317,7 +49323,7 @@ function resolveElements(elementOrSelector, scope, selectorCache) {
 	return Array.from(elementOrSelector).filter((element) => element != null);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/get-as-type.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/get-as-type.mjs
 /**
 * Provided a value and a ValueType, returns the value as that value type.
 */
@@ -49325,7 +49331,7 @@ var getValueAsType = (value, type) => {
 	return type && typeof value === "number" ? type.transform(value) : value;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/is-html-element.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/is-html-element.mjs
 /**
 * Checks if an element is an HTML element in a way
 * that works across iframes
@@ -49334,10 +49340,10 @@ function isHTMLElement(element) {
 	return isObject(element) && "offsetHeight" in element && !("ownerSVGElement" in element);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/microtask.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/frameloop/microtask.mjs
 var { schedule: microtask, cancel: cancelMicrotask } = /* @__PURE__ */ createRenderBatcher(queueMicrotask, false);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/drag/state/is-active.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/drag/state/is-active.mjs
 var isDragging = {
 	x: false,
 	y: false
@@ -49346,7 +49352,7 @@ function isDragActive() {
 	return isDragging.x || isDragging.y;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/drag/state/set-active.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/drag/state/set-active.mjs
 function setDragLock(axis) {
 	if (axis === "x" || axis === "y") {
 		if (isDragging[axis]) return null;
@@ -49365,7 +49371,7 @@ function setDragLock(axis) {
 	}
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/utils/setup.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/utils/setup.mjs
 function setupGesture(elementOrSelector, options) {
 	const elements = resolveElements(elementOrSelector);
 	const gestureAbortController = new AbortController();
@@ -49382,7 +49388,7 @@ function setupGesture(elementOrSelector, options) {
 	];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/hover.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/hover.mjs
 function isValidHover(event) {
 	return !(event.pointerType === "touch" || isDragActive());
 }
@@ -49445,7 +49451,7 @@ function hover(elementOrSelector, onHoverStart, options = {}) {
 	return cancel;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/utils/is-node-or-child.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/utils/is-node-or-child.mjs
 /**
 * Recursively traverse up the tree to check whether the provided child node
 * is the parent or a descendant of it.
@@ -49459,7 +49465,7 @@ var isNodeOrChild = (parent, child) => {
 	else return isNodeOrChild(parent, child.parentElement);
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/utils/is-primary-pointer.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/utils/is-primary-pointer.mjs
 var isPrimaryPointer = (event) => {
 	if (event.pointerType === "mouse") return typeof event.button !== "number" || event.button <= 0;
 	else
@@ -49474,7 +49480,7 @@ var isPrimaryPointer = (event) => {
 	return event.isPrimary !== false;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/press/utils/is-keyboard-accessible.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/press/utils/is-keyboard-accessible.mjs
 var keyboardAccessibleElements = /* @__PURE__ */ new Set([
 	"BUTTON",
 	"INPUT",
@@ -49509,10 +49515,10 @@ function isElementTextInput(element) {
 	return textInputElements.has(element.tagName) || element.isContentEditable === true;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/press/utils/state.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/press/utils/state.mjs
 var isPressing = /* @__PURE__ */ new WeakSet();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/press/utils/keyboard.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/press/utils/keyboard.mjs
 /**
 * Filter out events that are not "Enter" keys.
 */
@@ -49548,7 +49554,7 @@ var enableKeyboardPress = (focusEvent, eventOptions) => {
 	element.addEventListener("blur", () => element.removeEventListener("keydown", handleKeydown), eventOptions);
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/press/index.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/gestures/press/index.mjs
 /**
 * Filter out events that are not primary pointer events, or are triggering
 * while a Motion gesture is active.
@@ -49611,7 +49617,7 @@ function press(targetOrSelector, onPressStart, options = {}) {
 	return cancelEvents;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/is-svg-element.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/is-svg-element.mjs
 /**
 * Checks if an element is an SVG element in a way
 * that works across iframes
@@ -49620,7 +49626,7 @@ function isSVGElement(element) {
 	return isObject(element) && "ownerSVGElement" in element;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/resize/handle-element.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/resize/handle-element.mjs
 var resizeHandlers = /* @__PURE__ */ new WeakMap();
 var observer;
 var getSize = (borderBoxAxis, svgAxis, htmlAxis) => (target, borderBoxSize) => {
@@ -49670,7 +49676,7 @@ function resizeElement(target, handler) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/resize/handle-window.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/resize/handle-window.mjs
 var windowCallbacks = /* @__PURE__ */ new Set();
 var windowResizeHandler;
 function createWindowResizeHandler() {
@@ -49699,12 +49705,12 @@ function resizeWindow(callback) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/resize/index.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/resize/index.mjs
 function resize(a, b) {
 	return typeof a === "function" ? resizeWindow(a) : resizeElement(a, b);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/is-svg-svg-element.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/is-svg-svg-element.mjs
 /**
 * Checks if an element is specifically an SVGSVGElement (the root SVG element)
 * in a way that works across iframes
@@ -49713,7 +49719,7 @@ function isSVGSVGElement(element) {
 	return isSVGElement(element) && element.tagName === "svg";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/find.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/types/utils/find.mjs
 /**
 * A list of all ValueTypes
 */
@@ -49727,7 +49733,7 @@ var valueTypes = [
 */
 var findValueType = (v) => valueTypes.find(testValueType(v));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/models.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/models.mjs
 var createAxisDelta = () => ({
 	translate: 0,
 	scale: 1,
@@ -49747,15 +49753,15 @@ var createBox = () => ({
 	y: createAxis()
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/store.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/store.mjs
 var visualElementStore = /* @__PURE__ */ new WeakMap();
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-animation-controls.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-animation-controls.mjs
 function isAnimationControls(v) {
 	return v !== null && typeof v === "object" && typeof v.start === "function";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-variant-label.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-variant-label.mjs
 /**
 * Decides if the supplied variable is variant label
 */
@@ -49763,7 +49769,7 @@ function isVariantLabel(v) {
 	return typeof v === "string" || Array.isArray(v);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/variant-props.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/variant-props.mjs
 var variantPriorityOrder = [
 	"animate",
 	"whileInView",
@@ -49775,7 +49781,7 @@ var variantPriorityOrder = [
 ];
 var variantProps = ["initial", ...variantPriorityOrder];
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-controlling-variants.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-controlling-variants.mjs
 function isControllingVariants(props) {
 	return isAnimationControls(props.animate) || variantProps.some((name) => isVariantLabel(props[name]));
 }
@@ -49783,7 +49789,7 @@ function isVariantNode(props) {
 	return Boolean(isControllingVariants(props) || props.variants);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/motion-values.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/motion-values.mjs
 /**
 * Updates motion values from props changes.
 * Uses `any` type for element to avoid circular dependencies with VisualElement.
@@ -49824,11 +49830,11 @@ function updateMotionValuesFromProps(element, next, prev) {
 	return next;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/reduced-motion/state.mjs
 var prefersReducedMotion = { current: null };
 var hasReducedMotionListener = { current: false };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/reduced-motion/index.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/reduced-motion/index.mjs
 var isBrowser = typeof window !== "undefined";
 function initPrefersReducedMotion() {
 	hasReducedMotionListener.current = true;
@@ -49841,7 +49847,7 @@ function initPrefersReducedMotion() {
 	} else prefersReducedMotion.current = false;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/VisualElement.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/VisualElement.mjs
 var propEventHandlers = [
 	"AnimationStart",
 	"AnimationComplete",
@@ -50294,7 +50300,7 @@ var VisualElement = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/DOMVisualElement.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/dom/DOMVisualElement.mjs
 var DOMVisualElement = class extends VisualElement {
 	constructor() {
 		super(...arguments);
@@ -50328,7 +50334,7 @@ var DOMVisualElement = class extends VisualElement {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/Feature.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/Feature.mjs
 /**
 * Feature base class for extending VisualElement functionality.
 * Features are plugins that can be mounted/unmounted to add behavior
@@ -50342,7 +50348,7 @@ var Feature = class {
 	update() {}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/conversion.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/conversion.mjs
 /**
 * Bounding boxes tend to be defined as top, left, right, bottom. For various operations
 * it's easier to consider each axis individually. This function returns a bounding box
@@ -50391,7 +50397,7 @@ function transformBoxPoints(point, transformPoint) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/has-transform.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/has-transform.mjs
 function isIdentityScale(scale) {
 	return scale === void 0 || scale === 1;
 }
@@ -50408,7 +50414,7 @@ function is2DTranslate(value) {
 	return value && value !== "0%";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/delta-apply.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/delta-apply.mjs
 /**
 * Scales a point based on a factor and an originPoint
 */
@@ -50502,7 +50508,7 @@ function transformBox(box, transform, sourceBox) {
 	transformAxis(box.y, resolveAxisTranslate(transform.y, resolveBox.y), transform.scaleY, transform.scale, transform.originY);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/measure.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/measure.mjs
 function measureViewportBox(instance, transformPoint) {
 	return convertBoundingBoxToBox(transformBoxPoints(instance.getBoundingClientRect(), transformPoint));
 }
@@ -50516,7 +50522,7 @@ function measurePageBox(element, rootProjectionNode, transformPagePoint) {
 	return viewportBox;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/utils/build-transform.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/utils/build-transform.mjs
 var translateAlias = {
 	x: "translateX",
 	y: "translateY",
@@ -50563,7 +50569,7 @@ function buildTransform(latestValues, transform, transformTemplate) {
 	return transformString;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/utils/build-styles.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/utils/build-styles.mjs
 function buildHTMLStyles(state, latestValues, transformTemplate) {
 	const { style, vars, transformOrigin } = state;
 	let hasTransform = false;
@@ -50609,7 +50615,7 @@ function buildHTMLStyles(state, latestValues, transformTemplate) {
 	}
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/utils/render.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/utils/render.mjs
 function renderHTML(element, { style, vars }, styleProp, projection) {
 	const elementStyle = element.style;
 	let key;
@@ -50618,7 +50624,7 @@ function renderHTML(element, { style, vars }, styleProp, projection) {
 	for (key in vars) elementStyle.setProperty(key, vars[key]);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/styles/scale-border-radius.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/styles/scale-border-radius.mjs
 function pixelsToPercent(pixels, axis) {
 	if (axis.max === axis.min) return 0;
 	return pixels / (axis.max - axis.min) * 100;
@@ -50643,7 +50649,7 @@ var correctBorderRadius = { correct: (latest, node) => {
 	return `${pixelsToPercent(latest, node.target.x)}% ${pixelsToPercent(latest, node.target.y)}%`;
 } };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/styles/scale-box-shadow.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/styles/scale-box-shadow.mjs
 var correctBoxShadow = { correct: (latest, { treeScale, projectionDelta }) => {
 	const original = latest;
 	const shadow = complex.parse(latest);
@@ -50666,7 +50672,7 @@ var correctBoxShadow = { correct: (latest, { treeScale, projectionDelta }) => {
 	return template(shadow);
 } };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/styles/scale-correction.mjs
 var scaleCorrectors = {
 	borderRadius: {
 		...correctBorderRadius,
@@ -50684,12 +50690,12 @@ var scaleCorrectors = {
 	boxShadow: correctBoxShadow
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-forced-motion-value.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/is-forced-motion-value.mjs
 function isForcedMotionValue(key, { layout, layoutId }) {
 	return transformProps.has(key) || key.startsWith("origin") || (layout || layoutId !== void 0) && (!!scaleCorrectors[key] || key === "opacity");
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/utils/scrape-motion-values.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/utils/scrape-motion-values.mjs
 function scrapeMotionValuesFromProps$1(props, prevProps, visualElement) {
 	const style = props.style;
 	const prevStyle = prevProps?.style;
@@ -50699,7 +50705,7 @@ function scrapeMotionValuesFromProps$1(props, prevProps, visualElement) {
 	return newValues;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/HTMLVisualElement.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/html/HTMLVisualElement.mjs
 function getComputedStyle$1(element) {
 	return window.getComputedStyle(element);
 }
@@ -50728,7 +50734,7 @@ var HTMLVisualElement = class extends DOMVisualElement {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/path.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/path.mjs
 var dashKeys = {
 	offset: "stroke-dashoffset",
 	array: "stroke-dasharray"
@@ -50754,7 +50760,7 @@ function buildSVGPath(attrs, length, spacing = 1, offset = 0, useDashCase = true
 	attrs[keys.array] = `${length} ${spacing}`;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/build-attrs.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/build-attrs.mjs
 /**
 * CSS Motion Path properties that should remain as CSS styles on SVG elements.
 */
@@ -50810,7 +50816,7 @@ function buildSVGAttrs(state, { attrX, attrY, attrScale, pathLength, pathSpacing
 	if (pathLength !== void 0) buildSVGPath(attrs, pathLength, pathSpacing, pathOffset, false);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/camel-case-attrs.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/camel-case-attrs.mjs
 /**
 * A set of attribute names that are always read/written as camel case.
 */
@@ -50840,16 +50846,16 @@ var camelCaseAttributes = /* @__PURE__ */ new Set([
 	"lengthAdjust"
 ]);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/is-svg-tag.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/is-svg-tag.mjs
 var isSVGTag = (tag) => typeof tag === "string" && tag.toLowerCase() === "svg";
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/render.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/render.mjs
 function renderSVG(element, renderState, _styleProp, projection) {
 	renderHTML(element, renderState, void 0, projection);
 	for (const key in renderState.attrs) element.setAttribute(!camelCaseAttributes.has(key) ? camelToDash(key) : key, renderState.attrs[key]);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/scrape-motion-values.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/utils/scrape-motion-values.mjs
 function scrapeMotionValuesFromProps(props, prevProps, visualElement) {
 	const newValues = scrapeMotionValuesFromProps$1(props, prevProps, visualElement);
 	for (const key in props) if (isMotionValue(props[key]) || isMotionValue(prevProps[key])) {
@@ -50859,7 +50865,7 @@ function scrapeMotionValuesFromProps(props, prevProps, visualElement) {
 	return newValues;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/SVGVisualElement.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/svg/SVGVisualElement.mjs
 var SVGVisualElement = class extends DOMVisualElement {
 	constructor() {
 		super(...arguments);
@@ -50893,7 +50899,7 @@ var SVGVisualElement = class extends DOMVisualElement {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/get-variant-context.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/get-variant-context.mjs
 var numVariantProps = variantProps.length;
 /**
 * Get variant context from a visual element's parent chain.
@@ -50915,7 +50921,7 @@ function getVariantContext(visualElement) {
 	return context;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/shallow-compare.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/shallow-compare.mjs
 function shallowCompare(next, prev) {
 	if (!Array.isArray(prev)) return false;
 	const prevLength = prev.length;
@@ -50924,7 +50930,7 @@ function shallowCompare(next, prev) {
 	return true;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/animation-state.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/render/utils/animation-state.mjs
 var reversePriorityOrder = [...variantPriorityOrder].reverse();
 var numAnimationTypes = variantPriorityOrder.length;
 function createAnimateFunction(visualElement) {
@@ -51228,7 +51234,7 @@ function createState() {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/copy.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/copy.mjs
 /**
 * Reset an axis to the provided origin box.
 *
@@ -51259,7 +51265,7 @@ function copyAxisDeltaInto(delta, originDelta) {
 	delta.origin = originDelta.origin;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/delta-calc.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/delta-calc.mjs
 var SCALE_MIN = .9999;
 var SCALE_MAX = 1.0001;
 var TRANSLATE_MIN = -.01;
@@ -51300,7 +51306,7 @@ function calcRelativePosition(target, layout, parent, anchor) {
 	calcRelativeAxisPosition(target.y, layout.y, parent.y, anchor?.y);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/delta-remove.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/delta-remove.mjs
 /**
 * Remove a delta from a point. This is essentially the steps of applyPointDelta in reverse
 */
@@ -51353,7 +51359,7 @@ function removeBoxTransforms(box, transforms, originBox, sourceBox) {
 	removeAxisTransforms(box.y, transforms, yKeys, originBox ? originBox.y : void 0, sourceBox ? sourceBox.y : void 0);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/utils.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/geometry/utils.mjs
 function isAxisDeltaZero(delta) {
 	return delta.translate === 0 && delta.scale === 1;
 }
@@ -51379,12 +51385,12 @@ function axisDeltaEquals(a, b) {
 	return a.translate === b.translate && a.scale === b.scale && a.originPoint === b.originPoint;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/each-axis.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/each-axis.mjs
 function eachAxis(callback) {
 	return [callback("x"), callback("y")];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/styles/transform.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/styles/transform.mjs
 function buildProjectionTransform(delta, treeScale, latestTransform) {
 	let transform = "";
 	/**
@@ -51421,7 +51427,7 @@ function buildProjectionTransform(delta, treeScale, latestTransform) {
 	return transform || "none";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/animation/mix-values.mjs
 var borderLabels = [
 	"borderTopLeftRadius",
 	"borderTopRightRadius",
@@ -51469,23 +51475,23 @@ function compress(min, max, easing) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/animate/single-value.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/animation/animate/single-value.mjs
 function animateSingleValue(value, keyframes, options) {
 	const motionValue$1 = isMotionValue(value) ? value : motionValue(value);
 	motionValue$1.start(animateMotionValue("", motionValue$1, keyframes, options));
 	return motionValue$1.animation;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/events/add-dom-event.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/events/add-dom-event.mjs
 function addDomEvent(target, eventName, handler, options = { passive: true }) {
 	target.addEventListener(eventName, handler, options);
 	return () => target.removeEventListener(eventName, handler);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/compare-by-depth.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/compare-by-depth.mjs
 var compareByDepth = (a, b) => a.depth - b.depth;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/flat-tree.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/utils/flat-tree.mjs
 var FlatTree = class {
 	constructor() {
 		this.children = [];
@@ -51506,7 +51512,7 @@ var FlatTree = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/delay.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/utils/delay.mjs
 /**
 * Timeout defined in ms
 */
@@ -51523,7 +51529,7 @@ function delay(callback, timeout) {
 	return () => cancelFrame(checkElapsed);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/value/utils/resolve-motion-value.mjs
 /**
 * If the provided value is a MotionValue, this returns the actual value, otherwise just the value itself
 */
@@ -51531,7 +51537,7 @@ function resolveMotionValue(value) {
 	return isMotionValue(value) ? value.get() : value;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/shared/stack.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/shared/stack.mjs
 var NodeStack = class {
 	constructor() {
 		this.members = [];
@@ -51604,7 +51610,7 @@ var NodeStack = class {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/node/state.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/node/state.mjs
 /**
 * This should only ever be modified on the client otherwise it'll
 * persist through server requests. If we need instanced states we
@@ -51623,7 +51629,7 @@ var globalProjectionState = {
 	hasEverUpdated: false
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/node/create-projection-node.mjs
 var metrics = {
 	nodes: 0,
 	calculatedTargetDeltas: 0,
@@ -52908,7 +52914,7 @@ function checkNodeWasScrollRoot(node) {
 	return node !== node.root && node.scroll?.wasRoot;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/node/DocumentProjectionNode.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/node/DocumentProjectionNode.mjs
 var DocumentProjectionNode = createProjectionNode$1({
 	attachResizeListener: (ref, notify) => addDomEvent(ref, "resize", notify),
 	measureScroll: () => ({
@@ -52918,7 +52924,7 @@ var DocumentProjectionNode = createProjectionNode$1({
 	checkIsScrollRoot: () => true
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/node/HTMLProjectionNode.mjs
+//#region ../../node_modules/.pnpm/motion-dom@12.38.0/node_modules/motion-dom/dist/es/projection/node/HTMLProjectionNode.mjs
 var rootProjectionNode = { current: void 0 };
 var HTMLProjectionNode = createProjectionNode$1({
 	measureScroll: (instance) => ({
@@ -52940,7 +52946,7 @@ var HTMLProjectionNode = createProjectionNode$1({
 	checkIsScrollRoot: (instance) => Boolean(window.getComputedStyle(instance).position === "fixed")
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/MotionConfigContext.mjs
 /**
 * @public
 */
@@ -52950,7 +52956,7 @@ var MotionConfigContext = (0, import_react.createContext)({
 	reducedMotion: "never"
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/components/AnimatePresence/use-presence.mjs
 /**
 * When a component is the child of `AnimatePresence`, it can use `usePresence`
 * to access information about whether it's still present in the React tree.
@@ -52990,10 +52996,10 @@ function usePresence(subscribe = true) {
 	return !isPresent && onExitComplete ? [false, safeToRemove] : [true];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/LazyContext.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/LazyContext.mjs
 var LazyContext = (0, import_react.createContext)({ strict: false });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/definitions.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/definitions.mjs
 var featureProps = {
 	animation: [
 		"animate",
@@ -53052,7 +53058,7 @@ function getInitializedFeatureDefinitions() {
 	return getFeatureDefinitions();
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/load-features.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/load-features.mjs
 function loadFeatures(features) {
 	const featureDefinitions = getInitializedFeatureDefinitions();
 	for (const key in features) featureDefinitions[key] = {
@@ -53062,7 +53068,7 @@ function loadFeatures(features) {
 	setFeatureDefinitions(featureDefinitions);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/valid-prop.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/valid-prop.mjs
 /**
 * A list of all valid MotionProps.
 *
@@ -53122,7 +53128,7 @@ var init_is_prop_valid_framer_motion = __esmMin((() => {
 	throw new Error(`Could not resolve "@emotion/is-prop-valid" imported by "framer-motion". Is it installed?`);
 }));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/dom/utils/filter-props.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/dom/utils/filter-props.mjs
 var shouldForward = (key) => !isValidMotionProp(key);
 function loadExternalIsValidProp(isValidProp) {
 	if (typeof isValidProp !== "function") return;
@@ -53161,10 +53167,10 @@ function filterProps(props, isDom, forwardMotionProps) {
 	return filteredProps;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/MotionContext/index.mjs
 var MotionContext = /* @__PURE__ */ (0, import_react.createContext)({});
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/MotionContext/utils.mjs
 function getCurrentTreeVariants(props, context) {
 	if (isControllingVariants(props)) {
 		const { initial, animate } = props;
@@ -53176,7 +53182,7 @@ function getCurrentTreeVariants(props, context) {
 	return props.inherit !== false ? context : {};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/MotionContext/create.mjs
 function useCreateMotionContext(props) {
 	const { initial, animate } = getCurrentTreeVariants(props, (0, import_react.useContext)(MotionContext));
 	return (0, import_react.useMemo)(() => ({
@@ -53188,7 +53194,7 @@ function variantLabelsAsDependency(prop) {
 	return Array.isArray(prop) ? prop.join(" ") : prop;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/html/utils/create-render-state.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/html/utils/create-render-state.mjs
 var createHtmlRenderState = () => ({
 	style: {},
 	transform: {},
@@ -53196,7 +53202,7 @@ var createHtmlRenderState = () => ({
 	vars: {}
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/html/use-props.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/html/use-props.mjs
 function copyRawValuesOnly(target, source, props) {
 	for (const key in source) if (!isMotionValue(source[key]) && !isForcedMotionValue(key, props)) target[key] = source[key];
 }
@@ -53230,13 +53236,13 @@ function useHTMLProps(props, visualState) {
 	return htmlProps;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/svg/utils/create-render-state.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/svg/utils/create-render-state.mjs
 var createSvgRenderState = () => ({
 	...createHtmlRenderState(),
 	attrs: {}
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/svg/use-props.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/svg/use-props.mjs
 function useSVGProps(props, visualState, _isStatic, Component) {
 	const visualProps = (0, import_react.useMemo)(() => {
 		const state = createSvgRenderState();
@@ -53257,7 +53263,7 @@ function useSVGProps(props, visualState, _isStatic, Component) {
 	return visualProps;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/svg/lowercase-elements.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/svg/lowercase-elements.mjs
 /**
 * We keep these listed separately as we use the lowercase tag names as part
 * of the runtime bundle to detect SVG components
@@ -53290,14 +53296,14 @@ var lowercaseSVGElements = [
 	"view"
 ];
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/dom/utils/is-svg-component.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/dom/utils/is-svg-component.mjs
 function isSVGComponent(Component) {
 	if (typeof Component !== "string" || Component.includes("-")) return false;
 	else if (lowercaseSVGElements.indexOf(Component) > -1 || /[A-Z]/u.test(Component)) return true;
 	return false;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/dom/use-render.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/dom/use-render.mjs
 function useRender(Component, props, ref, { latestValues }, isStatic, forwardMotionProps = false, isSVG) {
 	const visualProps = (isSVG ?? isSVGComponent(Component) ? useSVGProps : useHTMLProps)(props, latestValues, isStatic, Component);
 	const filteredProps = filterProps(props, typeof Component === "string", forwardMotionProps);
@@ -53319,7 +53325,7 @@ function useRender(Component, props, ref, { latestValues }, isStatic, forwardMot
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/use-visual-state.mjs
 function makeState({ scrapeMotionValuesFromProps, createRenderState }, props, context, presenceContext) {
 	return {
 		latestValues: makeLatestValues(props, context, presenceContext, scrapeMotionValuesFromProps),
@@ -53371,22 +53377,22 @@ var makeUseVisualState = (config) => (props, isStatic) => {
 	return isStatic ? make() : useConstant(make);
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/html/use-html-visual-state.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/html/use-html-visual-state.mjs
 var useHTMLVisualState = /*@__PURE__*/ makeUseVisualState({
 	scrapeMotionValuesFromProps: scrapeMotionValuesFromProps$1,
 	createRenderState: createHtmlRenderState
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/svg/use-svg-visual-state.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/svg/use-svg-visual-state.mjs
 var useSVGVisualState = /*@__PURE__*/ makeUseVisualState({
 	scrapeMotionValuesFromProps,
 	createRenderState: createSvgRenderState
 });
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/symbol.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/symbol.mjs
 var motionComponentSymbol = Symbol.for("motionComponentSymbol");
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/use-motion-ref.mjs
 /**
 * Creates a ref function that, when called, hydrates the provided
 * external ref and VisualElement.
@@ -53420,18 +53426,18 @@ function useMotionRef(visualState, visualElement, externalRef) {
 	}, [visualElement]);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/context/SwitchLayoutGroupContext.mjs
 /**
 * Internal, exported only for usage in Framer
 */
 var SwitchLayoutGroupContext = (0, import_react.createContext)({});
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/is-ref-object.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/is-ref-object.mjs
 function isRefObject(ref) {
 	return ref && typeof ref === "object" && Object.prototype.hasOwnProperty.call(ref, "current");
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/utils/use-visual-element.mjs
 function useVisualElement(Component, visualState, props, createVisualElement, ProjectionNodeConstructor, isSVG) {
 	const { visualElement: parent } = (0, import_react.useContext)(MotionContext);
 	const lazyContext = (0, import_react.useContext)(LazyContext);
@@ -53557,7 +53563,7 @@ function getClosestProjectingNode(visualElement) {
 	return visualElement.options.allowProjection !== false ? visualElement.projection : getClosestProjectingNode(visualElement.parent);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/index.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/index.mjs
 /**
 * Create a `motion` component.
 *
@@ -53639,7 +53645,7 @@ function getProjectionFunctionality(props) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/components/create-proxy.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/components/create-proxy.mjs
 function createMotionProxy(preloadedFeatures, createVisualElement) {
 	if (typeof Proxy === "undefined") return createMotionComponent;
 	/**
@@ -53672,12 +53678,12 @@ get: (_target, key) => {
 	} });
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/dom/create-visual-element.mjs
 var createDomVisualElement = (Component, options) => {
 	return options.isSVG ?? isSVGComponent(Component) ? new SVGVisualElement(options) : new HTMLVisualElement(options, { allowProjection: Component !== import_react.Fragment });
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/animation/index.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/animation/index.mjs
 var AnimationFeature = class extends Feature {
 	/**
 	* We dynamically generate the AnimationState manager as it contains a reference
@@ -53709,7 +53715,7 @@ var AnimationFeature = class extends Feature {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/animation/exit.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/animation/exit.mjs
 var id = 0;
 var ExitAnimationFeature = class extends Feature {
 	constructor() {
@@ -53757,13 +53763,13 @@ var ExitAnimationFeature = class extends Feature {
 	unmount() {}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/animations.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/animations.mjs
 var animations = {
 	animation: { Feature: AnimationFeature },
 	exit: { Feature: ExitAnimationFeature }
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/events/event-info.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/events/event-info.mjs
 function extractEventInfo(event) {
 	return { point: {
 		x: event.pageX,
@@ -53772,17 +53778,17 @@ function extractEventInfo(event) {
 }
 var addPointerInfo = (handler) => (event) => isPrimaryPointer(event) && handler(event, extractEventInfo(event));
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/events/add-pointer-event.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/events/add-pointer-event.mjs
 function addPointerEvent(target, eventName, handler, options) {
 	return addDomEvent(target, eventName, addPointerInfo(handler), options);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/get-context-window.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/get-context-window.mjs
 var getContextWindow = ({ current }) => {
 	return current ? current.ownerDocument.defaultView : null;
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/distance.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/distance.mjs
 var distance = (a, b) => Math.abs(a - b);
 function distance2D(a, b) {
 	const xDelta = distance(a.x, b.x);
@@ -53790,7 +53796,7 @@ function distance2D(a, b) {
 	return Math.sqrt(xDelta ** 2 + yDelta ** 2);
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/pan/PanSession.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/pan/PanSession.mjs
 var overflowStyles = /*#__PURE__*/ new Set(["auto", "scroll"]);
 /**
 * @internal
@@ -54025,7 +54031,7 @@ function getVelocity(history, timeDelta) {
 	return currentVelocity;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/drag/utils/constraints.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/drag/utils/constraints.mjs
 /**
 * Apply constraints to a point. These constraints are both physical along an
 * axis, and an elastic factor that determines how much to constrain the point
@@ -54121,7 +54127,7 @@ function resolvePointElastic(dragElastic, label) {
 	return typeof dragElastic === "number" ? dragElastic : dragElastic[label] || 0;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/drag/VisualElementDragControls.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/drag/VisualElementDragControls.mjs
 var elementDragControls = /* @__PURE__ */ new WeakMap();
 var VisualElementDragControls = class {
 	constructor(visualElement) {
@@ -54596,7 +54602,7 @@ function getCurrentDirection(offset, lockThreshold = 10) {
 	return direction;
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/drag/index.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/drag/index.mjs
 var DragGesture = class extends Feature {
 	constructor(node) {
 		super(node);
@@ -54634,7 +54640,7 @@ var DragGesture = class extends Feature {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/pan/index.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/pan/index.mjs
 var asyncHandler = (handler) => (event, info) => {
 	if (handler) frame.update(() => handler(event, info), false, true);
 };
@@ -54673,7 +54679,7 @@ var PanGesture = class extends Feature {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/layout/MeasureLayout.mjs
 /**
 * Track whether we've taken any snapshots yet. If not,
 * we can safely skip notification of didUpdate.
@@ -54782,7 +54788,7 @@ function MeasureLayout(props) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/drag.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/drag.mjs
 var drag = {
 	pan: { Feature: PanGesture },
 	drag: {
@@ -54792,7 +54798,7 @@ var drag = {
 	}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/hover.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/hover.mjs
 function handleHoverEvent(node, event, lifecycle) {
 	const { props } = node;
 	if (node.animationState && props.whileHover) node.animationState.setActive("whileHover", lifecycle === "Start");
@@ -54811,7 +54817,7 @@ var HoverGesture = class extends Feature {
 	unmount() {}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/focus.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/focus.mjs
 var FocusGesture = class extends Feature {
 	constructor() {
 		super(...arguments);
@@ -54845,7 +54851,7 @@ var FocusGesture = class extends Feature {
 	unmount() {}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/press.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/gestures/press.mjs
 function handlePressEvent(node, event, lifecycle) {
 	const { props } = node;
 	if (node.current instanceof HTMLButtonElement && node.current.disabled) return;
@@ -54869,7 +54875,7 @@ var PressGesture = class extends Feature {
 	unmount() {}
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/viewport/observers.mjs
 /**
 * Map an IntersectionHandler callback to an element. We only ever make one handler for one
 * element, so even though these handlers might all be triggered by different
@@ -54917,7 +54923,7 @@ function observeIntersection(element, options, callback) {
 	};
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/viewport/index.mjs
 var thresholdNames = {
 	some: 0,
 	all: 1
@@ -54983,7 +54989,7 @@ function hasViewportOptionChanged({ viewport = {} }, { viewport: prevViewport = 
 	return (name) => viewport[name] !== prevViewport[name];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/gestures.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/gestures.mjs
 var gestureAnimations = {
 	inView: { Feature: InViewFeature },
 	tap: { Feature: PressGesture },
@@ -54991,13 +54997,13 @@ var gestureAnimations = {
 	hover: { Feature: HoverGesture }
 };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/layout.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/motion/features/layout.mjs
 var layout = { layout: {
 	ProjectionNode: HTMLProjectionNode,
 	MeasureLayout
 } };
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs
 var motion = /*@__PURE__*/ createMotionProxy({
 	...animations,
 	...gestureAnimations,
@@ -55005,7 +55011,7 @@ var motion = /*@__PURE__*/ createMotionProxy({
 	...layout
 }, createDomVisualElement);
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs
+//#region ../../node_modules/.pnpm/framer-motion@12.38.0_react-dom@19.1.5_react@19.1.5__react@19.1.5/node_modules/framer-motion/dist/es/utils/reduced-motion/use-reduced-motion.mjs
 /**
 * A hook that returns `true` if we should be using reduced motion based on the current device's Reduced Motion setting.
 *
@@ -55452,6 +55458,131 @@ function HomePage() {
 	});
 }
 //#endregion
+//#region src/components/PilotBab59.tsx
+var contoh = [
+	{
+		subtest: Subtest.twk,
+		materi: "TWK · Pilar negara",
+		ringkas: "Otonomi memberi daerah ruang mengurus kebutuhan setempat, tetapi bukan kedaulatan terpisah. Uji usulan kebijakan dari dua sisi: tujuan bagi warga dan batas kewenangan daerah.",
+		soal: "Sebuah kota ingin menjual produk UMKM ke luar negeri. Usulan mana yang mendukung tujuan itu tanpa mengambil alih urusan politik luar negeri?",
+		opsi: [
+			"Membuka kedutaan kota di negara tujuan.",
+			"Menetapkan tarif bea masuk nasional.",
+			"Mengadakan pelatihan ekspor bersama instansi yang berwenang.",
+			"Membuat mata uang khusus perdagangan luar negeri.",
+			"Menetapkan sendiri ketentuan visa pembeli asing."
+		],
+		bobot: [
+			0,
+			0,
+			5,
+			0,
+			0
+		],
+		alasan: "Pelatihan memperkuat kemampuan pelaku usaha lokal. Empat opsi lain mengandaikan kota dapat menjalankan kewenangan tingkat nasional."
+	},
+	{
+		subtest: Subtest.tiu,
+		materi: "TIU · Penalaran logis",
+		ringkas: "Untuk menguji simpulan, cari apakah premis menjaminnya dalam semua keadaan. Dari ‘semua A adalah B’ tidak otomatis berlaku ‘semua B adalah A’.",
+		soal: "Semua arsip digital memiliki kode. Sebagian berkas audit adalah arsip digital. Simpulan mana yang pasti benar?",
+		opsi: [
+			"Semua berkas audit memiliki kode.",
+			"Sebagian berkas audit memiliki kode.",
+			"Setiap berkas berkode adalah arsip digital.",
+			"Tidak ada arsip digital di luar berkas audit.",
+			"Sebagian berkas audit pasti tidak memiliki kode."
+		],
+		bobot: [
+			0,
+			5,
+			0,
+			0,
+			0
+		],
+		alasan: "Ambil satu berkas audit yang disebut sebagai arsip digital oleh premis kedua. Premis pertama menjamin berkas itu berkode, tetapi tidak menyatakan apa pun tentang kode berkas audit lainnya."
+	},
+	{
+		subtest: Subtest.tkp,
+		materi: "TKP · Menjaga ruang kerja inklusif",
+		ringkas: "Bedakan kritik terhadap perilaku dari serangan terhadap identitas. Respons yang baik menghentikan perlakuan diskriminatif, melindungi pihak terdampak, dan menggunakan prosedur yang sesuai.",
+		soal: "Di forum kerja, seorang rekan mengusulkan agar warga dari kelompok tertentu tidak dilayani. Apa respons Anda?",
+		opsi: [
+			"Diam agar rapat cepat selesai.",
+			"Mengalihkan topik tanpa menanggapi usulan.",
+			"Mengingatkan rekan secara pribadi setelah rapat.",
+			"Menolak usulan di forum dan menegaskan standar layanan yang sama.",
+			"Menolak usulan, menegaskan standar layanan, dan menindaklanjuti melalui penanggung jawab agar akses warga tetap terjaga."
+		],
+		bobot: [
+			1,
+			2,
+			3,
+			4,
+			5
+		],
+		alasan: "Menolak di forum mencegah usulan dianggap disepakati. Tindak lanjut menambah perlindungan nyata bagi warga. Teguran pribadi tetap konstruktif, tetapi membiarkan forum tanpa koreksi saat keputusan dibahas."
+	}
+];
+function PilotBab59() {
+	const [answers, setAnswers] = (0, import_react.useState)({});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+		className: "mb-8 rounded-lg border bg-card p-5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", {
+				className: "cursor-pointer font-semibold",
+				children: "Uji coba Bab 59 · 3 latihan dengan pembahasan"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "my-4 text-sm text-muted-foreground",
+				children: "Contoh orisinal berdasarkan tema soal 1, 31, dan 66 dari Bab 59 arsip XCOM/Sebelahkampus. Skor latihan ini tidak masuk riwayat tryout."
+			}),
+			contoh.map((item, i) => {
+				const selected = answers[i];
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "my-6",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "font-bold",
+							children: item.materi
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mb-3",
+							children: item.ringkas
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuestionCard, {
+							number: i + 1,
+							total: contoh.length,
+							subtest: item.subtest,
+							text: item.soal,
+							options: item.opsi.map((text, j) => ({
+								key: OPTION_KEYS[j],
+								text,
+								weight: BigInt(item.bobot[j])
+							})),
+							selected,
+							reveal: selected !== void 0,
+							correctOption: OPTION_KEYS[item.bobot.indexOf(5)],
+							points: selected === void 0 ? void 0 : BigInt(item.bobot[OPTION_KEYS.indexOf(selected)]),
+							explanation: item.alasan,
+							onSelect: (key) => setAnswers((prev) => ({
+								...prev,
+								[i]: key
+							})),
+							ocid: `bab59.${item.subtest}`
+						})
+					]
+				}, item.subtest);
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				variant: "outline",
+				onClick: () => setAnswers({}),
+				children: "Ulangi latihan Bab 59"
+			})
+		]
+	});
+}
+//#endregion
 //#region src/pages/LatihanPage.tsx
 function LatihanPage() {
 	const [subtest, setSubtest] = (0, import_react.useState)(Subtest.twk);
@@ -55476,6 +55607,7 @@ function LatihanPage() {
 					})
 				]
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PilotBab59, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				role: "tablist",
 				"aria-label": "Pilih subtes",
@@ -56098,7 +56230,7 @@ function LembarCard({ lembar, index }) {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-collection@1.1.7_@types+react-dom@19.1.11_@types+react@19.1.17__@types+_60f944c86d7d4a96d0f33ac85e20f38f/node_modules/@radix-ui/react-collection/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-collection@1.1.7_@types+react-dom@19.1.11_@types+react@19.1.17__@types+_60f944c86d7d4a96d0f33ac85e20f38f/node_modules/@radix-ui/react-collection/dist/index.mjs
 function createCollection(name) {
 	const PROVIDER_NAME = name + "CollectionProvider";
 	const [createCollectionContext, createCollectionScope] = createContextScope(PROVIDER_NAME);
@@ -56171,14 +56303,14 @@ function createCollection(name) {
 	];
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-direction@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-direction/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-direction@1.1.1_@types+react@19.1.17_react@19.1.5/node_modules/@radix-ui/react-direction/dist/index.mjs
 var DirectionContext = import_react.createContext(void 0);
 function useDirection(localDir) {
 	const globalDir = import_react.useContext(DirectionContext);
 	return localDir || globalDir || "ltr";
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-roving-focus@1.1.11_@types+react-dom@19.1.11_@types+react@19.1.17__@typ_36cadf73f63477a2272afac63e9bee96/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-roving-focus@1.1.11_@types+react-dom@19.1.11_@types+react@19.1.17__@typ_36cadf73f63477a2272afac63e9bee96/node_modules/@radix-ui/react-roving-focus/dist/index.mjs
 var ENTRY_FOCUS = "rovingFocusGroup.onEntryFocus";
 var EVENT_OPTIONS = {
 	bubbles: false,
@@ -56362,7 +56494,7 @@ function wrapArray(array, startIndex) {
 var Root = RovingFocusGroup;
 var Item = RovingFocusGroupItem;
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-tabs@1.1.13_@types+react-dom@19.1.11_@types+react@19.1.17__@types+react_f21cc4b4766ef55b6ce735b87630a35d/node_modules/@radix-ui/react-tabs/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-tabs@1.1.13_@types+react-dom@19.1.11_@types+react@19.1.17__@types+react_f21cc4b4766ef55b6ce735b87630a35d/node_modules/@radix-ui/react-tabs/dist/index.mjs
 var TABS_NAME = "Tabs";
 var [createTabsContext, createTabsScope] = createContextScope(TABS_NAME, [createRovingFocusGroupScope]);
 var useRovingFocusGroupScope = createRovingFocusGroupScope();
@@ -57276,7 +57408,7 @@ function TopicPage() {
 	});
 }
 //#endregion
-//#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/@radix-ui+react-alert-dialog@1.1.15_@types+react-dom@19.1.11_@types+react@19.1.17__@typ_3c56a406df72e8770bda4f7e201f7394/node_modules/@radix-ui/react-alert-dialog/dist/index.mjs
+//#region ../../node_modules/.pnpm/@radix-ui+react-alert-dialog@1.1.15_@types+react-dom@19.1.11_@types+react@19.1.17__@typ_3c56a406df72e8770bda4f7e201f7394/node_modules/@radix-ui/react-alert-dialog/dist/index.mjs
 var ROOT_NAME = "AlertDialog";
 var [createAlertDialogContext, createAlertDialogScope] = createContextScope(ROOT_NAME, [createDialogScope]);
 var useDialogScope = createDialogScope();

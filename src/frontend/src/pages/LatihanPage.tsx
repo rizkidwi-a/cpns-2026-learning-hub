@@ -1,4 +1,5 @@
 import { type OptionKey, Subtest } from "@/backend";
+import { PilotBab59 } from "@/components/PilotBab59";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -36,6 +37,8 @@ export default function LatihanPage() {
           jawaban beserta pembahasannya.
         </p>
       </header>
+
+      <PilotBab59 />
 
       <div
         role="tablist"
