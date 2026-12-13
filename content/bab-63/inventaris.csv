@@ -1,0 +1,111 @@
+id,nomor_sumber,halaman_soal,halaman_kunci,subtes,topik,kunci_sumber,status_penulisan,status_verifikasi,topik_id
+b63-001,1,153,187,TWK,Nasionalisme - Kebinekaan,E,belum,belum-ditelaah,twk.persatuan-dalam-kebinekaan
+b63-002,2,153,187,TWK,Anti-Radikalisme,C,belum,belum-ditelaah,twk.menilai-tindakan-tanpa-stigma
+b63-003,3,154,187,TWK,Bahasa Indonesia - Penalaran,B,belum,belum-ditelaah,twk.kalimat-efektif
+b63-004,4,154,187,TWK,Pilar Negara - Sila Kelima,B,belum,belum-ditelaah,twk.keadilan-sosial
+b63-005,5,154,187,TWK,Nasionalisme - Sejarah Konstitusional,E,belum,belum-ditelaah,twk.pengesahan-uud-1945
+b63-006,6,155,187,TWK,Integritas - Pengendalian Gratifikasi,E,belum,belum-ditelaah,twk.pengendalian-gratifikasi
+b63-007,7,155,187,TWK,Pilar Negara - NKRI,E,belum,perlu-revisi,twk.otonomi-dan-kewenangan-daerah
+b63-008,8,155,187,TWK,HOTS - Integritas,D,belum,belum-ditelaah,twk.konflik-kepentingan
+b63-009,9,156,187,TWK,Bela Negara - Era Digital,A,belum,belum-ditelaah,twk.ketahanan-informasi
+b63-010,10,156,187,TWK,Pilar Negara - Konstitusi,B,belum,belum-ditelaah,twk.pemberhentian-presiden
+b63-011,11,156,187,TWK,Nasionalisme - Kebinekaan,E,belum,belum-ditelaah,twk.persatuan-dalam-kebinekaan
+b63-012,12,157,187,TWK,Anti-Radikalisme,C,belum,belum-ditelaah,twk.menilai-tindakan-tanpa-stigma
+b63-013,13,157,187,TWK,Bahasa Indonesia - Penalaran,D,belum,belum-ditelaah,twk.kalimat-efektif
+b63-014,14,157,187,TWK,Pilar Negara - Sila Kelima,B,belum,belum-ditelaah,twk.keadilan-sosial
+b63-015,15,158,187,TWK,Nasionalisme - Sejarah Konstitusional,A,belum,belum-ditelaah,twk.pengesahan-uud-1945
+b63-016,16,158,187,TWK,Integritas - Pengendalian Gratifikasi,A,belum,belum-ditelaah,twk.pengendalian-gratifikasi
+b63-017,17,158,187,TWK,Pilar Negara - NKRI,D,belum,perlu-revisi,twk.otonomi-dan-kewenangan-daerah
+b63-018,18,159,187,TWK,HOTS - Integritas,E,belum,belum-ditelaah,twk.konflik-kepentingan
+b63-019,19,159,187,TWK,Bela Negara - Era Digital,C,belum,belum-ditelaah,twk.ketahanan-informasi
+b63-020,20,159,188,TWK,Pilar Negara - Konstitusi,A,belum,belum-ditelaah,twk.pemberhentian-presiden
+b63-021,21,160,188,TWK,Nasionalisme - Kebinekaan,D,belum,belum-ditelaah,twk.persatuan-dalam-kebinekaan
+b63-022,22,160,188,TWK,Anti-Radikalisme,E,belum,belum-ditelaah,twk.menilai-tindakan-tanpa-stigma
+b63-023,23,160,188,TWK,Bahasa Indonesia - Penalaran,E,belum,belum-ditelaah,twk.kalimat-efektif
+b63-024,24,161,188,TWK,Pilar Negara - Sila Kelima,C,belum,belum-ditelaah,twk.keadilan-sosial
+b63-025,25,161,188,TWK,Nasionalisme - Sejarah Konstitusional,C,belum,belum-ditelaah,twk.pengesahan-uud-1945
+b63-026,26,161,188,TWK,Integritas - Pengendalian Gratifikasi,C,belum,belum-ditelaah,twk.pengendalian-gratifikasi
+b63-027,27,162,188,TWK,Pilar Negara - NKRI,E,belum,perlu-revisi,twk.otonomi-dan-kewenangan-daerah
+b63-028,28,162,188,TWK,HOTS - Integritas,E,belum,belum-ditelaah,twk.konflik-kepentingan
+b63-029,29,162,188,TWK,Bela Negara - Era Digital,A,belum,belum-ditelaah,twk.ketahanan-informasi
+b63-030,30,163,188,TWK,Pilar Negara - Konstitusi,B,belum,belum-ditelaah,twk.pemberhentian-presiden
+b63-031,31,163,188,TIU,Penalaran Logis,A,belum,perlu-revisi,tiu.penalaran-logis
+b63-032,32,163,188,TIU,Penalaran Analitis,B,belum,belum-ditelaah,tiu.penalaran-analitis
+b63-033,33,164,188,TIU,Deret Bilangan,C,belum,belum-ditelaah,tiu.deret-bilangan
+b63-034,34,164,188,TIU,Perbandingan Kuantitatif,B,belum,belum-ditelaah,tiu.perbandingan-kuantitatif
+b63-035,35,164,188,TIU,Berhitung & Aritmetika Sosial,C,belum,belum-ditelaah,tiu.aritmetika-sosial
+b63-036,36,164,188,TIU,Kecepatan & Jarak,A,belum,belum-ditelaah,tiu.kecepatan-dan-jarak
+b63-037,37,165,188,TIU,Analogi Verbal,E,belum,perlu-revisi,tiu.analogi-verbal
+b63-038,38,165,188,TIU,Penalaran Logis,A,belum,perlu-revisi,tiu.penalaran-logis
+b63-039,39,165,188,TIU,Penalaran Analitis,B,belum,belum-ditelaah,tiu.penalaran-analitis
+b63-040,40,165,188,TIU,Deret Bilangan,E,belum,perlu-revisi,tiu.deret-bilangan
+b63-041,41,166,188,TIU,Perbandingan Kuantitatif,B,belum,belum-ditelaah,tiu.perbandingan-kuantitatif
+b63-042,42,166,188,TIU,Berhitung & Aritmetika Sosial,B,belum,belum-ditelaah,tiu.aritmetika-sosial
+b63-043,43,166,188,TIU,Kecepatan & Jarak,A,belum,belum-ditelaah,tiu.kecepatan-dan-jarak
+b63-044,44,166,188,TIU,Analogi Verbal,D,belum,perlu-revisi,tiu.analogi-verbal
+b63-045,45,167,188,TIU,Penalaran Logis,A,belum,perlu-revisi,tiu.penalaran-logis
+b63-046,46,167,188,TIU,Penalaran Analitis,B,belum,belum-ditelaah,tiu.penalaran-analitis
+b63-047,47,167,188,TIU,Deret Bilangan,E,belum,belum-ditelaah,tiu.deret-bilangan
+b63-048,48,167,188,TIU,Perbandingan Kuantitatif,B,belum,belum-ditelaah,tiu.perbandingan-kuantitatif
+b63-049,49,168,189,TIU,Berhitung & Aritmetika Sosial,B,belum,belum-ditelaah,tiu.aritmetika-sosial
+b63-050,50,168,189,TIU,Kecepatan & Jarak,C,belum,belum-ditelaah,tiu.kecepatan-dan-jarak
+b63-051,51,168,189,TIU,Analogi Verbal,E,belum,perlu-revisi,tiu.analogi-verbal
+b63-052,52,168,189,TIU,Penalaran Logis,A,belum,perlu-revisi,tiu.penalaran-logis
+b63-053,53,169,189,TIU,Penalaran Analitis,D,belum,belum-ditelaah,tiu.penalaran-analitis
+b63-054,54,169,189,TIU,Deret Bilangan,B,belum,belum-ditelaah,tiu.deret-bilangan
+b63-055,55,169,189,TIU,Perbandingan Kuantitatif,B,belum,belum-ditelaah,tiu.perbandingan-kuantitatif
+b63-056,56,169,189,TIU,Berhitung & Aritmetika Sosial,D,belum,belum-ditelaah,tiu.aritmetika-sosial
+b63-057,57,170,189,TIU,Kecepatan & Jarak,E,belum,belum-ditelaah,tiu.kecepatan-dan-jarak
+b63-058,58,170,189,TIU,Analogi Verbal,B,belum,perlu-revisi,tiu.analogi-verbal
+b63-059,59,170,189,TIU,Penalaran Logis,A,belum,perlu-revisi,tiu.penalaran-logis
+b63-060,60,170,189,TIU,Penalaran Analitis,D,belum,belum-ditelaah,tiu.penalaran-analitis
+b63-061,61,171,189,TIU,Deret Bilangan,C,belum,belum-ditelaah,tiu.deret-bilangan
+b63-062,62,171,189,TIU,Perbandingan Kuantitatif,B,belum,belum-ditelaah,tiu.perbandingan-kuantitatif
+b63-063,63,171,189,TIU,Berhitung & Aritmetika Sosial,C,belum,belum-ditelaah,tiu.aritmetika-sosial
+b63-064,64,171,189,TIU,Kecepatan & Jarak,E,belum,belum-ditelaah,tiu.kecepatan-dan-jarak
+b63-065,65,172,189,TIU,Analogi Verbal,D,belum,perlu-revisi,tiu.analogi-verbal
+b63-066,66,172,189,TKP,Teknologi Informasi & Komunikasi,E,belum,belum-ditelaah,tkp.pemanfaatan-tik
+b63-067,67,172,189,TKP,Profesionalisme,E,belum,belum-ditelaah,tkp.tanggung-jawab-kerja
+b63-068,68,173,189,TKP,Anti-Radikalisme,E,belum,belum-ditelaah,tkp.sikap-inklusif
+b63-069,69,173,189,TKP,Pelayanan Publik,D,belum,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b63-070,70,173,189,TKP,Jejaring Kerja,D,belum,belum-ditelaah,tkp.koordinasi-lintas-unit
+b63-071,71,174,189,TKP,Sosial Budaya,D,belum,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b63-072,72,174,189,TKP,Teknologi Informasi & Komunikasi,E,belum,belum-ditelaah,tkp.pemanfaatan-tik
+b63-073,73,174,189,TKP,Profesionalisme,C,belum,belum-ditelaah,tkp.tanggung-jawab-kerja
+b63-074,74,175,189,TKP,Anti-Radikalisme,D,belum,belum-ditelaah,tkp.sikap-inklusif
+b63-075,75,175,189,TKP,Pelayanan Publik,C,belum,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b63-076,76,175,189,TKP,Jejaring Kerja,C,belum,belum-ditelaah,tkp.koordinasi-lintas-unit
+b63-077,77,176,189,TKP,Sosial Budaya,E,belum,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b63-078,78,176,189,TKP,Teknologi Informasi & Komunikasi,A,belum,belum-ditelaah,tkp.pemanfaatan-tik
+b63-079,79,176,190,TKP,Profesionalisme,A,belum,belum-ditelaah,tkp.tanggung-jawab-kerja
+b63-080,80,177,190,TKP,Anti-Radikalisme,D,belum,belum-ditelaah,tkp.sikap-inklusif
+b63-081,81,177,190,TKP,Pelayanan Publik,C,belum,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b63-082,82,177,190,TKP,Jejaring Kerja,C,belum,belum-ditelaah,tkp.koordinasi-lintas-unit
+b63-083,83,178,190,TKP,Sosial Budaya,B,belum,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b63-084,84,178,190,TKP,Teknologi Informasi & Komunikasi,C,belum,belum-ditelaah,tkp.pemanfaatan-tik
+b63-085,85,178,190,TKP,Profesionalisme,E,belum,belum-ditelaah,tkp.tanggung-jawab-kerja
+b63-086,86,179,190,TKP,Anti-Radikalisme,A,belum,belum-ditelaah,tkp.sikap-inklusif
+b63-087,87,179,190,TKP,Pelayanan Publik,C,belum,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b63-088,88,179,190,TKP,Jejaring Kerja,B,belum,belum-ditelaah,tkp.koordinasi-lintas-unit
+b63-089,89,180,190,TKP,Sosial Budaya,A,belum,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b63-090,90,180,190,TKP,Teknologi Informasi & Komunikasi,E,belum,belum-ditelaah,tkp.pemanfaatan-tik
+b63-091,91,180,190,TKP,Profesionalisme,E,belum,belum-ditelaah,tkp.tanggung-jawab-kerja
+b63-092,92,181,190,TKP,Anti-Radikalisme,A,belum,belum-ditelaah,tkp.sikap-inklusif
+b63-093,93,181,190,TKP,Pelayanan Publik,E,belum,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b63-094,94,181,190,TKP,Jejaring Kerja,A,belum,belum-ditelaah,tkp.koordinasi-lintas-unit
+b63-095,95,182,190,TKP,Sosial Budaya,C,belum,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b63-096,96,182,190,TKP,Teknologi Informasi & Komunikasi,C,belum,belum-ditelaah,tkp.pemanfaatan-tik
+b63-097,97,182,190,TKP,Profesionalisme,E,belum,belum-ditelaah,tkp.tanggung-jawab-kerja
+b63-098,98,183,190,TKP,Anti-Radikalisme,C,belum,belum-ditelaah,tkp.sikap-inklusif
+b63-099,99,183,190,TKP,Pelayanan Publik,D,belum,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b63-100,100,183,190,TKP,Jejaring Kerja,B,belum,belum-ditelaah,tkp.koordinasi-lintas-unit
+b63-101,101,184,190,TKP,Sosial Budaya,E,belum,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b63-102,102,184,190,TKP,Teknologi Informasi & Komunikasi,B,belum,belum-ditelaah,tkp.pemanfaatan-tik
+b63-103,103,184,190,TKP,Profesionalisme,E,belum,belum-ditelaah,tkp.tanggung-jawab-kerja
+b63-104,104,185,190,TKP,Anti-Radikalisme,D,belum,belum-ditelaah,tkp.sikap-inklusif
+b63-105,105,185,190,TKP,Pelayanan Publik,A,belum,belum-ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b63-106,106,185,190,TKP,Jejaring Kerja,C,belum,belum-ditelaah,tkp.koordinasi-lintas-unit
+b63-107,107,186,191,TKP,Sosial Budaya,C,belum,belum-ditelaah,tkp.adaptasi-dalam-keberagaman
+b63-108,108,186,191,TKP,Teknologi Informasi & Komunikasi,B,belum,belum-ditelaah,tkp.pemanfaatan-tik
+b63-109,109,186,191,TKP,Profesionalisme,B,belum,belum-ditelaah,tkp.tanggung-jawab-kerja
+b63-110,110,187,191,TKP,Anti-Radikalisme,B,belum,belum-ditelaah,tkp.sikap-inklusif
