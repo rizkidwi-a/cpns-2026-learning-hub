@@ -47,7 +47,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { namaPaket } from "@/lib/paket";
+import { namaPaket, paketPenuh } from "@/lib/paket";
 import {
   type NomorBab,
   nilaiBab,
@@ -66,7 +66,7 @@ const RULES = [
   "Soal yang tidak dijawab tetap dikirim dan bernilai 0.",
 ];
 
-export default function TryoutPage({ paketBab }: { paketBab?: NomorBab } = {}) {
+export default function TryoutPage({ paketBab }: { paketBab: NomorBab }) {
   const navigate = useNavigate();
   const { isAuthenticated, identity } = useInternetIdentity();
   const owner = identity?.getPrincipal().toText() ?? "2vxsx-fae";
@@ -175,6 +175,27 @@ export default function TryoutPage({ paketBab }: { paketBab?: NomorBab } = {}) {
               ? `Tryout ${namaPaket(paketBab)}`
               : "Tryout SKD CPNS 2026"}
           </h1>
+          <label
+            className="mt-5 block text-sm font-semibold"
+            htmlFor="paket-tryout"
+          >
+            Pilih paket tryout
+          </label>
+          <select
+            id="paket-tryout"
+            className="mt-2 w-full rounded-md border bg-background px-3 py-2 text-foreground sm:max-w-xs"
+            value={`bab-${paketBab}`}
+            onChange={(event) => {
+              const slug = event.currentTarget.value;
+              void navigate({ to: "/tryout/$slug", params: { slug } });
+            }}
+          >
+            {paketPenuh.map(({ bab }) => (
+              <option key={bab} value={`bab-${bab}`}>
+                {namaPaket(bab)}
+              </option>
+            ))}
+          </select>
           <p className="mt-3 text-muted-foreground">
             Kerjakan paket lengkap seperti ujian sungguhan di gedung BKN.
             Siapkan waktu {SKD.durationMinutes} menit tanpa gangguan.

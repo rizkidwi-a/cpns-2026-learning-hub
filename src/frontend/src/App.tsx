@@ -14,6 +14,7 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  redirect,
 } from "@tanstack/react-router";
 
 const rootRoute = createRootRoute({ component: Layout });
@@ -52,7 +53,13 @@ const latihanRoute = createRoute({
 const tryoutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/tryout",
-  component: TryoutPage,
+  beforeLoad: () => {
+    throw redirect({
+      to: "/tryout/$slug",
+      params: { slug: "bab-59" },
+      replace: true,
+    });
+  },
 });
 
 const tryoutBabRoute = createRoute({

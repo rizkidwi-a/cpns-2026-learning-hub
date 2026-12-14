@@ -38181,19 +38181,6 @@ var History = createLucideIcon("history", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var Inbox = createLucideIcon("inbox", [["polyline", {
-	points: "22 12 16 12 14 15 10 15 8 12 2 12",
-	key: "o97t9d"
-}], ["path", {
-	d: "M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
-	key: "oot6mr"
-}]]);
-/**
-* @license lucide-react v0.511.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var Info = createLucideIcon("info", [
 	["circle", {
 		cx: "12",
@@ -73845,19 +73832,6 @@ function useTopic(id) {
 		enabled: ready && id !== null
 	});
 }
-function usePracticeQuestions(subtest) {
-	const { actor, ready } = useBackend();
-	return useQuery({
-		queryKey: queryKeys.practice(subtest),
-		queryFn: async () => {
-			if (!actor) return [];
-			return actor.getPracticeQuestions(subtest);
-		},
-		enabled: ready,
-		staleTime: Number.POSITIVE_INFINITY,
-		refetchOnWindowFocus: false
-	});
-}
 /** Paket tryout dibekukan selama sesi agar urutan soal tidak berubah. */
 function useTryoutPackage(enabled = true) {
 	const { actor, ready } = useBackend();
@@ -84224,7 +84198,7 @@ function PaketLatihan({ paket }) {
 //#region src/pages/LatihanPage.tsx
 function pilihanHash() {
 	const hash = window.location.hash.slice(1);
-	return hash === "bank" || paketList.some((p) => hash === `bab-${p.bab}`) ? hash : "bab-59";
+	return paketList.some((p) => hash === `bab-${p.bab}`) ? hash : "bab-59";
 }
 function LatihanPage() {
 	const [sumber, pilih] = (0, import_react.useState)(pilihanHash);
@@ -84237,8 +84211,6 @@ function LatihanPage() {
 		window.location.hash = key;
 		pilih(key);
 	}
-	const bank = sumber === "bank";
-	const [subtest, setSubtest] = (0, import_react.useState)(Subtest.twk);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"data-ocid": "latihan.page",
 		className: "container max-w-4xl px-4 py-10 md:px-8 md:py-14",
@@ -84260,10 +84232,10 @@ function LatihanPage() {
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("fieldset", {
 				"aria-label": "Sumber latihan",
 				className: "mb-6 inline-flex flex-wrap gap-1 rounded-lg border bg-muted p-1",
-				children: [paketList.map((paket) => {
+				children: paketList.map((paket) => {
 					const key = `bab-${paket.bab}`;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
 						variant: sumber === key ? "default" : "ghost",
@@ -84271,307 +84243,14 @@ function LatihanPage() {
 						onClick: () => setSumber(key),
 						children: namaPaket(paket.bab)
 					}, key);
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					variant: bank ? "default" : "ghost",
-					"aria-pressed": bank,
-					onClick: () => setSumber("bank"),
-					children: "test"
-				})]
+				})
 			}),
 			paketList.map((paket) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				hidden: sumber !== `bab-${paket.bab}`,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PaketLatihan, { paket })
-			}, paket.bab)),
-			bank && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				role: "tablist",
-				"aria-label": "Pilih subtes",
-				className: "mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3",
-				children: SUBTEST_ORDER.map((key) => {
-					const info = SUBTESTS[key];
-					const active = key === subtest;
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						role: "tab",
-						"aria-selected": active,
-						"data-ocid": `latihan.subtest.${info.code.toLowerCase()}.tab`,
-						onClick: () => setSubtest(key),
-						className: cn("min-h-11 rounded-lg border border-t-4 bg-card p-4 text-left transition-smooth", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", info.ruleClass, active ? "border-x-primary border-b-primary shadow-card" : "border-x-border border-b-border hover:bg-secondary/50"),
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "flex items-center justify-between gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-display text-xl font-bold",
-								children: info.code
-							}), active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
-								className: "h-5 w-5 text-primary",
-								"aria-hidden": "true"
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "mt-1 block text-sm text-muted-foreground",
-							children: info.name
-						})]
-					}, key);
-				})
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PracticeSession, { subtest }, subtest)] })
+			}, paket.bab))
 		]
 	});
-}
-function PracticeSession({ subtest }) {
-	const { data, isLoading, isError, error, refetch, isFetching } = usePracticeQuestions(subtest);
-	const [index, setIndex] = (0, import_react.useState)(0);
-	const [answers, setAnswers] = (0, import_react.useState)({});
-	const info = SUBTESTS[subtest];
-	const isTkp = subtest === Subtest.tkp;
-	if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-ocid": "latihan.loading_state",
-		className: "space-y-4",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, { className: "h-16 w-full rounded-lg" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "space-y-3 rounded-lg border border-border bg-card p-6",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, { className: "h-5 w-32" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, { className: "h-6 w-full" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, { className: "h-6 w-3/4" }),
-				Array.from({ length: 5 }, (_, i) => `opt-skeleton-${i}`).map((id) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Skeleton, { className: "h-12 w-full" }, id))
-			]
-		})]
-	});
-	if (isError) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-ocid": "latihan.error_state",
-		className: "flex flex-col items-center rounded-lg border border-destructive/40 bg-destructive/5 p-8 text-center",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "mb-3 h-10 w-10 text-destructive" }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				className: "font-display text-xl font-semibold",
-				children: "Soal gagal dimuat"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "mt-1 max-w-md text-sm text-muted-foreground",
-				children: errorMessage(error)
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-				type: "button",
-				"data-ocid": "latihan.retry_button",
-				className: "mt-5",
-				disabled: isFetching,
-				onClick: () => void refetch(),
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "mr-2 h-4 w-4" }), isFetching ? "Memuat ulang…" : "Coba Lagi"]
-			})
-		]
-	});
-	const questions = data ?? [];
-	if (questions.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		"data-ocid": "latihan.empty_state",
-		className: "flex flex-col items-center rounded-lg border border-dashed border-border bg-card p-10 text-center",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Inbox, { className: "mb-3 h-10 w-10 text-muted-foreground" }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
-				className: "font-display text-xl font-semibold",
-				children: ["Belum ada soal ", info.code]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-				className: "mt-1 max-w-md text-sm text-muted-foreground",
-				children: [
-					"Soal latihan untuk ",
-					info.name,
-					" belum tersedia. Silakan pilih subtes lain atau muat ulang nanti."
-				]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-				type: "button",
-				variant: "outline",
-				"data-ocid": "latihan.reload_button",
-				className: "mt-5",
-				onClick: () => void refetch(),
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "mr-2 h-4 w-4" }), "Muat Ulang"]
-			})
-		]
-	});
-	const current = questions[Math.min(index, questions.length - 1)];
-	const currentId = current.id.toString();
-	const selected = answers[currentId] ?? null;
-	const answeredCount = Object.keys(answers).length;
-	let correctCount = 0;
-	let totalPoints = 0n;
-	for (const q of questions) {
-		const pick = answers[q.id.toString()];
-		if (!pick) continue;
-		if (isTkp) totalPoints += q.options.find((o) => o.key === pick)?.weight ?? 0n;
-		else if (pick === q.correctOption) correctCount += 1;
-	}
-	const currentPoints = isTkp ? current.options.find((o) => o.key === selected)?.weight : void 0;
-	const isCorrect = !isTkp && selected !== null && selected === current.correctOption;
-	const isLast = index >= questions.length - 1;
-	const handleSelect = (key) => {
-		if (answers[currentId]) return;
-		setAnswers((prev) => ({
-			...prev,
-			[currentId]: key
-		}));
-	};
-	const restart = () => {
-		setAnswers({});
-		setIndex(0);
-	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-5",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-ocid": "latihan.score.panel",
-				className: "flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card px-5 py-4",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-wrap gap-6",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stat, {
-						label: "Dijawab",
-						value: `${answeredCount}/${questions.length}`
-					}), isTkp ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stat, {
-						label: "Total poin",
-						value: totalPoints.toString()
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stat, {
-						label: "Benar",
-						value: String(correctCount),
-						tone: "success"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Stat, {
-						label: "Salah",
-						value: String(answeredCount - correctCount),
-						tone: "destructive"
-					})] })]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-					type: "button",
-					variant: "ghost",
-					size: "sm",
-					"data-ocid": "latihan.restart_button",
-					disabled: answeredCount === 0,
-					onClick: restart,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "mr-2 h-4 w-4" }), "Ulangi"]
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "h-1.5 w-full overflow-hidden rounded-full bg-muted",
-				"aria-hidden": "true",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: cn("h-full origin-left transition-transform", info.bgClass),
-					style: { transform: `scaleX(${(index + 1) / questions.length})` }
-				})
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuestionCard, {
-				number: index + 1,
-				total: questions.length,
-				subtest: current.subtest,
-				text: current.text,
-				options: current.options,
-				selected,
-				onSelect: handleSelect,
-				reveal: selected !== null,
-				correctOption: current.correctOption,
-				explanation: current.explanation,
-				points: currentPoints,
-				ocid: "latihan.question"
-			}, currentId),
-			selected !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-ocid": isTkp || isCorrect ? "latihan.success_state" : "latihan.error_state",
-				"aria-live": "polite",
-				className: cn("flex items-start gap-3 rounded-lg border p-4 animate-pop-in", isTkp ? "border-primary/30 bg-secondary" : isCorrect ? "border-success/40 bg-success/10" : "border-destructive/40 bg-destructive/10"),
-				children: [isTkp || isCorrect ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "mt-0.5 h-5 w-5 shrink-0 text-success" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleX, { className: "mt-0.5 h-5 w-5 shrink-0 text-destructive" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "text-sm",
-					children: isTkp ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "font-semibold",
-						children: [
-							"Anda memilih ",
-							optionLetter(selected),
-							" dan memperoleh",
-							" ",
-							(currentPoints ?? 0n).toString(),
-							" dari 5 poin."
-						]
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "font-semibold",
-						children: isCorrect ? "Benar!" : "Salah."
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-muted-foreground",
-						children: [
-							"Kunci jawaban:",
-							" ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-mono font-bold text-foreground",
-								children: current.correctOption ? optionLetter(current.correctOption) : "-"
-							}),
-							" · ",
-							"Jawaban Anda:",
-							" ",
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-mono font-bold text-foreground",
-								children: optionLetter(selected)
-							})
-						]
-					})] })
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
-				"aria-label": "Navigasi soal",
-				className: "flex items-center justify-between gap-3",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						type: "button",
-						variant: "outline",
-						"data-ocid": "latihan.pagination_prev",
-						className: "min-h-11",
-						disabled: index === 0,
-						onClick: () => setIndex((i) => Math.max(0, i - 1)),
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "mr-2 h-4 w-4" }), "Sebelumnya"]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "font-mono text-sm tabular text-muted-foreground",
-						children: [
-							index + 1,
-							" / ",
-							questions.length
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						type: "button",
-						"data-ocid": "latihan.pagination_next",
-						className: "min-h-11",
-						disabled: isLast,
-						onClick: () => setIndex((i) => Math.min(questions.length - 1, i + 1)),
-						children: ["Berikutnya", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "ml-2 h-4 w-4" })]
-					})
-				]
-			}),
-			isLast && answeredCount === questions.length && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				"data-ocid": "latihan.finished.panel",
-				className: "rounded-lg border border-border bg-card p-5 text-center",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "font-display text-lg font-semibold",
-						children: [
-							"Latihan ",
-							info.code,
-							" selesai!"
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-1 text-sm text-muted-foreground",
-						children: isTkp ? `Total ${totalPoints.toString()} dari ${questions.length * 5} poin.` : `Anda menjawab benar ${correctCount} dari ${questions.length} soal.`
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
-						type: "button",
-						"data-ocid": "latihan.finished.restart_button",
-						className: "mt-4",
-						onClick: restart,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "mr-2 h-4 w-4" }), "Ulangi Latihan"]
-					})
-				]
-			})
-		]
-	});
-}
-function Stat({ label, value, tone }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-		className: "text-xs font-semibold uppercase tracking-wider text-muted-foreground",
-		children: label
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-		className: cn("font-mono text-2xl font-bold tabular", tone === "success" && "text-success", tone === "destructive" && "text-destructive"),
-		children: value
-	})] });
 }
 //#endregion
 //#region src/components/cheatsheet/LembarContent.tsx
@@ -86394,7 +86073,7 @@ var RULES = [
 	"Tandai Ragu-ragu untuk soal yang ingin Anda periksa kembali.",
 	"Soal yang tidak dijawab tetap dikirim dan bernilai 0."
 ];
-function TryoutPage({ paketBab } = {}) {
+function TryoutPage({ paketBab }) {
 	const navigate = useNavigate();
 	const { isAuthenticated, identity } = useInternetIdentity();
 	const owner = identity?.getPrincipal().toText() ?? "2vxsx-fae";
@@ -86482,6 +86161,27 @@ function TryoutPage({ paketBab } = {}) {
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "mt-2 text-3xl font-bold md:text-4xl",
 					children: paketBab ? `Tryout ${namaPaket(paketBab)}` : "Tryout SKD CPNS 2026"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+					className: "mt-5 block text-sm font-semibold",
+					htmlFor: "paket-tryout",
+					children: "Pilih paket tryout"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+					id: "paket-tryout",
+					className: "mt-2 w-full rounded-md border bg-background px-3 py-2 text-foreground sm:max-w-xs",
+					value: `bab-${paketBab}`,
+					onChange: (event) => {
+						const slug = event.currentTarget.value;
+						navigate({
+							to: "/tryout/$slug",
+							params: { slug }
+						});
+					},
+					children: paketPenuh.map(({ bab }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						value: `bab-${bab}`,
+						children: namaPaket(bab)
+					}, bab))
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "mt-3 text-muted-foreground",
@@ -86873,7 +86573,13 @@ var latihanRoute = createRoute({
 var tryoutRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/tryout",
-	component: TryoutPage
+	beforeLoad: () => {
+		throw redirect({
+			to: "/tryout/$slug",
+			params: { slug: "bab-59" },
+			replace: true
+		});
+	}
 });
 var tryoutBabRoute = createRoute({
 	getParentRoute: () => rootRoute,
