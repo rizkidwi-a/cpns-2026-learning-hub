@@ -26,4 +26,4 @@ Sumber: PDF lokal `59_sampai_68_Arsip_Latihan_Soal_CPNS_2026_XCOM_Sebelahkampus-
 
 **TKP:** Enam pola kasus berulang dengan urutan skor antartindakan yang konsisten meski huruf opsi berubah. Misalnya, pada no. 66 dan variasinya (72, 78, 84, 90, 96, 102, 108), eskalasi langsung diberi 4 dan penyelarasan antarunit diberi 5. Pembahasan sumber menjelaskan koordinasi sebagai pilihan terbaik, tetapi tidak merinci peringkat pilihan lain; kelengkapan bobot tidak memvalidasi urutan preferensi untuk konteks lain.
 
-**Batas hasil:** Ini inventaris sumber, bukan materi aplikasi. Semua `status_penulisan` adalah `belum`; butir pada tabel temuan ditandai `perlu-revisi` untuk adaptasi, sisanya `belum-ditelaah`. Kunci dan bobot PDF tidak dikoreksi di CSV. Tidak ada soal yang ditandai siap atau dipublikasikan.
+**Batas hasil:** Temuan di atas menilai soal PDF, bukan soal aplikasi. Kunci, bobot, label topik, dan halaman PDF tetap seperti pada inventaris awal. Kolom `status_penulisan` dan `status_verifikasi` kini mencatat pekerjaan atas versi aplikasi, bukan perbaikan kunci sumber. Lihat [telaah Bab 61 v0.2.0](telaah-aplikasi.md) untuk keputusan adaptasi dan batas pengujian.

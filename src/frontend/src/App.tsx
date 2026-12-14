@@ -1,5 +1,6 @@
 import { Layout, SignInRequired } from "@/components/Layout";
 import { validateMateriSearch } from "@/lib/cheatsheet";
+import { paketPenuh } from "@/lib/paket";
 import HasilPage from "@/pages/HasilPage";
 import HomePage from "@/pages/HomePage";
 import LatihanPage from "@/pages/LatihanPage";
@@ -56,15 +57,22 @@ const tryoutRoute = createRoute({
 
 const tryoutBabRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: "/tryout/bab-59",
-  component: () => <TryoutPage paketBab={59} />,
+  path: "/tryout/$slug",
+  component: TryoutPaket,
 });
 
-const tryoutBab60Route = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/tryout/bab-60",
-  component: () => <TryoutPage paketBab={60} />,
-});
+function TryoutPaket() {
+  const { slug } = tryoutBabRoute.useParams();
+  const paket = paketPenuh.find((p) => slug === `bab-${p.bab}`);
+  return paket ? (
+    <TryoutPage key={slug} paketBab={paket.bab} />
+  ) : (
+    <section className="container p-8">
+      <h1>Tryout paket belum tersedia</h1>
+      <a href="/latihan">Kembali ke latihan</a>
+    </section>
+  );
+}
 
 const hasilRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -100,7 +108,6 @@ const routeTree = rootRoute.addChildren([
   latihanRoute,
   tryoutRoute,
   tryoutBabRoute,
-  tryoutBab60Route,
   hasilRoute,
   hasilSavedRoute,
   riwayatRoute,

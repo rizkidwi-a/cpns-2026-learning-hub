@@ -2,25 +2,9 @@ import { type OptionKey, Subtest } from "@/backend";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Button } from "@/components/ui/button";
 import { OPTION_KEYS, SUBTESTS, SUBTEST_ORDER } from "@/lib/cpns";
+import { type Paket, lengkap, namaPaket } from "@/lib/paket";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-
-interface Paket {
-  bab: number;
-  judul: string;
-  pengantar: string;
-  latihan: {
-    id: string;
-    subtest: string;
-    materi: string;
-    ringkas: string;
-    soal: string;
-    opsi: string[];
-    bobot: number[];
-    alasan: string;
-    alasan_opsi?: string[];
-  }[];
-}
 
 export function PaketLatihan({ paket }: { paket: Paket }) {
   const [answers, setAnswers] = useState<Record<string, OptionKey>>({});
@@ -29,11 +13,11 @@ export function PaketLatihan({ paket }: { paket: Paket }) {
   const [numbers, setNumbers] = useState(false);
   if (!sub)
     return (
-      <section aria-label={paket.judul}>
+      <section aria-label={namaPaket(paket.bab)}>
         <h2 className="font-display text-2xl font-bold">Mau latihan apa?</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Pilih satu subtes dari Bab {paket.bab}. Jawaban tetap tersimpan selama
-          halaman ini terbuka.
+          Pilih satu subtes dari {namaPaket(paket.bab)}. Jawaban tetap tersimpan
+          selama halaman ini terbuka.
         </p>
         <div className="my-5 grid gap-3 sm:grid-cols-3">
           {SUBTEST_ORDER.map((key) => {
@@ -76,18 +60,20 @@ export function PaketLatihan({ paket }: { paket: Paket }) {
             );
           })}
         </div>
-        <div className="mt-6 rounded-lg border bg-muted/40 p-5">
-          <h3 className="font-semibold">Siap simulasi penuh?</h3>
-          <p className="mb-3 text-sm text-muted-foreground">
-            Semua subtes dalam satu sesi. Pembahasan dibuka setelah selesai.
-          </p>
-          <Button asChild>
-            <Link to={paket.bab === 60 ? "/tryout/bab-60" : "/tryout/bab-59"}>
-              Mulai Tryout Bab {paket.bab}
-            </Link>
-          </Button>
-        </div>
-        {paket.bab === 60 && (
+        {lengkap(paket) && (
+          <div className="mt-6 rounded-lg border bg-muted/40 p-5">
+            <h3 className="font-semibold">Siap simulasi penuh?</h3>
+            <p className="mb-3 text-sm text-muted-foreground">
+              Semua subtes dalam satu sesi. Pembahasan dibuka setelah selesai.
+            </p>
+            <Button asChild>
+              <Link to="/tryout/$slug" params={{ slug: `bab-${paket.bab}` }}>
+                Mulai Tryout {namaPaket(paket.bab)}
+              </Link>
+            </Button>
+          </div>
+        )}
+        {paket.bab !== 59 && (
           <p className="mt-2 text-sm text-muted-foreground">
             {paket.pengantar}
           </p>
@@ -107,7 +93,7 @@ export function PaketLatihan({ paket }: { paket: Paket }) {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-display text-xl font-bold">
-            Bab {paket.bab} · {SUBTESTS[sub].code}
+            {namaPaket(paket.bab)} · {SUBTESTS[sub].code}
           </h2>
           <p className="text-sm text-muted-foreground">
             {done} dari {items.length} dijawab dalam sesi ini

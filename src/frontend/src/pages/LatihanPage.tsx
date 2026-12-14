@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { errorMessage, usePracticeQuestions } from "@/hooks/useQueries";
 import { SUBTESTS, SUBTEST_ORDER, optionLetter } from "@/lib/cpns";
+import { namaPaket, paketList } from "@/lib/paket";
 import { cn } from "@/lib/utils";
 import {
   AlertTriangle,
@@ -15,14 +16,26 @@ import {
   RotateCcw,
   XCircle,
 } from "lucide-react";
-import { useState } from "react";
-import bab59 from "../../../../content/bab-59/paket.json";
-import bab60 from "../../../../content/bab-60/paket.json";
+import { useEffect, useState } from "react";
+
+function pilihanHash() {
+  const hash = window.location.hash.slice(1);
+  return hash === "bank" || paketList.some((p) => hash === `bab-${p.bab}`)
+    ? hash
+    : "bab-59";
+}
 
 export default function LatihanPage() {
-  const [sumber, setSumber] = useState(() =>
-    window.location.hash === "#bab-60" ? "bab-60" : "bab-59",
-  );
+  const [sumber, pilih] = useState(pilihanHash);
+  useEffect(() => {
+    const sync = () => pilih(pilihanHash());
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  function setSumber(key: string) {
+    window.location.hash = key;
+    pilih(key);
+  }
   const bank = sumber === "bank";
   const [subtest, setSubtest] = useState<Subtest>(Subtest.twk);
 
@@ -48,34 +61,32 @@ export default function LatihanPage() {
         aria-label="Sumber latihan"
         className="mb-6 inline-flex flex-wrap gap-1 rounded-lg border bg-muted p-1"
       >
-        <Button
-          variant={sumber === "bab-59" ? "default" : "ghost"}
-          aria-pressed={sumber === "bab-59"}
-          onClick={() => setSumber("bab-59")}
-        >
-          Paket Bab {bab59.bab}
-        </Button>
-        <Button
-          variant={sumber === "bab-60" ? "default" : "ghost"}
-          aria-pressed={sumber === "bab-60"}
-          onClick={() => setSumber("bab-60")}
-        >
-          Paket Bab 60
-        </Button>
+        {paketList.map((paket) => {
+          const key = `bab-${paket.bab}`;
+          return (
+            <Button
+              key={key}
+              variant={sumber === key ? "default" : "ghost"}
+              aria-pressed={sumber === key}
+              onClick={() => setSumber(key)}
+            >
+              {namaPaket(paket.bab)}
+            </Button>
+          );
+        })}
         <Button
           variant={bank ? "default" : "ghost"}
           aria-pressed={bank}
           onClick={() => setSumber("bank")}
         >
-          Bank soal umum
+          test
         </Button>
       </fieldset>
-      <div hidden={sumber !== "bab-60"}>
-        <PaketLatihan paket={bab60} />
-      </div>
-      <div hidden={sumber !== "bab-59"}>
-        <PaketLatihan paket={bab59} />
-      </div>
+      {paketList.map((paket) => (
+        <div key={paket.bab} hidden={sumber !== `bab-${paket.bab}`}>
+          <PaketLatihan paket={paket} />
+        </div>
+      ))}
       {bank && (
         <>
           <div

@@ -47,9 +47,9 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { namaPaket } from "@/lib/paket";
 import {
   type NomorBab,
-  labelBab,
   nilaiBab,
   questionsBab,
   riwayatBab,
@@ -104,7 +104,7 @@ export default function TryoutPage({ paketBab }: { paketBab?: NomorBab } = {}) {
       const result = nilaiBab(paketBab, answers);
       setResult({
         ...result,
-        paketLabel: labelBab(paketBab),
+        paketLabel: namaPaket(paketBab),
         paketBab,
         ringkasanLokal: simpanBab(paketBab, owner, result),
       });
@@ -171,7 +171,9 @@ export default function TryoutPage({ paketBab }: { paketBab?: NomorBab } = {}) {
             Simulasi Ujian CAT
           </p>
           <h1 className="mt-2 text-3xl font-bold md:text-4xl">
-            {paketBab ? `Tryout Bab ${paketBab}` : "Tryout SKD CPNS 2026"}
+            {paketBab
+              ? `Tryout ${namaPaket(paketBab)}`
+              : "Tryout SKD CPNS 2026"}
           </h1>
           <p className="mt-3 text-muted-foreground">
             Kerjakan paket lengkap seperti ujian sungguhan di gedung BKN.
@@ -218,9 +220,9 @@ export default function TryoutPage({ paketBab }: { paketBab?: NomorBab } = {}) {
                   <ul>
                     {riwayatBab(owner).map((r, i) => (
                       <li key={`${r.waktu}-${i}`}>
-                        {new Date(r.waktu).toLocaleString("id-ID")} · Bab{" "}
-                        {r.bab} · TWK {r.twk} / TIU {r.tiu} / TKP {r.tkp} ·
-                        Total {r.total}
+                        {new Date(r.waktu).toLocaleString("id-ID")} ·{" "}
+                        {namaPaket(r.bab)} · TWK {r.twk} / TIU {r.tiu} / TKP{" "}
+                        {r.tkp} · Total {r.total}
                       </li>
                     ))}
                   </ul>

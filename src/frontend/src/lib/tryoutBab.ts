@@ -5,16 +5,14 @@ import {
   type TryoutQuestion,
 } from "@/backend";
 import { OPTION_KEYS, SUBTESTS } from "@/lib/cpns";
-import bab59 from "../../../../content/bab-59/paket.json";
-import bab60 from "../../../../content/bab-60/paket.json";
+import { type Paket, paketPenuh } from "@/lib/paket";
 
-const paketPerBab = { 59: bab59, 60: bab60 };
-export type NomorBab = keyof typeof paketPerBab;
-export function labelBab(bab: NomorBab) {
-  return `Bab ${bab} · v${paketPerBab[bab].versi}`;
-}
+const paketPerBab: Record<number, Paket> = Object.fromEntries(
+  paketPenuh.map((p) => [p.bab, p]),
+);
+export type NomorBab = number;
 // Only exam-safe fields go to QuestionCard during the timed session.
-function soalUjian(paket: typeof bab59): TryoutQuestion[] {
+function soalUjian(paket: Paket): TryoutQuestion[] {
   return paket.latihan.map((q) => ({
     id: BigInt(q.id.split("-")[1]),
     subtest: Subtest[q.subtest],
@@ -22,7 +20,8 @@ function soalUjian(paket: typeof bab59): TryoutQuestion[] {
     options: q.opsi.map((text, i) => ({ key: OPTION_KEYS[i], text })),
   }));
 }
-export const questionsBab = { 59: soalUjian(bab59), 60: soalUjian(bab60) };
+export const questionsBab: Record<number, TryoutQuestion[]> =
+  Object.fromEntries(paketPenuh.map((p) => [p.bab, soalUjian(p)]));
 export function nilaiBab(
   bab: NomorBab,
   answers: Record<string, OptionKey>,

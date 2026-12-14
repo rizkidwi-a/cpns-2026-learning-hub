@@ -121,7 +121,7 @@ export function formatDateTime(timestamp: bigint): string {
 
 export type LatestScore = ScoreResult & {
   paketLabel?: string;
-  paketBab?: 59 | 60;
+  paketBab?: number;
   ringkasanLokal?: boolean;
 };
 interface LatestResultState {

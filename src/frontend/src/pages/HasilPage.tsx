@@ -12,6 +12,7 @@ import {
   subtestInfo,
   useLatestResultStore,
 } from "@/lib/cpns";
+import { namaPaket } from "@/lib/paket";
 import { cn } from "@/lib/utils";
 import { useInternetIdentity } from "@caffeineai/core-infrastructure";
 import { Link, useParams } from "@tanstack/react-router";
@@ -86,13 +87,9 @@ function TryoutLink({
   return (
     <Button asChild className="rounded-md" data-ocid="hasil.tryout_link">
       <Link
-        to={
-          bab === 60
-            ? "/tryout/bab-60"
-            : bab === 59
-              ? "/tryout/bab-59"
-              : "/tryout"
-        }
+        {...(bab
+          ? { to: "/tryout/$slug" as const, params: { slug: `bab-${bab}` } }
+          : { to: "/tryout" as const })}
       >
         <RotateCcw className="h-4 w-4" aria-hidden="true" />
         {label}
@@ -165,7 +162,10 @@ function ResultView({
             {createdAt !== undefined && ` · ${formatDateTime(createdAt)}`}
           </p>
           <h1 className="mt-2 text-3xl font-bold md:text-4xl">
-            Hasil Tryout {result.paketLabel ?? "SKD"}
+            Hasil Tryout{" "}
+            {result.paketBab
+              ? namaPaket(result.paketBab)
+              : (result.paketLabel ?? "SKD")}
           </h1>
 
           <div
