@@ -5,14 +5,9 @@ import {
   type TryoutQuestion,
 } from "@/backend";
 import { OPTION_KEYS, SUBTESTS } from "@/lib/cpns";
-import { type Paket, paketPenuh } from "@/lib/paket";
-
-const paketPerBab: Record<number, Paket> = Object.fromEntries(
-  paketPenuh.map((p) => [p.bab, p]),
-);
-export type NomorBab = number;
+import type { Paket } from "@/lib/paket";
 // Only exam-safe fields go to QuestionCard during the timed session.
-function soalUjian(paket: Paket): TryoutQuestion[] {
+export function soalUjian(paket: Paket): TryoutQuestion[] {
   return paket.latihan.map((q) => ({
     id: BigInt(q.id.split("-")[1]),
     subtest: Subtest[q.subtest],
@@ -20,15 +15,12 @@ function soalUjian(paket: Paket): TryoutQuestion[] {
     options: q.opsi.map((text, i) => ({ key: OPTION_KEYS[i], text })),
   }));
 }
-export const questionsBab: Record<number, TryoutQuestion[]> =
-  Object.fromEntries(paketPenuh.map((p) => [p.bab, soalUjian(p)]));
 export function nilaiBab(
-  bab: NomorBab,
+  paket: Paket,
   answers: Record<string, OptionKey>,
 ): ScoreResult {
-  const paket = paketPerBab[bab];
   const scores = { twk: 0n, tiu: 0n, tkp: 0n };
-  const review = questionsBab[bab].map((q, i) => {
+  const review = soalUjian(paket).map((q, i) => {
     const source = paket.latihan[i];
     const chosen = answers[q.id.toString()];
     const points = BigInt(source.bobot[OPTION_KEYS.indexOf(chosen)] ?? 0);
@@ -95,10 +87,10 @@ export function riwayatBab(owner: string): RingkasanBab[] {
     return [];
   }
 }
-export function simpanBab(bab: NomorBab, owner: string, r: ScoreResult) {
+export function simpanBab(paket: Paket, owner: string, r: ScoreResult) {
   const row: RingkasanBab = {
-    bab,
-    versi: paketPerBab[bab].versi,
+    bab: paket.bab,
+    versi: paket.versi,
     waktu: Date.now(),
     twk: Number(r.twkScore),
     tiu: Number(r.tiuScore),

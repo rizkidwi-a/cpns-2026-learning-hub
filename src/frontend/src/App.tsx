@@ -1,3 +1,4 @@
+import { IsiPaket } from "@/components/IsiPaket";
 import { Layout, SignInRequired } from "@/components/Layout";
 import { validateMateriSearch } from "@/lib/cheatsheet";
 import { paketPenuh } from "@/lib/paket";
@@ -72,7 +73,9 @@ function TryoutPaket() {
   const { slug } = tryoutBabRoute.useParams();
   const paket = paketPenuh.find((p) => slug === `bab-${p.bab}`);
   return paket ? (
-    <TryoutPage key={slug} paketBab={paket.bab} />
+    <IsiPaket key={slug} bab={paket.bab}>
+      {(isi) => <TryoutPage paket={isi} />}
+    </IsiPaket>
   ) : (
     <section className="container p-8">
       <h1>Tryout paket belum tersedia</h1>

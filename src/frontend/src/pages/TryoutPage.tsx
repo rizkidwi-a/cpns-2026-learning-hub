@@ -45,16 +45,10 @@ import {
   PlayCircle,
   Send,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { namaPaket, paketPenuh } from "@/lib/paket";
-import {
-  type NomorBab,
-  nilaiBab,
-  questionsBab,
-  riwayatBab,
-  simpanBab,
-} from "@/lib/tryoutBab";
+import { type Paket, namaPaket, paketPenuh } from "@/lib/paket";
+import { nilaiBab, riwayatBab, simpanBab, soalUjian } from "@/lib/tryoutBab";
 
 const DURATION_SECONDS = SKD.durationMinutes * 60;
 
@@ -66,7 +60,9 @@ const RULES = [
   "Soal yang tidak dijawab tetap dikirim dan bernilai 0.",
 ];
 
-export default function TryoutPage({ paketBab }: { paketBab: NomorBab }) {
+export default function TryoutPage({ paket }: { paket: Paket }) {
+  const paketBab = paket.bab;
+  const soalPaket = useMemo(() => soalUjian(paket), [paket]);
   const navigate = useNavigate();
   const { isAuthenticated, identity } = useInternetIdentity();
   const owner = identity?.getPrincipal().toText() ?? "2vxsx-fae";
@@ -85,7 +81,7 @@ export default function TryoutPage({ paketBab }: { paketBab: NomorBab }) {
   const [gridOpen, setGridOpen] = useState(false);
 
   const questions: TryoutQuestion[] = paketBab
-    ? questionsBab[paketBab]
+    ? soalPaket
     : (tryout.data ?? []);
   const pending = score.isPending || submit.isPending;
   const finishError = score.error ?? submit.error;
@@ -101,12 +97,12 @@ export default function TryoutPage({ paketBab }: { paketBab: NomorBab }) {
       chosen: answers[q.id.toString()],
     }));
     if (paketBab) {
-      const result = nilaiBab(paketBab, answers);
+      const result = nilaiBab(paket, answers);
       setResult({
         ...result,
         paketLabel: namaPaket(paketBab),
         paketBab,
-        ringkasanLokal: simpanBab(paketBab, owner, result),
+        ringkasanLokal: simpanBab(paket, owner, result),
       });
       navigate({ to: "/hasil" });
       return;

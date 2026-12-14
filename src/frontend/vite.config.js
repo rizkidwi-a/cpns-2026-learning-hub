@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath, URL } from "url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -14,11 +15,21 @@ export default defineConfig({
   logLevel: "error",
   define: {
     global: "globalThis",
+    __PAKET_INDEX__: JSON.stringify(readdirSync(new URL("../../content/", import.meta.url))
+      .filter(name => /^bab-\d+$/.test(name))
+      .flatMap(name => {
+        const dir = new URL(`../../content/${name}/`, import.meta.url);
+        if (!readdirSync(dir).includes("paket.json")) return [];
+        const { bab, latihan } = JSON.parse(readFileSync(new URL("paket.json", dir), "utf8"));
+        const lengkap = latihan.length === 110 && latihan.every((q, i) =>
+          q.id === `b${bab}-${String(i + 1).padStart(3, "0")}` &&
+          q.subtest === (i < 30 ? "twk" : i < 65 ? "tiu" : "tkp"));
+        return [{ bab, lengkap }];
+      }).sort((a, b) => a.bab - b.bab)),
   },
   build: {
     emptyOutDir: true,
     sourcemap: false,
-    minify: false,
   },
   optimizeDeps: {
     rolldownOptions: {

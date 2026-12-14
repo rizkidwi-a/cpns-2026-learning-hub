@@ -1,3 +1,5 @@
+import type { OptionKey } from "@/backend";
+import { IsiPaket } from "@/components/IsiPaket";
 import { PaketLatihan } from "@/components/PaketLatihan";
 import { Button } from "@/components/ui/button";
 import { namaPaket, paketList } from "@/lib/paket";
@@ -9,6 +11,7 @@ function pilihanHash() {
 }
 
 export default function LatihanPage() {
+  const [answers, setAnswers] = useState<Record<string, OptionKey>>({});
   const [sumber, pilih] = useState(pilihanHash);
   useEffect(() => {
     const sync = () => pilih(pilihanHash());
@@ -55,11 +58,15 @@ export default function LatihanPage() {
           );
         })}
       </fieldset>
-      {paketList.map((paket) => (
-        <div key={paket.bab} hidden={sumber !== `bab-${paket.bab}`}>
-          <PaketLatihan paket={paket} />
-        </div>
-      ))}
+      <IsiPaket key={sumber} bab={Number(sumber.slice(4))}>
+        {(paket) => (
+          <PaketLatihan
+            paket={paket}
+            answers={answers}
+            setAnswers={setAnswers}
+          />
+        )}
+      </IsiPaket>
     </section>
   );
 }

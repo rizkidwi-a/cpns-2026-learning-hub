@@ -2,12 +2,19 @@ import { type OptionKey, Subtest } from "@/backend";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Button } from "@/components/ui/button";
 import { OPTION_KEYS, SUBTESTS, SUBTEST_ORDER } from "@/lib/cpns";
-import { type Paket, lengkap, namaPaket } from "@/lib/paket";
+import { type Paket, namaPaket, paketPenuh } from "@/lib/paket";
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { type Dispatch, type SetStateAction, useState } from "react";
 
-export function PaketLatihan({ paket }: { paket: Paket }) {
-  const [answers, setAnswers] = useState<Record<string, OptionKey>>({});
+export function PaketLatihan({
+  paket,
+  answers,
+  setAnswers,
+}: {
+  paket: Paket;
+  answers: Record<string, OptionKey>;
+  setAnswers: Dispatch<SetStateAction<Record<string, OptionKey>>>;
+}) {
   const [sub, setSub] = useState<Subtest | null>(null);
   const [index, setIndex] = useState(0);
   const [numbers, setNumbers] = useState(false);
@@ -60,7 +67,7 @@ export function PaketLatihan({ paket }: { paket: Paket }) {
             );
           })}
         </div>
-        {lengkap(paket) && (
+        {paketPenuh.some((p) => p.bab === paket.bab) && (
           <div className="mt-6 rounded-lg border bg-muted/40 p-5">
             <h3 className="font-semibold">Siap simulasi penuh?</h3>
             <p className="mb-3 text-sm text-muted-foreground">

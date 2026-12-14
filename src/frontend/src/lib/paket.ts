@@ -22,21 +22,14 @@ export interface Paket {
   }[];
 }
 
-export const paketList = Object.values(
-  import.meta.glob<Paket>("../../../../content/bab-*/paket.json", {
-    eager: true,
-    import: "default",
-  }),
-).sort((a, b) => a.bab - b.bab);
+declare const __PAKET_INDEX__: { bab: number; lengkap: boolean }[];
+export const paketList = __PAKET_INDEX__;
+export const paketPenuh = paketList.filter((p) => p.lengkap);
 
-export function lengkap(paket: Paket) {
-  return (
-    paket.latihan.length === 110 &&
-    paket.latihan.every(
-      (q, i) =>
-        q.id === `b${paket.bab}-${String(i + 1).padStart(3, "0")}` &&
-        q.subtest === (i < 30 ? "twk" : i < 65 ? "tiu" : "tkp"),
-    )
-  );
+const loaders = import.meta.glob<Paket>(
+  "../../../../content/bab-*/paket.json",
+  { import: "default" },
+);
+export function muatPaket(bab: number) {
+  return loaders[`../../../../content/bab-${bab}/paket.json`]();
 }
-export const paketPenuh = paketList.filter(lengkap);
