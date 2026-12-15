@@ -20,12 +20,15 @@ export default defineConfig({
       .flatMap(name => {
         const dir = new URL(`../../content/${name}/`, import.meta.url);
         if (!readdirSync(dir).includes("paket.json")) return [];
-        const { bab, latihan } = JSON.parse(readFileSync(new URL("paket.json", dir), "utf8"));
+        const { bab, nomor_paket, latihan } = JSON.parse(readFileSync(new URL("paket.json", dir), "utf8"));
+        // Bab 59–68 sudah memiliki nomor tampilan sebelum ada metadata nomor_paket.
+        const nomor = nomor_paket ?? (bab >= 59 && bab <= 68 ? bab - 58 : null);
+        if (!Number.isInteger(nomor) || nomor < 1) throw new Error(`Nomor paket tidak valid: ${name}`);
         const lengkap = latihan.length === 110 && latihan.every((q, i) =>
           q.id === `b${bab}-${String(i + 1).padStart(3, "0")}` &&
           q.subtest === (i < 30 ? "twk" : i < 65 ? "tiu" : "tkp"));
-        return [{ bab, lengkap }];
-      }).sort((a, b) => a.bab - b.bab)),
+        return [{ bab, nomor, lengkap }];
+      }).sort((a, b) => a.nomor - b.nomor)),
   },
   build: {
     emptyOutDir: true,

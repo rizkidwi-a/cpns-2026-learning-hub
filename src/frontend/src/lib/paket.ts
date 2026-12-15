@@ -1,7 +1,6 @@
-const BAB_PERTAMA = 59;
-
 export function namaPaket(bab: number) {
-  return `Paket ${bab - BAB_PERTAMA + 1}`;
+  const paket = paketList.find((p) => p.bab === bab);
+  return paket ? `Paket ${paket.nomor}` : `Bab ${bab}`;
 }
 
 export interface Paket {
@@ -22,7 +21,11 @@ export interface Paket {
   }[];
 }
 
-declare const __PAKET_INDEX__: { bab: number; lengkap: boolean }[];
+declare const __PAKET_INDEX__: {
+  bab: number;
+  nomor: number;
+  lengkap: boolean;
+}[];
 export const paketList = __PAKET_INDEX__;
 export const paketPenuh = paketList.filter((p) => p.lengkap);
 

@@ -1,0 +1,111 @@
+id,nomor_sumber,halaman_soal,halaman_kunci,subtes,topik,kunci_sumber,status_penulisan,status_verifikasi,topik_id
+b52-001,1,87,111,TWK,Studi Kasus Publik #52-1,B,siap,ditelaah,twk.aset-negara
+b52-002,2,87,111,TWK,Konteks Unit Kerja Kementerian Hukum dan HAM - Paket 52.2,B,siap,ditelaah,twk.rela-berkorban
+b52-003,3,87,111,TWK,Studi Kasus Publik #52-3,C,siap,ditelaah,twk.ketahanan-informasi
+b52-004,4,87,111,TWK,Konteks Unit Kerja Badan Pemeriksa Keuangan - Paket 52.4,A,siap,ditelaah,twk.pembatasan-hak
+b52-005,5,88,111,TWK,Studi Kasus Publik #52-5,D,siap,ditelaah,twk.musyawarah
+b52-006,6,88,111,TWK,Konteks Unit Kerja Badan Pusat Statistik - Paket 52.6,D,siap,ditelaah,twk.persatuan-dalam-kebinekaan
+b52-007,7,88,111,TWK,Studi Kasus Publik #52-7,D,siap,ditelaah,twk.pembentukan-undang-undang
+b52-008,8,88,111,TWK,Konteks Unit Kerja Kementerian Keuangan - Paket 52.8,C,siap,ditelaah,twk.kalimat-efektif
+b52-009,9,88,111,TWK,Studi Kasus Publik #52-9,E,siap,ditelaah,twk.sumpah-pemuda
+b52-010,10,89,111,TWK,Konteks Unit Kerja Pemerintah Provinsi - Paket 52.10,B,siap,ditelaah,twk.wilayah-perbatasan
+b52-011,11,89,111,TWK,Studi Kasus Publik #52-11,B,siap,ditelaah,twk.keadilan-sosial
+b52-012,12,89,111,TWK,Konteks Unit Kerja Kementerian Kesehatan - Paket 52.12,D,siap,ditelaah,twk.konflik-kepentingan
+b52-013,13,89,112,TWK,Studi Kasus Publik #52-13,C,siap,ditelaah,twk.penguasaan-sumber-daya
+b52-014,14,89,112,TWK,Konteks Unit Kerja Kementerian Luar Negeri - Paket 52.14,A,siap,ditelaah,twk.rengasdengklok
+b52-015,15,90,112,TWK,Studi Kasus Publik #52-15,A,siap,ditelaah,twk.kalimat-efektif
+b52-016,16,90,112,TWK,Konteks Unit Kerja Badan Kepegawaian Negara - Paket 52.16,C,siap,ditelaah,twk.aset-negara
+b52-017,17,90,112,TWK,Studi Kasus Publik #52-17,E,siap,ditelaah,twk.rela-berkorban
+b52-018,18,90,112,TWK,Konteks Unit Kerja Pemerintah Kabupaten - Paket 52.18,C,siap,ditelaah,twk.ketahanan-informasi
+b52-019,19,90,112,TWK,Studi Kasus Publik #52-19,B,siap,ditelaah,twk.pembatasan-hak
+b52-020,20,91,112,TWK,Konteks Unit Kerja Kementerian Pendidikan - Paket 52.20,B,siap,ditelaah,twk.musyawarah
+b52-021,21,91,112,TWK,Studi Kasus Publik #52-21,C,siap,ditelaah,twk.persatuan-dalam-kebinekaan
+b52-022,22,91,112,TWK,Konteks Unit Kerja Kementerian Pertanian - Paket 52.22,A,siap,ditelaah,twk.pembentukan-undang-undang
+b52-023,23,91,112,TWK,Studi Kasus Publik #52-23,D,siap,ditelaah,twk.kalimat-efektif
+b52-024,24,91,112,TWK,Konteks Unit Kerja Kementerian Dalam Negeri - Paket 52.24,C,siap,ditelaah,twk.sumpah-pemuda
+b52-025,25,92,112,TWK,Studi Kasus Publik #52-25,B,siap,ditelaah,twk.wilayah-perbatasan
+b52-026,26,92,112,TWK,Konteks Unit Kerja Otoritas Jasa Keuangan - Paket 52.26,C,siap,ditelaah,twk.keadilan-sosial
+b52-027,27,92,112,TWK,Studi Kasus Publik #52-27,D,siap,ditelaah,twk.konflik-kepentingan
+b52-028,28,92,112,TWK,Konteks Unit Kerja Kementerian Perhubungan - Paket 52.28,C,siap,ditelaah,twk.penguasaan-sumber-daya
+b52-029,29,92,112,TWK,Studi Kasus Publik #52-29,B,siap,ditelaah,twk.rengasdengklok
+b52-030,30,93,112,TWK,Konteks Unit Kerja Badan Riset dan Inovasi Nasional - Paket 52.30,A,siap,ditelaah,twk.kalimat-efektif
+b52-031,31,93,112,TIU,Tes Intelegensi Umum (TIU),B,siap,ditelaah,tiu.penalaran-logis
+b52-032,32,93,112,TIU,Tes Intelegensi Umum (TIU),E,siap,ditelaah,tiu.kecepatan-dan-jarak
+b52-033,33,93,112,TIU,Tes Intelegensi Umum (TIU),B,siap,ditelaah,tiu.analogi-verbal
+b52-034,34,93,112,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.penalaran-analitis
+b52-035,35,94,112,TIU,Tes Intelegensi Umum (TIU),D,siap,ditelaah,tiu.peluang
+b52-036,36,94,112,TIU,Tes Intelegensi Umum (TIU),D,siap,ditelaah,tiu.deret-bilangan
+b52-037,37,94,112,TIU,Tes Intelegensi Umum (TIU),B,siap,ditelaah,tiu.perbandingan-kuantitatif
+b52-038,38,94,112,TIU,Tes Intelegensi Umum (TIU),D,siap,ditelaah,tiu.penalaran-logis
+b52-039,39,94,112,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.kecepatan-dan-jarak
+b52-040,40,95,112,TIU,Tes Intelegensi Umum (TIU),A,siap,ditelaah,tiu.analogi-verbal
+b52-041,41,95,113,TIU,Tes Intelegensi Umum (TIU),E,siap,ditelaah,tiu.penalaran-analitis
+b52-042,42,95,113,TIU,Tes Intelegensi Umum (TIU),A,siap,ditelaah,tiu.peluang
+b52-043,43,95,113,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.deret-bilangan
+b52-044,44,95,113,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.perbandingan-kuantitatif
+b52-045,45,96,113,TIU,Tes Intelegensi Umum (TIU),D,siap,ditelaah,tiu.penalaran-logis
+b52-046,46,96,113,TIU,Tes Intelegensi Umum (TIU),A,siap,ditelaah,tiu.kecepatan-dan-jarak
+b52-047,47,96,113,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.analogi-verbal
+b52-048,48,96,113,TIU,Tes Intelegensi Umum (TIU),E,siap,ditelaah,tiu.penalaran-analitis
+b52-049,49,96,113,TIU,Tes Intelegensi Umum (TIU),B,siap,ditelaah,tiu.peluang
+b52-050,50,97,113,TIU,Tes Intelegensi Umum (TIU),E,siap,ditelaah,tiu.deret-bilangan
+b52-051,51,97,113,TIU,Tes Intelegensi Umum (TIU),B,siap,ditelaah,tiu.perbandingan-kuantitatif
+b52-052,52,97,113,TIU,Tes Intelegensi Umum (TIU),D,siap,ditelaah,tiu.penalaran-logis
+b52-053,53,97,113,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.kecepatan-dan-jarak
+b52-054,54,97,113,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.analogi-verbal
+b52-055,55,98,113,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.penalaran-analitis
+b52-056,56,98,113,TIU,Tes Intelegensi Umum (TIU),B,siap,ditelaah,tiu.peluang
+b52-057,57,98,113,TIU,Tes Intelegensi Umum (TIU),E,siap,ditelaah,tiu.deret-bilangan
+b52-058,58,98,113,TIU,Tes Intelegensi Umum (TIU),D,siap,ditelaah,tiu.perbandingan-kuantitatif
+b52-059,59,98,113,TIU,Tes Intelegensi Umum (TIU),B,siap,ditelaah,tiu.penalaran-logis
+b52-060,60,99,113,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.kecepatan-dan-jarak
+b52-061,61,99,113,TIU,Tes Intelegensi Umum (TIU),D,siap,ditelaah,tiu.analogi-verbal
+b52-062,62,99,113,TIU,Tes Intelegensi Umum (TIU),A,siap,ditelaah,tiu.penalaran-analitis
+b52-063,63,99,113,TIU,Tes Intelegensi Umum (TIU),C,siap,ditelaah,tiu.peluang
+b52-064,64,99,113,TIU,Tes Intelegensi Umum (TIU),D,siap,ditelaah,tiu.deret-bilangan
+b52-065,65,100,113,TIU,Tes Intelegensi Umum (TIU),E,siap,ditelaah,tiu.perbandingan-kuantitatif
+b52-066,66,100,113,TKP,Situasi Pelayanan & Kinerja Kementerian Hukum dan HAM #52.66,B,siap,ditelaah,tkp.pemanfaatan-tik
+b52-067,67,100,113,TKP,Situasi Pelayanan & Kinerja Pemerintah Provinsi #52.67,B,siap,ditelaah,tkp.tanggung-jawab-kerja
+b52-068,68,100,113,TKP,Situasi Pelayanan & Kinerja Pemerintah Kabupaten #52.68,C,siap,ditelaah,tkp.sikap-inklusif
+b52-069,69,101,113,TKP,Situasi Pelayanan & Kinerja Otoritas Jasa Keuangan #52.69,E,siap,ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b52-070,70,101,113,TKP,Situasi Pelayanan & Kinerja Badan Pemeriksa Keuangan #52.70,D,siap,ditelaah,tkp.koordinasi-lintas-unit
+b52-071,71,101,114,TKP,Situasi Pelayanan & Kinerja Kementerian Kesehatan #52.71,B,siap,ditelaah,tkp.adaptasi-dalam-keberagaman
+b52-072,72,101,114,TKP,Situasi Pelayanan & Kinerja Kementerian Pendidikan #52.72,C,siap,ditelaah,tkp.pemanfaatan-tik
+b52-073,73,102,114,TKP,Situasi Pelayanan & Kinerja Kementerian Perhubungan #52.73,B,siap,ditelaah,tkp.tanggung-jawab-kerja
+b52-074,74,102,114,TKP,Situasi Pelayanan & Kinerja Badan Pusat Statistik #52.74,C,siap,ditelaah,tkp.sikap-inklusif
+b52-075,75,102,114,TKP,Situasi Pelayanan & Kinerja Kementerian Luar Negeri #52.75,C,siap,ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b52-076,76,102,114,TKP,Situasi Pelayanan & Kinerja Kementerian Pertanian #52.76,B,siap,ditelaah,tkp.koordinasi-lintas-unit
+b52-077,77,103,114,TKP,Situasi Pelayanan & Kinerja Badan Riset dan Inovasi Nasional #52.77,B,siap,ditelaah,tkp.adaptasi-dalam-keberagaman
+b52-078,78,103,114,TKP,Situasi Pelayanan & Kinerja Kementerian Keuangan #52.78,A,siap,ditelaah,tkp.pemanfaatan-tik
+b52-079,79,103,114,TKP,Situasi Pelayanan & Kinerja Badan Kepegawaian Negara #52.79,C,siap,ditelaah,tkp.tanggung-jawab-kerja
+b52-080,80,103,114,TKP,Situasi Pelayanan & Kinerja Kementerian Dalam Negeri #52.80,E,siap,ditelaah,tkp.sikap-inklusif
+b52-081,81,104,114,TKP,Situasi Pelayanan & Kinerja Kementerian Hukum dan HAM #52.81,D,siap,ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b52-082,82,104,114,TKP,Situasi Pelayanan & Kinerja Pemerintah Provinsi #52.82,C,siap,ditelaah,tkp.koordinasi-lintas-unit
+b52-083,83,104,114,TKP,Situasi Pelayanan & Kinerja Pemerintah Kabupaten #52.83,B,siap,ditelaah,tkp.adaptasi-dalam-keberagaman
+b52-084,84,104,114,TKP,Situasi Pelayanan & Kinerja Otoritas Jasa Keuangan #52.84,D,siap,ditelaah,tkp.pemanfaatan-tik
+b52-085,85,105,114,TKP,Situasi Pelayanan & Kinerja Badan Pemeriksa Keuangan #52.85,B,siap,ditelaah,tkp.tanggung-jawab-kerja
+b52-086,86,105,114,TKP,Situasi Pelayanan & Kinerja Kementerian Kesehatan #52.86,E,siap,ditelaah,tkp.sikap-inklusif
+b52-087,87,105,114,TKP,Situasi Pelayanan & Kinerja Kementerian Pendidikan #52.87,D,siap,ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b52-088,88,105,114,TKP,Situasi Pelayanan & Kinerja Kementerian Perhubungan #52.88,E,siap,ditelaah,tkp.koordinasi-lintas-unit
+b52-089,89,106,114,TKP,Situasi Pelayanan & Kinerja Badan Pusat Statistik #52.89,B,siap,ditelaah,tkp.adaptasi-dalam-keberagaman
+b52-090,90,106,114,TKP,Situasi Pelayanan & Kinerja Kementerian Luar Negeri #52.90,C,siap,ditelaah,tkp.pemanfaatan-tik
+b52-091,91,106,114,TKP,Situasi Pelayanan & Kinerja Kementerian Pertanian #52.91,C,siap,ditelaah,tkp.tanggung-jawab-kerja
+b52-092,92,106,114,TKP,Situasi Pelayanan & Kinerja Badan Riset dan Inovasi Nasional #52.92,B,siap,ditelaah,tkp.sikap-inklusif
+b52-093,93,107,114,TKP,Situasi Pelayanan & Kinerja Kementerian Keuangan #52.93,B,siap,ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b52-094,94,107,114,TKP,Situasi Pelayanan & Kinerja Badan Kepegawaian Negara #52.94,E,siap,ditelaah,tkp.koordinasi-lintas-unit
+b52-095,95,107,114,TKP,Situasi Pelayanan & Kinerja Kementerian Dalam Negeri #52.95,C,siap,ditelaah,tkp.adaptasi-dalam-keberagaman
+b52-096,96,107,114,TKP,Situasi Pelayanan & Kinerja Kementerian Hukum dan HAM #52.96,B,siap,ditelaah,tkp.pemanfaatan-tik
+b52-097,97,108,114,TKP,Situasi Pelayanan & Kinerja Pemerintah Provinsi #52.97,A,siap,ditelaah,tkp.tanggung-jawab-kerja
+b52-098,98,108,115,TKP,Situasi Pelayanan & Kinerja Pemerintah Kabupaten #52.98,B,siap,ditelaah,tkp.sikap-inklusif
+b52-099,99,108,115,TKP,Situasi Pelayanan & Kinerja Otoritas Jasa Keuangan #52.99,D,siap,ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b52-100,100,108,115,TKP,Situasi Pelayanan & Kinerja Badan Pemeriksa Keuangan #52.100,A,siap,ditelaah,tkp.koordinasi-lintas-unit
+b52-101,101,109,115,TKP,Situasi Pelayanan & Kinerja Kementerian Kesehatan #52.101,D,siap,ditelaah,tkp.adaptasi-dalam-keberagaman
+b52-102,102,109,115,TKP,Situasi Pelayanan & Kinerja Kementerian Pendidikan #52.102,A,siap,ditelaah,tkp.pemanfaatan-tik
+b52-103,103,109,115,TKP,Situasi Pelayanan & Kinerja Kementerian Perhubungan #52.103,C,siap,ditelaah,tkp.tanggung-jawab-kerja
+b52-104,104,109,115,TKP,Situasi Pelayanan & Kinerja Badan Pusat Statistik #52.104,E,siap,ditelaah,tkp.sikap-inklusif
+b52-105,105,110,115,TKP,Situasi Pelayanan & Kinerja Kementerian Luar Negeri #52.105,B,siap,ditelaah,tkp.respons-terhadap-kebutuhan-warga
+b52-106,106,110,115,TKP,Situasi Pelayanan & Kinerja Kementerian Pertanian #52.106,E,siap,ditelaah,tkp.koordinasi-lintas-unit
+b52-107,107,110,115,TKP,Situasi Pelayanan & Kinerja Badan Riset dan Inovasi Nasional #52.107,D,siap,ditelaah,tkp.adaptasi-dalam-keberagaman
+b52-108,108,110,115,TKP,Situasi Pelayanan & Kinerja Kementerian Keuangan #52.108,A,siap,ditelaah,tkp.pemanfaatan-tik
+b52-109,109,111,115,TKP,Situasi Pelayanan & Kinerja Badan Kepegawaian Negara #52.109,E,siap,ditelaah,tkp.tanggung-jawab-kerja
+b52-110,110,111,115,TKP,Situasi Pelayanan & Kinerja Kementerian Dalam Negeri #52.110,E,siap,ditelaah,tkp.sikap-inklusif

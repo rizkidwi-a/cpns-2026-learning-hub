@@ -49,6 +49,56 @@
     "kelompok": "Integritas",
     "nama": "Pengendalian gratifikasi"
   },
+  "twk.aset-negara": {
+    "subtes": "twk",
+    "kelompok": "Integritas",
+    "nama": "Pengamanan dan penggunaan aset negara"
+  },
+  "twk.rela-berkorban": {
+    "subtes": "twk",
+    "kelompok": "Bela negara",
+    "nama": "Rela berkorban untuk kepentingan bersama"
+  },
+  "twk.pembatasan-hak": {
+    "subtes": "twk",
+    "kelompok": "Pilar negara",
+    "nama": "Hak dan pembatasan kebebasan"
+  },
+  "twk.musyawarah": {
+    "subtes": "twk",
+    "kelompok": "Pancasila",
+    "nama": "Musyawarah dan pengambilan keputusan"
+  },
+  "twk.pembentukan-undang-undang": {
+    "subtes": "twk",
+    "kelompok": "Pilar negara",
+    "nama": "Pembentukan undang-undang"
+  },
+  "twk.sumpah-pemuda": {
+    "subtes": "twk",
+    "kelompok": "Sejarah nasional",
+    "nama": "Sumpah Pemuda dan identitas kebangsaan"
+  },
+  "twk.wilayah-perbatasan": {
+    "subtes": "twk",
+    "kelompok": "Nasionalisme",
+    "nama": "Pembangunan wilayah perbatasan"
+  },
+  "twk.penguasaan-sumber-daya": {
+    "subtes": "twk",
+    "kelompok": "Pilar negara",
+    "nama": "Penguasaan sumber daya alam oleh negara"
+  },
+  "twk.rengasdengklok": {
+    "subtes": "twk",
+    "kelompok": "Sejarah nasional",
+    "nama": "Peristiwa Rengasdengklok"
+  },
+  "tiu.peluang": {
+    "subtes": "tiu",
+    "kelompok": "Numerik",
+    "nama": "Peluang kejadian"
+  },
   "tiu.penalaran-logis": {
     "subtes": "tiu",
     "kelompok": "Verbal",
