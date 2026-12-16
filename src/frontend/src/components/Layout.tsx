@@ -1,4 +1,3 @@
-import { RequireSignIn } from "@/components/InternetIdentity";
 import { JamFokus } from "@/components/JamFokus";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,8 +10,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Toaster } from "@/components/ui/sonner";
-import { useInternetIdentity } from "@caffeineai/core-infrastructure";
-import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet } from "@tanstack/react-router";
 import {
   BookOpen,
@@ -21,23 +18,10 @@ import {
   History,
   House,
   ListChecks,
-  Loader2,
-  LogIn,
-  LogOut,
   Menu,
-  ShieldCheck,
   X,
 } from "lucide-react";
-import {
-  type ReactNode,
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
-import { toast } from "sonner";
+import { useState, useSyncExternalStore } from "react";
 
 const NAV_ITEMS = [
   { to: "/", label: "Beranda", id: "beranda", icon: House },
@@ -61,171 +45,6 @@ function getDesktopSnapshot() {
 
 function getServerSnapshot() {
   return false;
-}
-
-const LoginRequestContext = createContext<(() => Promise<void>) | null>(null);
-
-function showLoginError() {
-  toast.error(() => <span data-ocid="auth.error_state">Gagal masuk</span>, {
-    id: "auth-login-error",
-    description:
-      "Layanan masuk mungkin sedang tidak tersedia. Silakan coba lagi nanti.",
-    duration: 5000,
-    className: "pointer-events-none",
-    classNames: { cancelButton: "pointer-events-auto" },
-    cancel: { label: "Tutup", onClick: () => undefined },
-  });
-}
-
-function useLoginRequest() {
-  const { login, isAuthenticated, isLoggingIn, isLoginError, loginError } =
-    useInternetIdentity();
-  // Track at the layout level: the clicked button may unmount during login.
-  const pendingAttempt = useRef<{
-    hadLoginError: boolean;
-    previousError: Error | undefined;
-  } | null>(null);
-
-  useEffect(() => {
-    const attempt = pendingAttempt.current;
-    if (!attempt) return;
-    if (isAuthenticated) {
-      pendingAttempt.current = null;
-      return;
-    }
-    if (isLoggingIn) attempt.hadLoginError = false;
-    if (
-      isLoginError &&
-      (!attempt.hadLoginError || loginError !== attempt.previousError)
-    ) {
-      pendingAttempt.current = null;
-      showLoginError();
-    }
-  }, [isAuthenticated, isLoggingIn, isLoginError, loginError]);
-
-  return async () => {
-    const attempt = { hadLoginError: isLoginError, previousError: loginError };
-    pendingAttempt.current = attempt;
-    try {
-      await login();
-    } catch {
-      if (pendingAttempt.current !== attempt) return;
-      pendingAttempt.current = null;
-      showLoginError();
-    }
-  };
-}
-
-/** Tombol Masuk/Keluar dengan Internet Identity. */
-export function AuthButton({
-  className,
-  inTopbar = false,
-  inShell = false,
-  onAction,
-}: {
-  className?: string;
-  inTopbar?: boolean;
-  inShell?: boolean;
-  onAction?: () => void;
-}) {
-  const { clear, isAuthenticated, isInitializing, isLoggingIn } =
-    useInternetIdentity();
-  const requestLogin = useContext(LoginRequestContext);
-  const queryClient = useQueryClient();
-  const busy = isInitializing || isLoggingIn;
-
-  let label = isAuthenticated ? "Keluar" : "Masuk";
-  if (isInitializing) label = "Memuat…";
-  else if (isLoggingIn) label = inTopbar ? "Masuk…" : "Menghubungkan…";
-
-  return (
-    <Button
-      type="button"
-      data-ocid={isAuthenticated ? "auth.logout_button" : "auth.login_button"}
-      variant={
-        inShell
-          ? isAuthenticated
-            ? "sidebar-outline"
-            : "sidebar"
-          : isAuthenticated
-            ? "outline"
-            : "default"
-      }
-      disabled={busy}
-      onClick={() => {
-        if (isAuthenticated) {
-          void queryClient.cancelQueries();
-          queryClient.clear();
-          clear();
-        } else {
-          void requestLogin?.();
-        }
-        onAction?.();
-      }}
-      className={className}
-    >
-      {busy ? (
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-      ) : isAuthenticated ? (
-        <LogOut className="h-4 w-4" aria-hidden="true" />
-      ) : (
-        <LogIn className="h-4 w-4" aria-hidden="true" />
-      )}
-      {label}
-    </Button>
-  );
-}
-
-/** Pembatas halaman pribadi: tampilkan ajakan masuk bila belum login. */
-export function SignInRequired({
-  children,
-  title = "Masuk untuk melanjutkan",
-  description = "Riwayat tryout Anda tersimpan secara pribadi dan hanya dapat dilihat setelah masuk dengan Internet Identity.",
-}: {
-  children: ReactNode;
-  title?: string;
-  description?: string;
-}) {
-  const { isInitializing, isLoggingIn } = useInternetIdentity();
-  if (isInitializing || isLoggingIn) {
-    return (
-      <output
-        data-ocid="auth.loading_state"
-        className="mx-auto flex max-w-[1160px] items-center gap-2 px-4 py-12 text-sm text-muted-foreground md:px-8"
-      >
-        <Loader2
-          className="size-4 animate-spin text-primary"
-          aria-hidden="true"
-        />
-        Memuat sesi Anda…
-      </output>
-    );
-  }
-
-  return (
-    <RequireSignIn
-      fallback={
-        <section
-          aria-label="Masuk"
-          data-ocid="auth.panel"
-          className="px-4 py-16 md:py-24"
-        >
-          <div className="mx-auto flex max-w-md animate-fade-up flex-col items-center gap-4 rounded-lg border border-border bg-card p-8 text-center shadow-card">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
-              <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
-            <p className="leading-relaxed text-muted-foreground">
-              {description}
-            </p>
-            <AuthButton className="w-full" />
-          </div>
-        </section>
-      }
-    >
-      {children}
-    </RequireSignIn>
-  );
 }
 
 function Brand({ onClick }: { onClick?: () => void }) {
@@ -290,6 +109,23 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+function StatusLokal() {
+  return (
+    <div className="border-t border-sidebar-border pt-3">
+      <p className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.13em] text-sidebar-foreground">
+        <span
+          className="size-1.5 shrink-0 rounded-full bg-sidebar-mark"
+          aria-hidden="true"
+        />
+        Mode lokal
+      </p>
+      <p className="mt-1 text-xs leading-relaxed text-sidebar-muted">
+        Riwayat tersimpan di browser ini.
+      </p>
+    </div>
+  );
+}
+
 function DesktopSidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-40 flex w-[var(--app-sidebar-width)] flex-col overflow-y-auto overscroll-contain bg-sidebar px-5 pb-5 pt-7 text-sidebar-foreground [scrollbar-width:thin]">
@@ -309,9 +145,7 @@ function DesktopSidebar() {
         <div className="w-full max-w-[184px]">
           <JamFokus />
         </div>
-        <div className="border-t border-sidebar-border pt-4">
-          <AuthButton inShell className="h-11 w-full" />
-        </div>
+        <StatusLokal />
       </div>
     </aside>
   );
@@ -324,77 +158,58 @@ function MobileTopbar() {
   return (
     <header className="sticky top-0 z-40 flex h-[var(--app-topbar-height)] shrink-0 items-center justify-between gap-2 border-b border-sidebar-border bg-sidebar px-3 text-sidebar-foreground min-[360px]:px-4 sm:px-6">
       <Brand />
-      <div className="flex shrink-0 items-center gap-2">
-        <AuthButton
-          inShell
-          inTopbar
-          className="h-11 px-2.5 max-[359px]:text-xs max-[359px]:[&>svg]:hidden sm:px-4"
-        />
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>
+          <Button
+            type="button"
+            variant="sidebar-outline"
+            size="icon"
+            className="size-11"
+            aria-label="Buka menu"
+            data-ocid="nav.menu.open_modal_button"
+          >
+            <Menu className="size-5" aria-hidden="true" />
+          </Button>
+        </SheetTrigger>
+        <SheetContent
+          side="right"
+          className="w-[min(22rem,calc(100%_-_1rem))] gap-5 overflow-y-auto overscroll-contain rounded-l-xl border-sidebar-border bg-sidebar p-5 text-sidebar-foreground shadow-elevated [&>button:last-child]:hidden"
+          data-ocid="nav.menu.sheet"
+        >
+          <SheetHeader className="shrink-0 gap-1 border-b border-sidebar-border p-0 pb-4 text-left">
+            <div className="pr-12">
+              <Brand onClick={close} />
+            </div>
+            <SheetTitle className="mt-3 font-mono text-xs font-semibold uppercase tracking-[0.13em] text-sidebar-foreground">
+              Ruang belajar
+            </SheetTitle>
+            <SheetDescription className="text-sidebar-muted">
+              Persiapan SKD CPNS 2026
+            </SheetDescription>
+          </SheetHeader>
+          <SheetClose asChild>
             <Button
               type="button"
-              variant="sidebar-outline"
               size="icon"
-              className="size-11"
-              aria-label="Buka menu"
-              data-ocid="nav.menu.open_modal_button"
+              variant="sidebar-outline"
+              aria-label="Tutup menu"
+              className="absolute right-4 top-5 size-11"
             >
-              <Menu className="size-5" aria-hidden="true" />
+              <X className="size-5" aria-hidden="true" />
             </Button>
-          </SheetTrigger>
-          <SheetContent
-            side="right"
-            className="w-[min(22rem,calc(100%_-_1rem))] gap-5 overflow-y-auto overscroll-contain rounded-l-xl border-sidebar-border bg-sidebar p-5 text-sidebar-foreground shadow-elevated [&>button:last-child]:hidden"
-            data-ocid="nav.menu.sheet"
-          >
-            <SheetHeader className="shrink-0 gap-1 border-b border-sidebar-border p-0 pb-4 text-left">
-              <div className="pr-12">
-                <Brand onClick={close} />
-              </div>
-              <SheetTitle className="mt-3 font-mono text-xs font-semibold uppercase tracking-[0.13em] text-sidebar-foreground">
-                Ruang belajar
-              </SheetTitle>
-              <SheetDescription className="text-sidebar-muted">
-                Persiapan SKD CPNS 2026
-              </SheetDescription>
-            </SheetHeader>
-            <SheetClose asChild>
-              <Button
-                type="button"
-                size="icon"
-                variant="sidebar-outline"
-                aria-label="Tutup menu"
-                className="absolute right-4 top-5 size-11"
-              >
-                <X className="size-5" aria-hidden="true" />
-              </Button>
-            </SheetClose>
-            <Navigation onNavigate={close} />
-            <div className="mt-auto flex shrink-0 flex-col gap-4">
-              <JamFokus />
-              <div className="border-t border-sidebar-border pt-4">
-                <AuthButton inShell className="h-11 w-full" onAction={close} />
-              </div>
-            </div>
-          </SheetContent>
-        </Sheet>
-      </div>
+          </SheetClose>
+          <Navigation onNavigate={close} />
+          <div className="mt-auto flex shrink-0 flex-col gap-4">
+            <JamFokus />
+            <StatusLokal />
+          </div>
+        </SheetContent>
+      </Sheet>
     </header>
   );
 }
 
 export function Layout() {
-  const requestLogin = useLoginRequest();
-
-  return (
-    <LoginRequestContext.Provider value={requestLogin}>
-      <LayoutContent />
-    </LoginRequestContext.Provider>
-  );
-}
-
-function LayoutContent() {
   const isDesktop = useSyncExternalStore(
     subscribeToDesktop,
     getDesktopSnapshot,
@@ -436,5 +251,3 @@ function LayoutContent() {
     </div>
   );
 }
-
-export default Layout;

@@ -1,27 +1,19 @@
-import { type ResultSummary, Subtest } from "@/backend";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useMyResults } from "@/hooks/useQueries";
-import { SUBTESTS, SUBTEST_ORDER, formatDateTime } from "@/lib/cpns";
+import { SKD, SUBTESTS, SUBTEST_ORDER } from "@/lib/cpns";
+import { namaPaket } from "@/lib/paket";
+import { type RingkasanBab, riwayatBab } from "@/lib/tryoutBab";
 import { Link } from "@tanstack/react-router";
-import {
-  AlertTriangle,
-  ChevronRight,
-  ClipboardList,
-  History,
-  RotateCcw,
-} from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { ClipboardList, History, RotateCcw } from "lucide-react";
 
-function subScore(
-  r: ResultSummary,
-  s: Subtest,
-): { score: bigint; ok: boolean } {
-  if (s === Subtest.twk) return { score: r.twkScore, ok: r.twkPassed };
-  if (s === Subtest.tiu) return { score: r.tiuScore, ok: r.tiuPassed };
-  return { score: r.tkpScore, ok: r.tkpPassed };
+function lulus(result: RingkasanBab) {
+  return SUBTEST_ORDER.every((s) => result[s] >= SUBTESTS[s].passingGrade);
 }
+
+const formatWaktu = new Intl.DateTimeFormat("id-ID", {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
 
 function StatusBadge({ passed }: { passed: boolean }) {
   return (
@@ -38,86 +30,85 @@ function StatusBadge({ passed }: { passed: boolean }) {
   );
 }
 
-function ResultRow({
-  result,
-  index,
-}: { result: ResultSummary; index: number }) {
+function ResultRow({ result, index }: { result: RingkasanBab; index: number }) {
+  const passed = lulus(result);
+  const nama = namaPaket(result.bab);
+  const waktu = new Date(result.waktu);
   return (
-    <li>
-      <Link
-        to="/hasil/$resultId"
-        params={{ resultId: result.id.toString() }}
-        data-ocid={`riwayat.item.${index}`}
-        className="group flex flex-col gap-4 rounded-[12px] border border-border bg-card p-3.5 transition-colors duration-200 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex-row md:items-center md:gap-4 md:p-5"
+    <li
+      data-ocid={`riwayat.item.${index}`}
+      className="flex flex-col gap-4 rounded-[12px] border border-border bg-card p-3.5 md:flex-row md:items-center md:p-5"
+    >
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2.5 md:w-40 md:shrink-0 md:flex-col md:items-start xl:w-48">
+        <div className="min-w-0">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+            {nama}
+          </p>
+          <p className="mt-1 text-sm font-semibold text-foreground">
+            {Number.isNaN(waktu.getTime()) ? (
+              "Tanggal tidak tersedia"
+            ) : (
+              <time dateTime={waktu.toISOString()}>
+                {formatWaktu.format(waktu)}
+              </time>
+            )}
+          </p>
+        </div>
+        <StatusBadge passed={passed} />
+      </div>
+
+      <dl className="grid min-w-0 flex-1 grid-cols-4 divide-x divide-border">
+        {SUBTEST_ORDER.map((s) => {
+          const info = SUBTESTS[s];
+          const score = result[s];
+          const ok = score >= info.passingGrade;
+          return (
+            <div key={s} className="min-w-0 px-2 py-1 sm:px-3">
+              <dt
+                className={`font-mono text-xs font-semibold ${info.textClass}`}
+              >
+                {info.code}
+              </dt>
+              <dd
+                className={`mt-0.5 text-base font-bold tabular-nums sm:text-lg ${ok ? "text-foreground" : "text-destructive"}`}
+              >
+                {score.toString()}
+              </dd>
+            </div>
+          );
+        })}
+        <div className="min-w-0 rounded-r-[6px] bg-muted/50 px-2 py-1 text-primary sm:px-3">
+          <dt className="font-mono text-xs font-semibold">Total</dt>
+          <dd className="mt-0.5 text-base font-bold tabular-nums sm:text-lg">
+            {result.total.toString()}
+          </dd>
+        </div>
+      </dl>
+
+      <Button
+        asChild
+        variant="outline"
+        className="min-h-11 shrink-0 self-start rounded-[6px] shadow-none md:self-center"
+        data-ocid={`riwayat.ulangi_button.${index}`}
       >
-        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2.5 md:w-40 md:shrink-0 md:flex-col md:items-start xl:w-48">
-          <div className="min-w-0">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
-              Tryout SKD
-            </p>
-            <p className="mt-1 text-sm font-semibold text-foreground">
-              {formatDateTime(result.createdAt)}
-            </p>
-          </div>
-          <span className="md:hidden">
-            <StatusBadge passed={result.passed} />
-          </span>
-        </div>
-
-        <dl className="grid min-w-0 flex-1 grid-cols-4 divide-x divide-border">
-          {SUBTEST_ORDER.map((s) => {
-            const info = SUBTESTS[s];
-            const { score, ok } = subScore(result, s);
-            return (
-              <div key={s} className="min-w-0 px-2 py-1 sm:px-3">
-                <dt
-                  className={`font-mono text-xs font-semibold ${info.textClass}`}
-                >
-                  {info.code}
-                </dt>
-                <dd
-                  className={`mt-0.5 text-base font-bold tabular-nums sm:text-lg ${ok ? "text-foreground" : "text-destructive"}`}
-                >
-                  {score.toString()}
-                </dd>
-              </div>
-            );
-          })}
-          <div className="min-w-0 rounded-r-[6px] bg-muted/50 px-2 py-1 text-primary sm:px-3">
-            <dt className="font-mono text-xs font-semibold">Total</dt>
-            <dd className="mt-0.5 text-base font-bold tabular-nums sm:text-lg">
-              {result.total.toString()}
-            </dd>
-          </div>
-        </dl>
-
-        <div className="hidden shrink-0 items-center gap-2 md:flex">
-          <StatusBadge passed={result.passed} />
-          <ChevronRight
-            aria-hidden="true"
-            className="h-5 w-5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
-          />
-        </div>
-      </Link>
+        <Link
+          to="/tryout/$slug"
+          params={{ slug: `bab-${result.bab}` }}
+          aria-label={`Ulangi ${nama}`}
+        >
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          Ulangi Paket
+        </Link>
+      </Button>
     </li>
   );
 }
 
 export default function RiwayatPage() {
-  const { data, isLoading, isError, refetch, isFetching } = useMyResults();
-
-  useEffect(() => {
-    void refetch();
-  }, [refetch]);
-
-  const results = useMemo(
-    () =>
-      [...(data ?? [])].sort((a, b) =>
-        b.createdAt > a.createdAt ? 1 : b.createdAt < a.createdAt ? -1 : 0,
-      ),
-    [data],
-  );
-  const passedCount = results.filter((r) => r.passed).length;
+  const results = riwayatBab()
+    .sort((a, b) => b.waktu - a.waktu)
+    .slice(0, 50);
+  const passedCount = results.filter(lulus).length;
 
   return (
     <section
@@ -140,6 +131,10 @@ export default function RiwayatPage() {
               ? `${results.length} tryout tercatat · ${passedCount} memenuhi ambang batas`
               : "Pantau perkembangan nilai SKD Anda dari setiap tryout."}
           </p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            Hanya ringkasan 50 skor terakhir yang disimpan di browser perangkat
+            ini. Riwayat tidak menyimpan jawaban atau pembahasan.
+          </p>
         </div>
         {results.length > 0 && (
           <Button
@@ -152,45 +147,7 @@ export default function RiwayatPage() {
         )}
       </header>
 
-      {isLoading ? (
-        <ul
-          data-ocid="riwayat.loading_state"
-          className="space-y-3"
-          aria-busy="true"
-        >
-          {Array.from({ length: 4 }, (_, i) => `skeleton-${i}`).map((id) => (
-            <li key={id}>
-              <Skeleton className="h-32 w-full rounded-[12px] md:h-24" />
-            </li>
-          ))}
-        </ul>
-      ) : isError ? (
-        <div
-          data-ocid="riwayat.error_state"
-          className="flex flex-col items-center rounded-[12px] border border-border bg-card px-6 py-12 text-center"
-        >
-          <span className="mb-4 grid h-12 w-12 place-items-center rounded-[6px] bg-destructive/10 text-destructive">
-            <AlertTriangle className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <h2 className="font-display text-xl font-semibold text-foreground">
-            Gagal memuat riwayat tryout
-          </h2>
-          <p className="mt-1 max-w-md text-sm text-muted-foreground">
-            Periksa koneksi Anda lalu coba lagi.
-          </p>
-          <Button
-            type="button"
-            variant="outline"
-            className="mt-5 min-h-11 rounded-[6px] shadow-none"
-            onClick={() => void refetch()}
-            disabled={isFetching}
-            data-ocid="riwayat.retry_button"
-          >
-            <RotateCcw className="mr-2 h-4 w-4" aria-hidden="true" />
-            {isFetching ? "Memuat ulang…" : "Coba Lagi"}
-          </Button>
-        </div>
-      ) : results.length === 0 ? (
+      {results.length === 0 ? (
         <div
           data-ocid="riwayat.empty_state"
           className="flex flex-col items-center rounded-[12px] border border-border bg-card px-6 py-12 text-center md:py-16"
@@ -202,8 +159,9 @@ export default function RiwayatPage() {
             Belum ada riwayat tryout
           </h2>
           <p className="mt-2 max-w-md text-sm text-muted-foreground">
-            Kerjakan tryout SKD 110 soal dalam 100 menit. Hasil dan pembahasan
-            akan tersimpan di sini.
+            Kerjakan tryout SKD {SKD.totalQuestions} soal dalam{" "}
+            {SKD.durationMinutes} menit. Ringkasan skor muncul di sini jika
+            penyimpanan browser tersedia.
           </p>
           <Button
             asChild
@@ -216,7 +174,11 @@ export default function RiwayatPage() {
       ) : (
         <ul data-ocid="riwayat.list" className="space-y-3">
           {results.map((r, i) => (
-            <ResultRow key={r.id.toString()} result={r} index={i + 1} />
+            <ResultRow
+              key={`${r.waktu}-${r.bab}-${i}`}
+              result={r}
+              index={i + 1}
+            />
           ))}
         </ul>
       )}

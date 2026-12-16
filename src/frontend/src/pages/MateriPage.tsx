@@ -25,10 +25,8 @@ import {
   UsersRound,
   Zap,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 
 const SKELETON_IDS = Array.from({ length: 6 }, (_, i) => `skeleton-${i}`);
-const CONNECTION_GRACE_MS = 5_000;
 
 const SUBTEST_SECTION: Record<Subtest, CheatsheetSection> = {
   [Subtest.twk]: CheatsheetSection.twk,
@@ -77,7 +75,7 @@ function RetryState({
       </span>
       <h3 className="mt-3 font-display text-lg font-semibold">{title}</h3>
       <p className="mt-1 max-w-md text-sm text-muted-foreground">
-        {errorMessage(error)}
+        {errorMessage(error)}. Silakan coba lagi.
       </p>
       <Button
         type="button"
@@ -165,44 +163,6 @@ function EmptySubtest({ subtest }: { subtest: Subtest }) {
       >
         <Link to="/latihan">Mulai Latihan Soal</Link>
       </Button>
-    </div>
-  );
-}
-
-function ConnectionState() {
-  return (
-    <div
-      data-ocid="materi.connection.panel"
-      className="flex flex-col items-center rounded-[12px] border border-border bg-card px-6 py-10 text-center sm:py-12"
-    >
-      <span className="grid h-11 w-11 place-items-center rounded-[6px] border border-border bg-muted/40 text-primary">
-        <BookOpen className="h-5 w-5" aria-hidden="true" />
-      </span>
-      <h2 className="mt-4 font-display text-lg font-bold sm:text-xl">
-        Materi belum terhubung
-      </h2>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-        Topik dan lembar cheatsheet belum dapat dimuat. Anda bisa membuka
-        latihan atau memuat ulang halaman ini.
-      </p>
-      <div className="mt-5 flex w-full flex-col justify-center gap-2 sm:w-auto sm:flex-row">
-        <Button
-          asChild
-          className="min-h-11 rounded-[6px] shadow-none"
-          data-ocid="materi.connection.primary_button"
-        >
-          <Link to="/latihan">Buka latihan</Link>
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-11 rounded-[6px] shadow-none"
-          onClick={() => window.location.reload()}
-          data-ocid="materi.connection.retry_button"
-        >
-          Coba lagi
-        </Button>
-      </div>
     </div>
   );
 }
@@ -313,15 +273,8 @@ function CheatsheetList({
 }
 
 export default function MateriPage() {
-  const {
-    data,
-    isPending,
-    fetchStatus,
-    isError,
-    error,
-    refetch,
-    isRefetching,
-  } = useListTopics();
+  const { data, isPending, isError, error, refetch, isRefetching } =
+    useListTopics();
   const search = useSearch({ from: "/materi" });
   const navigate = useNavigate({ from: "/materi" });
   const tab: MateriTab = search.tab ?? "twk";
@@ -329,27 +282,6 @@ export default function MateriPage() {
     tab === "hafalan" ? CheatsheetSection.kompilasi : CheatsheetSection[tab];
   const lembarQuery = useListLembar(activeSection);
   const topics = data ?? [];
-  const waitingForConnection =
-    isPending &&
-    fetchStatus === "idle" &&
-    lembarQuery.isPending &&
-    lembarQuery.fetchStatus === "idle";
-  const [graceElapsed, setGraceElapsed] = useState(false);
-
-  useEffect(() => {
-    if (!waitingForConnection) {
-      setGraceElapsed(false);
-      return;
-    }
-
-    const timer = window.setTimeout(
-      () => setGraceElapsed(true),
-      CONNECTION_GRACE_MS,
-    );
-    return () => window.clearTimeout(timer);
-  }, [waitingForConnection]);
-
-  const showConnectionState = waitingForConnection && graceElapsed;
 
   const handleTabChange = (value: string) => {
     if (!isMateriTab(value)) return;
@@ -426,95 +358,84 @@ export default function MateriPage() {
           </TabsTrigger>
         </TabsList>
 
-        {showConnectionState ? (
-          MATERI_TABS.map((value) => (
-            <TabsContent key={value} value={value} className="mt-4 md:mt-5">
-              {value === tab && <ConnectionState />}
-            </TabsContent>
-          ))
-        ) : (
-          <>
-            {SUBTEST_ORDER.map((subtest) => {
-              const info = subtestInfo(subtest);
-              const items = topics.filter((t) => t.subtest === subtest);
-              const section = SUBTEST_SECTION[subtest];
-              return (
-                <TabsContent
-                  key={subtest}
-                  value={SECTION_TAB[section]}
-                  className="mt-4 md:mt-5"
-                >
-                  <div className="mb-4 max-w-2xl">
-                    <h2 className="font-display text-lg font-bold tracking-tight sm:text-xl">
-                      {info.name} ({info.code})
-                    </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      {info.description} {info.questionCount} soal · ambang
-                      batas{" "}
-                      <span className="font-semibold text-foreground">
-                        {info.passingGrade}
-                      </span>
-                    </p>
-                  </div>
-                  {isPending ? (
-                    <div
-                      data-ocid="materi.loading_state"
-                      className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
-                    >
-                      {SKELETON_IDS.map((id) => (
-                        <Skeleton key={id} className="h-48 rounded-[12px]" />
-                      ))}
-                    </div>
-                  ) : isError ? (
-                    <RetryState
-                      ocid="materi.error_state"
-                      title="Materi gagal dimuat"
-                      error={error}
-                      onRetry={() => void refetch()}
-                      retrying={isRefetching}
-                    />
-                  ) : items.length === 0 ? (
-                    <EmptySubtest subtest={subtest} />
-                  ) : (
-                    <div
-                      data-ocid={`materi.${info.code.toLowerCase()}.list`}
-                      className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
-                    >
-                      {items.map((topic, i) => (
-                        <TopicCard
-                          key={topic.id.toString()}
-                          topic={topic}
-                          index={i + 1}
-                        />
-                      ))}
-                    </div>
-                  )}
-                  {section === activeSection && (
-                    <CheatsheetList section={section} query={lembarQuery} />
-                  )}
-                </TabsContent>
-              );
-            })}
-
-            <TabsContent value="hafalan" className="mt-4 md:mt-5">
-              <div className="max-w-2xl">
+        {SUBTEST_ORDER.map((subtest) => {
+          const info = subtestInfo(subtest);
+          const items = topics.filter((t) => t.subtest === subtest);
+          const section = SUBTEST_SECTION[subtest];
+          return (
+            <TabsContent
+              key={subtest}
+              value={SECTION_TAB[section]}
+              className="mt-4 md:mt-5"
+            >
+              <div className="mb-4 max-w-2xl">
                 <h2 className="font-display text-lg font-bold tracking-tight sm:text-xl">
-                  Hafalan Kilat
+                  {info.name} ({info.code})
                 </h2>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  Kompilasi angka, tanggal, dan rumus penting dari seluruh
-                  subtes untuk dihafal menjelang hari ujian.
+                  {info.description} {info.questionCount} soal · ambang batas{" "}
+                  <span className="font-semibold text-foreground">
+                    {info.passingGrade}
+                  </span>
                 </p>
               </div>
-              {tab === "hafalan" && (
-                <CheatsheetList
-                  section={CheatsheetSection.kompilasi}
-                  query={lembarQuery}
+              {isPending ? (
+                <div
+                  data-ocid="materi.loading_state"
+                  className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+                >
+                  {SKELETON_IDS.map((id) => (
+                    <Skeleton key={id} className="h-48 rounded-[12px]" />
+                  ))}
+                </div>
+              ) : isError ? (
+                <RetryState
+                  ocid="materi.error_state"
+                  title="Materi gagal dimuat"
+                  error={error}
+                  onRetry={() => void refetch()}
+                  retrying={isRefetching}
                 />
+              ) : items.length === 0 ? (
+                <EmptySubtest subtest={subtest} />
+              ) : (
+                <div
+                  data-ocid={`materi.${info.code.toLowerCase()}.list`}
+                  className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+                >
+                  {items.map((topic, i) => (
+                    <TopicCard
+                      key={topic.id.toString()}
+                      topic={topic}
+                      index={i + 1}
+                    />
+                  ))}
+                </div>
+              )}
+              {section === activeSection && (
+                <CheatsheetList section={section} query={lembarQuery} />
               )}
             </TabsContent>
-          </>
-        )}
+          );
+        })}
+
+        <TabsContent value="hafalan" className="mt-4 md:mt-5">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-lg font-bold tracking-tight sm:text-xl">
+              Hafalan Kilat
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              Kompilasi angka, tanggal, dan rumus penting dari seluruh subtes
+              untuk dihafal menjelang hari ujian.
+            </p>
+          </div>
+          {tab === "hafalan" && (
+            <CheatsheetList
+              section={CheatsheetSection.kompilasi}
+              query={lembarQuery}
+            />
+          )}
+        </TabsContent>
       </Tabs>
     </section>
   );

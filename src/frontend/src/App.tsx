@@ -1,5 +1,5 @@
 import { IsiPaket } from "@/components/IsiPaket";
-import { Layout, SignInRequired } from "@/components/Layout";
+import { Layout } from "@/components/Layout";
 import { validateMateriSearch } from "@/lib/cheatsheet";
 import { paketPenuh } from "@/lib/paket";
 import HasilPage from "@/pages/HasilPage";
@@ -11,7 +11,9 @@ import RiwayatPage from "@/pages/RiwayatPage";
 import TopicPage from "@/pages/TopicPage";
 import TryoutPage from "@/pages/TryoutPage";
 import {
+  Link,
   RouterProvider,
+  createHashHistory,
   createRootRoute,
   createRoute,
   createRouter,
@@ -79,7 +81,7 @@ function TryoutPaket() {
   ) : (
     <section className="container p-8">
       <h1>Tryout paket belum tersedia</h1>
-      <a href="/latihan">Kembali ke latihan</a>
+      <Link to="/latihan">Kembali ke latihan</Link>
     </section>
   );
 }
@@ -90,24 +92,10 @@ const hasilRoute = createRoute({
   component: HasilPage,
 });
 
-const hasilSavedRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/hasil/$resultId",
-  component: () => (
-    <SignInRequired description="Hasil tryout yang tersimpan hanya dapat dilihat oleh pemiliknya. Masuk untuk membuka hasil ini.">
-      <HasilPage />
-    </SignInRequired>
-  ),
-});
-
 const riwayatRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/riwayat",
-  component: () => (
-    <SignInRequired>
-      <RiwayatPage />
-    </SignInRequired>
-  ),
+  component: RiwayatPage,
 });
 
 const routeTree = rootRoute.addChildren([
@@ -119,11 +107,15 @@ const routeTree = rootRoute.addChildren([
   tryoutRoute,
   tryoutBabRoute,
   hasilRoute,
-  hasilSavedRoute,
   riwayatRoute,
 ]);
 
-const router = createRouter({ routeTree, scrollRestoration: true });
+// GitHub Pages melayani berkas statis: simpan rute setelah # agar bisa dimuat ulang.
+const router = createRouter({
+  routeTree,
+  history: createHashHistory(),
+  scrollRestoration: true,
+});
 
 declare module "@tanstack/react-router" {
   interface Register {

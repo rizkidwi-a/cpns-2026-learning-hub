@@ -77,7 +77,7 @@ export function PilihSubtes() {
                   </span>
                 </h3>
                 <img
-                  src={`/assets/images/${key}.svg`}
+                  src={`${import.meta.env.BASE_URL}assets/images/${key}.svg`}
                   alt=""
                   width={112}
                   height={112}

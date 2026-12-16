@@ -4,7 +4,6 @@ import { SKD, SUBTESTS, SUBTEST_ORDER } from "@/lib/cpns";
 import { paketPenuh } from "@/lib/paket";
 import { type RingkasanBab, riwayatBab } from "@/lib/tryoutBab";
 import { cn } from "@/lib/utils";
-import { useInternetIdentity } from "@caffeineai/core-infrastructure";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -97,7 +96,7 @@ function Hero() {
       </div>
       <figure className="w-full min-w-0 max-w-[380px] justify-self-center md:max-w-[560px] md:justify-self-end">
         <img
-          src="/assets/images/gedung-sate.svg"
+          src={`${import.meta.env.BASE_URL}assets/images/gedung-sate.svg`}
           width={560}
           height={300}
           alt="Ilustrasi bergaya gravir Gedung Sate dengan matahari jingga"
@@ -114,9 +113,7 @@ function Hero() {
 }
 
 function ProgresTryout() {
-  const { identity } = useInternetIdentity();
-  const owner = identity?.getPrincipal().toText() ?? "2vxsx-fae";
-  const history = riwayatBab(owner);
+  const history = riwayatBab();
   const best = history.reduce<RingkasanBab | undefined>(
     (current, row) => (!current || row.total > current.total ? row : current),
     undefined,
@@ -194,9 +191,7 @@ function ProgresTryout() {
       </ul>
       <div className="mt-3 border-t border-border">
         <Link
-          to="/tryout/$slug"
-          params={{ slug: "bab-59" }}
-          hash="riwayat-tryout"
+          to="/riwayat"
           className={cn(
             "inline-flex min-h-11 items-center gap-1.5 rounded-[7px] text-sm font-bold text-primary underline-offset-4 hover:underline",
             FOCUS_CLASS,

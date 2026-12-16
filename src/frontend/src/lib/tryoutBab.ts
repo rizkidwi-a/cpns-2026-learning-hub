@@ -1,16 +1,23 @@
 import {
-  type OptionKey,
-  type ScoreResult,
-  Subtest,
-  type TryoutQuestion,
-} from "@/backend";
-import { OPTION_KEYS, SUBTESTS } from "@/lib/cpns";
+  type LatestScore,
+  OPTION_KEYS,
+  SUBTESTS,
+  type SUBTEST_ORDER,
+} from "@/lib/cpns";
 import type { Paket } from "@/lib/paket";
-// Only exam-safe fields go to QuestionCard during the timed session.
-export function soalUjian(paket: Paket): TryoutQuestion[] {
+
+export type OptionKey = (typeof OPTION_KEYS)[number];
+type Subtest = (typeof SUBTEST_ORDER)[number];
+type ScoreResult = Omit<
+  LatestScore,
+  "paketLabel" | "paketBab" | "ringkasanLokal"
+>;
+
+// Jangan tampilkan kunci, bobot atau pembahasan selama ujian.
+export function soalUjian(paket: Paket) {
   return paket.latihan.map((q) => ({
     id: BigInt(q.id.split("-")[1]),
-    subtest: Subtest[q.subtest],
+    subtest: SUBTESTS[q.subtest as Subtest].key,
     text: q.soal,
     options: q.opsi.map((text, i) => ({ key: OPTION_KEYS[i], text })),
   }));
@@ -33,7 +40,7 @@ export function nilaiBab(
       points,
       options: q.options.map((o, j) => ({
         ...o,
-        weight: q.subtest === Subtest.tkp ? BigInt(source.bobot[j]) : undefined,
+        weight: q.subtest === "tkp" ? BigInt(source.bobot[j]) : undefined,
       })),
       correctOption: OPTION_KEYS[source.bobot.indexOf(5)],
       explanation: [
@@ -69,10 +76,11 @@ export type RingkasanBab = {
   tkp: number;
   total: number;
 };
-const historyKey = (owner: string) => `cpns.tryout.bab.history.v1.${owner}`;
-export function riwayatBab(owner: string): RingkasanBab[] {
+const HISTORY_KEY = "cpns.tryout.bab.history.v1.lokal";
+
+export function riwayatBab(): RingkasanBab[] {
   try {
-    const data = JSON.parse(localStorage.getItem(historyKey(owner)) ?? "[]");
+    const data = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? "[]");
     return Array.isArray(data)
       ? data.filter(
           (r) =>
@@ -87,7 +95,7 @@ export function riwayatBab(owner: string): RingkasanBab[] {
     return [];
   }
 }
-export function simpanBab(paket: Paket, owner: string, r: ScoreResult) {
+export function simpanBab(paket: Paket, r: ScoreResult) {
   const row: RingkasanBab = {
     bab: paket.bab,
     versi: paket.versi,
@@ -99,8 +107,8 @@ export function simpanBab(paket: Paket, owner: string, r: ScoreResult) {
   };
   try {
     localStorage.setItem(
-      historyKey(owner),
-      JSON.stringify([row, ...riwayatBab(owner)].slice(0, 50)),
+      HISTORY_KEY,
+      JSON.stringify([row, ...riwayatBab()].slice(0, 50)),
     );
     return true;
   } catch {

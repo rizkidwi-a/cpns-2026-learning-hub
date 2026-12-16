@@ -14,6 +14,7 @@
   },
   "formatter": {
     "enabled": true,
+    "ignore": ["src/data/*.json"],
     "indentStyle": "space",
     "indentWidth": 2
   },

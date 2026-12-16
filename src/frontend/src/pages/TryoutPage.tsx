@@ -1,4 +1,3 @@
-import type { Answer, OptionKey, TryoutQuestion } from "@/backend";
 import { QuestionCard, SubtestTile } from "@/components/QuestionCard";
 import {
   AlertDialog,
@@ -17,13 +16,6 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  errorMessage,
-  useScoreTryout,
-  useSubmitTryout,
-  useTryoutPackage,
-} from "@/hooks/useQueries";
 import {
   SKD,
   SUBTEST_ORDER,
@@ -32,10 +24,8 @@ import {
   useLatestResultStore,
 } from "@/lib/cpns";
 import { cn } from "@/lib/utils";
-import { useInternetIdentity } from "@caffeineai/core-infrastructure";
-import { useLocation, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import {
-  AlertTriangle,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -52,7 +42,13 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { type Paket, namaPaket, paketPenuh } from "@/lib/paket";
-import { nilaiBab, riwayatBab, simpanBab, soalUjian } from "@/lib/tryoutBab";
+import {
+  type OptionKey,
+  nilaiBab,
+  riwayatBab,
+  simpanBab,
+  soalUjian,
+} from "@/lib/tryoutBab";
 
 const DURATION_SECONDS = SKD.durationMinutes * 60;
 
@@ -61,23 +57,19 @@ const RULES = [
   `Waktu ${SKD.durationMinutes} menit. Ujian berakhir otomatis saat waktu habis.`,
   "Pindah soal bebas lewat tombol navigasi atau grid nomor soal.",
   "Tandai Ragu-ragu untuk soal yang ingin Anda periksa kembali.",
-  "Soal yang tidak dijawab tetap dikirim dan bernilai 0.",
+  "Soal yang tidak dijawab bernilai 0.",
 ];
 
 export default function TryoutPage({ paket }: { paket: Paket }) {
   const paketBab = paket.bab;
-  const soalPaket = useMemo(() => soalUjian(paket), [paket]);
+  const questions = useMemo(() => soalUjian(paket), [paket]);
   const navigate = useNavigate();
   const hash = useLocation({ select: (location) => location.hash });
   const historyRef = useRef<HTMLElement>(null);
   const historyDetailsRef = useRef<HTMLDetailsElement>(null);
   const questionRef = useRef<HTMLDivElement>(null);
   const examBarRef = useRef<HTMLDivElement>(null);
-  const { isAuthenticated, identity } = useInternetIdentity();
-  const owner = identity?.getPrincipal().toText() ?? "2vxsx-fae";
-  const tryout = useTryoutPackage(!paketBab);
-  const score = useScoreTryout();
-  const submit = useSubmitTryout();
+  const finishingRef = useRef(false);
   const setResult = useLatestResultStore((s) => s.setResult);
 
   const [phase, setPhase] = useState<"intro" | "exam" | "finishing">("intro");
@@ -89,49 +81,21 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [gridOpen, setGridOpen] = useState(false);
 
-  const questions: TryoutQuestion[] = paketBab
-    ? soalPaket
-    : (tryout.data ?? []);
-  const pending = score.isPending || submit.isPending;
-  const finishError = score.error ?? submit.error;
-  const answeredCount = questions.filter(
-    (q) => answers[q.id.toString()],
-  ).length;
+  const answeredCount = Object.keys(answers).length;
 
   const finish = () => {
+    if (finishingRef.current) return;
+    finishingRef.current = true;
     setPhase("finishing");
     setConfirmOpen(false);
-    const payload: Answer[] = questions.map((q) => ({
-      questionId: q.id,
-      chosen: answers[q.id.toString()],
-    }));
-    if (paketBab) {
-      const result = nilaiBab(paket, answers);
-      setResult({
-        ...result,
-        paketLabel: namaPaket(paketBab),
-        paketBab,
-        ringkasanLokal: simpanBab(paket, owner, result),
-      });
-      navigate({ to: "/hasil" });
-      return;
-    }
-    if (isAuthenticated) {
-      submit.mutate(payload, {
-        onSuccess: (id) =>
-          navigate({
-            to: "/hasil/$resultId",
-            params: { resultId: id.toString() },
-          }),
-      });
-    } else {
-      score.mutate(payload, {
-        onSuccess: (result) => {
-          setResult(result);
-          navigate({ to: "/hasil" });
-        },
-      });
-    }
+    setGridOpen(false);
+    const result = nilaiBab(paket, answers);
+    setResult({
+      ...result,
+      paketBab,
+      ringkasanLokal: simpanBab(paket, result),
+    });
+    void navigate({ to: "/hasil" });
   };
   const finishRef = useRef(finish);
   finishRef.current = finish;
@@ -156,14 +120,14 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
   }, [phase]);
 
   useEffect(() => {
-    if (phase !== "intro" || !paketBab || hash !== "riwayat-tryout") return;
+    if (phase !== "intro" || hash !== "riwayat-tryout") return;
     // Paket dimuat secara asinkron, jadi target hash baru ada saat intro tampil.
     const frame = window.requestAnimationFrame(() => {
       if (historyDetailsRef.current) historyDetailsRef.current.open = true;
       historyRef.current?.scrollIntoView({ block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [hash, paketBab, phase]);
+  }, [hash, phase]);
 
   const start = () => {
     setAnswers({});
@@ -176,7 +140,7 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
   };
 
   if (phase === "intro") {
-    const history = paketBab ? riwayatBab(owner) : [];
+    const history = riwayatBab();
     return (
       <section
         data-ocid="tryout.page"
@@ -189,9 +153,7 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
               Simulasi Ujian CAT
             </p>
             <h1 className="font-display text-4xl font-bold leading-none tracking-tight md:text-5xl">
-              {paketBab
-                ? `Tryout ${namaPaket(paketBab)}`
-                : "Tryout SKD CPNS 2026"}
+              Tryout {namaPaket(paketBab)}
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               Kerjakan paket lengkap seperti ujian sungguhan di gedung BKN.
@@ -290,101 +252,65 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
               />
               {SKD.durationMinutes} menit · {SKD.totalQuestions} soal
             </p>
-            {!paketBab && !isAuthenticated && (
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Anda belum masuk. Skor tetap ditampilkan, tetapi tidak tersimpan
-                di riwayat. Masuk untuk menyimpan hasil.
-              </p>
-            )}
-            <div className="mt-4">
-              {!paketBab && tryout.isLoading ? (
-                <div data-ocid="tryout.loading_state" className="space-y-2">
-                  <Skeleton className="h-11 w-48" />
-                  <p className="text-sm text-muted-foreground">
-                    Menyiapkan paket soal…
-                  </p>
-                </div>
-              ) : !paketBab && tryout.isError ? (
-                <div
-                  data-ocid="tryout.error_state"
-                  className="flex flex-wrap items-center gap-3 text-sm text-destructive"
-                >
-                  <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                  {errorMessage(tryout.error)}
-                  <Button
-                    type="button"
-                    variant="outline"
-                    data-ocid="tryout.retry_button"
-                    onClick={() => void tryout.refetch()}
-                  >
-                    Coba Lagi
-                  </Button>
-                </div>
-              ) : questions.length === 0 ? (
-                <p data-ocid="tryout.empty_state" className="text-sm">
-                  Paket tryout belum tersedia. Silakan kembali beberapa saat
-                  lagi.
-                </p>
-              ) : (
-                <Button
-                  type="button"
-                  size="lg"
-                  data-ocid="tryout.start.primary_button"
-                  onClick={start}
-                  className="h-11 w-full rounded-[7px]"
-                >
-                  <PlayCircle className="size-5" aria-hidden="true" />
-                  Mulai Tryout
-                </Button>
-              )}
-            </div>
+            <Button
+              type="button"
+              size="lg"
+              data-ocid="tryout.start.primary_button"
+              onClick={start}
+              className="mt-4 h-11 w-full rounded-[7px]"
+            >
+              <PlayCircle className="size-5" aria-hidden="true" />
+              Mulai Tryout
+            </Button>
           </section>
         </div>
 
-        {!!paketBab && (
-          <section
-            id="riwayat-tryout"
-            ref={historyRef}
-            aria-labelledby="judul-riwayat-tryout"
-            className="mt-5 scroll-mt-4 rounded-[10px] border border-border bg-card p-5 md:p-6"
+        <section
+          id="riwayat-tryout"
+          ref={historyRef}
+          aria-labelledby="judul-riwayat-tryout"
+          className="mt-5 scroll-mt-4 rounded-[10px] border border-border bg-card p-5 md:p-6"
+        >
+          <h2
+            id="judul-riwayat-tryout"
+            className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight"
           >
-            <h2
-              id="judul-riwayat-tryout"
-              className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight"
-            >
-              <History className="size-5 text-primary" aria-hidden="true" />
-              Riwayat tryout
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Pembahasan dibuka setelah selesai. Ringkasan 50 hasil terakhir
-              disimpan di browser ini, tidak disinkronkan ke akun.
-            </p>
-            <details
-              ref={historyDetailsRef}
-              className="mt-3 border-t border-border pt-2 text-sm"
-            >
-              <summary className="cursor-pointer py-2 font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                Riwayat paket di perangkat ini
-              </summary>
-              {history.length === 0 ? (
-                <p className="py-2 text-muted-foreground">Belum ada hasil.</p>
-              ) : (
-                <ul className="divide-y divide-border tabular-nums">
-                  {history.map((r, i) => (
-                    <li
-                      key={`${r.waktu}-${i}`}
-                      className="py-2 leading-relaxed"
-                    >
-                      {new Date(r.waktu).toLocaleString("id-ID")} ·{" "}
-                      {namaPaket(r.bab)} · TWK {r.twk} / TIU {r.tiu} / TKP{" "}
-                      {r.tkp} · Total {r.total}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </details>
-          </section>
-        )}
+            <History className="size-5 text-primary" aria-hidden="true" />
+            Riwayat tryout
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Pembahasan dibuka setelah selesai. Ringkasan 50 hasil terakhir hanya
+            disimpan di browser perangkat ini.
+          </p>
+          <details
+            ref={historyDetailsRef}
+            className="mt-3 border-t border-border pt-2 text-sm"
+          >
+            <summary className="cursor-pointer py-2 font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              Riwayat paket di perangkat ini
+            </summary>
+            {history.length === 0 ? (
+              <p className="py-2 text-muted-foreground">Belum ada hasil.</p>
+            ) : (
+              <ul className="divide-y divide-border tabular-nums">
+                {history.map((r, i) => (
+                  <li key={`${r.waktu}-${i}`} className="py-2 leading-relaxed">
+                    {new Date(r.waktu).toLocaleString("id-ID")} ·{" "}
+                    {namaPaket(r.bab)} · TWK {r.twk} / TIU {r.tiu} / TKP {r.tkp}{" "}
+                    · Total {r.total}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
+          <Button
+            asChild
+            variant="outline"
+            className="mt-3 min-h-11 rounded-[7px]"
+          >
+            <Link to="/riwayat">Lihat Riwayat</Link>
+          </Button>
+        </section>
       </section>
     );
   }
@@ -481,7 +407,7 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
         <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-2 px-4 py-2.5 md:min-h-[68px] md:px-8">
           <div className="min-w-0">
             <h1 className="font-display text-lg font-bold leading-tight sm:text-xl">
-              {paketBab ? `Tryout ${namaPaket(paketBab)}` : "Simulasi CAT SKD"}
+              Tryout {namaPaket(paketBab)}
             </h1>
             <p className="mt-0.5 font-mono text-xs tabular-nums text-muted-foreground">
               Terjawab {answeredCount}/{questions.length} · Ragu {doubts.size}
@@ -529,42 +455,13 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
       <div className="mx-auto grid max-w-[1160px] gap-5 px-4 md:px-8 min-[1100px]:grid-cols-[minmax(0,1fr)_264px] min-[1100px]:gap-6">
         <div className="min-w-0 space-y-4">
           {locked && (
-            <div
-              data-ocid={
-                finishError ? "tryout.error_state" : "tryout.loading_state"
-              }
-              className={cn(
-                "flex flex-wrap items-center gap-3 rounded-[10px] border p-4 text-sm",
-                finishError
-                  ? "border-destructive bg-destructive/10 text-destructive"
-                  : "border-border bg-muted",
-              )}
+            <output
+              data-ocid="tryout.loading_state"
+              className="flex flex-wrap items-center gap-3 rounded-[10px] border border-border bg-muted p-4 text-sm"
             >
-              {finishError ? (
-                <>
-                  <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                  <span className="flex-1">
-                    Gagal mengirim jawaban. {errorMessage(finishError)}
-                  </span>
-                  <Button
-                    type="button"
-                    data-ocid="tryout.finish.retry_button"
-                    disabled={pending}
-                    onClick={finish}
-                  >
-                    Kirim Ulang
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Loader2
-                    className="h-4 w-4 animate-spin"
-                    aria-hidden="true"
-                  />
-                  {remaining === 0 ? "Waktu habis. " : ""}Menghitung skor Anda…
-                </>
-              )}
-            </div>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              {remaining === 0 ? "Waktu habis. " : ""}Menghitung skor Anda…
+            </output>
           )}
           <div
             ref={questionRef}
@@ -667,7 +564,7 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
                 ? ` dan menandai ${doubts.size} soal ragu-ragu`
                 : ""}
               . Sisa waktu {formatDuration(remaining)}. Jawaban tidak dapat
-              diubah setelah dikirim.
+              diubah setelah tryout selesai.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

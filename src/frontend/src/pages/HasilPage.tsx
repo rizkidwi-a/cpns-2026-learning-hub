@@ -1,41 +1,29 @@
-import { type ReviewItem, Subtest } from "@/backend";
-import { AuthButton } from "@/components/Layout";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
-import { errorMessage, useMyResult } from "@/hooks/useQueries";
 import {
   type LatestScore,
   SKD,
   SUBTEST_ORDER,
-  formatDateTime,
   subtestInfo,
   useLatestResultStore,
 } from "@/lib/cpns";
 import { namaPaket } from "@/lib/paket";
 import { cn } from "@/lib/utils";
-import { useInternetIdentity } from "@caffeineai/core-infrastructure";
-import { Link, useParams } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import {
   AlertTriangle,
   BarChart3,
   BookOpenText,
   CheckCircle2,
   ClipboardList,
-  FileQuestion,
   History,
-  Info,
   RotateCcw,
   XCircle,
 } from "lucide-react";
 import { type ReactNode, useMemo, useState } from "react";
 
+type Subtest = (typeof SUBTEST_ORDER)[number];
 type Filter = "all" | Subtest;
-
-function parseId(raw: string | undefined): bigint | null {
-  if (!raw || !/^\d+$/.test(raw)) return null;
-  return BigInt(raw);
-}
 
 function StatusBadge({ passed, large }: { passed: boolean; large?: boolean }) {
   return (
@@ -87,10 +75,7 @@ function StatePanel({
   );
 }
 
-function TryoutLink({
-  label,
-  bab,
-}: { label: string; bab?: LatestScore["paketBab"] }) {
+function TryoutLink({ label, bab }: { label: string; bab?: number }) {
   return (
     <Button
       asChild
@@ -109,46 +94,33 @@ function TryoutLink({
   );
 }
 
-function LoadingState() {
-  const ids = Array.from({ length: 3 }, (_, i) => `skeleton-${i}`);
+function RiwayatLink({ label }: { label: string }) {
   return (
-    <section
-      data-ocid="hasil.loading_state"
-      aria-busy="true"
-      className="mx-auto max-w-[1160px] space-y-5 px-4 py-8 md:px-8 md:py-12"
+    <Button
+      asChild
+      variant="outline"
+      className="min-h-11 rounded-[6px] shadow-none"
+      data-ocid="hasil.riwayat_link"
     >
-      <Skeleton className="h-10 w-64 max-w-full" />
-      <Skeleton className="h-36 w-full rounded-[12px]" />
-      <div className="grid gap-3 md:grid-cols-3 md:gap-4">
-        {ids.map((id) => (
-          <Skeleton key={id} className="h-40 rounded-[12px]" />
-        ))}
-      </div>
-      <Skeleton className="h-64 w-full rounded-[12px]" />
-    </section>
+      <Link to="/riwayat">
+        <History className="h-4 w-4" aria-hidden="true" />
+        {label}
+      </Link>
+    </Button>
   );
 }
 
-function ResultView({
-  result,
-  createdAt,
-  saved,
-}: {
-  result: LatestScore;
-  createdAt?: bigint;
-  saved: boolean;
-}) {
-  const { isAuthenticated } = useInternetIdentity();
+function ResultView({ result, bab }: { result: LatestScore; bab: number }) {
   const [filter, setFilter] = useState<Filter>("all");
 
-  const scores: Record<Subtest, { score: bigint; passed: boolean }> = {
-    [Subtest.twk]: { score: result.twkScore, passed: result.twkPassed },
-    [Subtest.tiu]: { score: result.tiuScore, passed: result.tiuPassed },
-    [Subtest.tkp]: { score: result.tkpScore, passed: result.tkpPassed },
+  const scores = {
+    twk: { score: result.twkScore, passed: result.twkPassed },
+    tiu: { score: result.tiuScore, passed: result.tiuPassed },
+    tkp: { score: result.tkpScore, passed: result.tkpPassed },
   };
 
   const numbered = useMemo(
-    () => result.review.map((item: ReviewItem, i) => ({ item, number: i + 1 })),
+    () => result.review.map((item, i) => ({ item, number: i + 1 })),
     [result.review],
   );
   const visible =
@@ -158,7 +130,7 @@ function ResultView({
   const filters: { key: Filter; label: string; count: number }[] = [
     { key: "all", label: "Semua", count: numbered.length },
     ...SUBTEST_ORDER.map((s) => ({
-      key: s as Filter,
+      key: s,
       label: subtestInfo(s).code,
       count: numbered.filter(({ item }) => item.subtest === s).length,
     })),
@@ -176,15 +148,13 @@ function ResultView({
               <BarChart3 className="h-4 w-4" aria-hidden="true" />
             </span>
             <span>
-              {saved ? "Hasil tersimpan" : "Hasil tryout terbaru"}
-              {createdAt !== undefined && ` · ${formatDateTime(createdAt)}`}
+              {result.ringkasanLokal
+                ? "Hasil tersimpan"
+                : "Hasil tryout terbaru"}
             </span>
           </p>
           <h1 className="mt-3 break-words font-display text-3xl font-bold tracking-tight md:text-4xl">
-            Hasil Tryout{" "}
-            {result.paketBab
-              ? namaPaket(result.paketBab)
-              : (result.paketLabel ?? "SKD")}
+            Hasil Tryout {namaPaket(bab)}
           </h1>
 
           <div
@@ -213,27 +183,23 @@ function ResultView({
             </div>
           </div>
 
-          {result.paketLabel && (
+          {result.ringkasanLokal ? (
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              {result.ringkasanLokal
-                ? "Ringkasan skor tersimpan di riwayat paket pada browser ini."
-                : "Ringkasan gagal disimpan di browser ini."}
+              Ringkasan skor hanya tersimpan di browser perangkat ini.
+              Pembahasan tidak disimpan ke riwayat.
             </p>
-          )}
-          {!result.paketLabel && !saved && !isAuthenticated && (
-            <div
-              data-ocid="hasil.signin_note.panel"
-              className="mt-4 flex flex-col gap-3 rounded-[12px] border border-border bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between"
+          ) : (
+            <output
+              data-ocid="hasil.storage.error_state"
+              className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-destructive"
             >
-              <p className="flex items-start gap-3 text-sm leading-relaxed text-foreground">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] border border-border bg-card text-primary">
-                  <Info className="h-4 w-4" aria-hidden="true" />
-                </span>
-                Hasil ini belum tersimpan. Masuk sebelum mengerjakan tryout agar
-                hasil Anda tersimpan di Riwayat.
-              </p>
-              <AuthButton className="min-h-11 w-full rounded-[6px] shadow-none sm:w-auto" />
-            </div>
+              <AlertTriangle
+                className="mt-0.5 size-4 shrink-0"
+                aria-hidden="true"
+              />
+              Ringkasan skor gagal disimpan di browser perangkat ini. Anda tetap
+              bisa membaca skor dan pembahasan di halaman ini.
+            </output>
           )}
 
           <div className="mt-4 grid gap-3 md:grid-cols-3 md:gap-4">
@@ -292,20 +258,8 @@ function ResultView({
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
-            <TryoutLink label="Ulangi Tryout" bab={result.paketBab} />
-            {isAuthenticated && !result.paketLabel && (
-              <Button
-                asChild
-                variant="outline"
-                className="min-h-11 rounded-[6px] shadow-none"
-                data-ocid="hasil.riwayat_link"
-              >
-                <Link to="/riwayat">
-                  <History className="h-4 w-4" aria-hidden="true" />
-                  Lihat Riwayat
-                </Link>
-              </Button>
-            )}
+            <TryoutLink label="Ulangi Tryout" bab={bab} />
+            {result.ringkasanLokal && <RiwayatLink label="Lihat Riwayat" />}
           </div>
         </div>
       </section>
@@ -382,72 +336,10 @@ function ResultView({
   );
 }
 
-function SavedResult({ rawId }: { rawId: string }) {
-  const id = parseId(rawId);
-  const query = useMyResult(id);
-
-  if (id === null || (query.isSuccess && !query.data)) {
-    return (
-      <StatePanel
-        ocid="hasil.not_found.empty_state"
-        icon={<FileQuestion className="h-6 w-6" aria-hidden="true" />}
-        title="Hasil tidak ditemukan"
-      >
-        <p className="leading-relaxed text-muted-foreground">
-          Hasil tryout ini tidak ada atau bukan milik akun Anda.
-        </p>
-        <Button
-          asChild
-          variant="outline"
-          className="min-h-11 rounded-[6px] shadow-none"
-          data-ocid="hasil.riwayat_link"
-        >
-          <Link to="/riwayat">Kembali ke Riwayat</Link>
-        </Button>
-      </StatePanel>
-    );
-  }
-  if (query.isError) {
-    return (
-      <StatePanel
-        ocid="hasil.error_state"
-        icon={
-          <AlertTriangle
-            className="h-6 w-6 text-destructive"
-            aria-hidden="true"
-          />
-        }
-        title="Gagal memuat hasil"
-      >
-        <p className="leading-relaxed text-muted-foreground">
-          {errorMessage(query.error)}
-        </p>
-        <Button
-          type="button"
-          className="min-h-11 rounded-[6px] shadow-none"
-          data-ocid="hasil.retry_button"
-          onClick={() => void query.refetch()}
-        >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          Coba Lagi
-        </Button>
-      </StatePanel>
-    );
-  }
-  if (!query.data) return <LoadingState />;
-  return (
-    <ResultView result={query.data} createdAt={query.data.createdAt} saved />
-  );
-}
-
 export default function HasilPage() {
-  const params = useParams({ strict: false }) as { resultId?: string };
   const latest = useLatestResultStore((s) => s.result);
 
-  if (params.resultId !== undefined)
-    return <SavedResult rawId={params.resultId} />;
-
-  if (!latest) {
+  if (!latest?.paketBab) {
     return (
       <StatePanel
         ocid="hasil.empty_state"
@@ -455,12 +347,16 @@ export default function HasilPage() {
         title="Belum ada hasil tryout"
       >
         <p className="leading-relaxed text-muted-foreground">
-          Kerjakan tryout SKD 110 soal untuk melihat skor TWK, TIU, TKP beserta
-          pembahasannya. Masuk terlebih dahulu agar hasil Anda tersimpan.
+          Hasil lengkap dan pembahasan tersedia setelah tryout selesai.
+          Ringkasan skor yang tersimpan hanya dapat dilihat di riwayat pada
+          browser perangkat ini.
         </p>
-        <TryoutLink label="Mulai Tryout" />
+        <div className="flex flex-wrap justify-center gap-2">
+          <RiwayatLink label="Kembali ke Riwayat" />
+          <TryoutLink label="Mulai Tryout" />
+        </div>
       </StatePanel>
     );
   }
-  return <ResultView result={latest} saved={false} />;
+  return <ResultView result={latest} bab={latest.paketBab} />;
 }

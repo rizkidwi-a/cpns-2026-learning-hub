@@ -6,7 +6,7 @@ import { SUBTEST_ORDER } from "@/lib/cpns";
 import { namaPaket, paketList } from "@/lib/paket";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { BookOpen, ChevronDown } from "lucide-react";
-import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
+import { type Dispatch, type SetStateAction, useState } from "react";
 
 function pilihanHash(hash: string) {
   const match = /^bab-(\d+)(?:-(twk|tiu|tkp))?$/.exec(hash);
@@ -19,28 +19,9 @@ function pilihanHash(hash: string) {
   };
 }
 
-function useHashLatihan() {
-  const routeHash = useLocation({ select: (location) => location.hash });
-  const [prevRouteHash, setPrevRouteHash] = useState(routeHash);
-  const [hash, setHash] = useState(routeHash);
-
-  // Tautan TanStack mengubah riwayat tanpa memicu hashchange.
-  if (routeHash !== prevRouteHash) {
-    setPrevRouteHash(routeHash);
-    setHash(routeHash);
-  }
-  useEffect(() => {
-    const sync = () => setHash(window.location.hash.slice(1));
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
-
-  return hash;
-}
-
 export default function LatihanPage() {
   const [answers, setAnswers] = useState<Record<string, OptionKey>>({});
-  const hash = useHashLatihan();
+  const hash = useLocation({ select: (location) => location.hash });
   const { bab, subtest } = pilihanHash(hash);
 
   return (
