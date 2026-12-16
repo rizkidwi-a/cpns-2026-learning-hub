@@ -18,6 +18,8 @@ import { useInternetIdentity } from "@caffeineai/core-infrastructure";
 import { Link, useParams } from "@tanstack/react-router";
 import {
   AlertTriangle,
+  BarChart3,
+  BookOpenText,
   CheckCircle2,
   ClipboardList,
   FileQuestion,
@@ -39,8 +41,8 @@ function StatusBadge({ passed, large }: { passed: boolean; large?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border font-semibold uppercase tracking-wider",
-        large ? "px-3.5 py-1.5 text-sm" : "px-2.5 py-0.5 text-xs",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[6px] border font-semibold",
+        large ? "px-3 py-1.5 text-sm" : "px-2 py-0.5 text-xs",
         passed
           ? "border-success/40 bg-success/10 text-success"
           : "border-destructive/40 bg-destructive/10 text-destructive",
@@ -68,12 +70,17 @@ function StatePanel({
   children: ReactNode;
 }) {
   return (
-    <section data-ocid={ocid} className="bg-sheet-dots px-4 py-16 md:py-24">
-      <div className="mx-auto flex max-w-md animate-fade-up flex-col items-center gap-4 rounded-lg border border-border bg-card p-8 text-center shadow-card">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
+    <section
+      data-ocid={ocid}
+      className="mx-auto max-w-[1160px] px-4 py-12 md:px-8 md:py-16"
+    >
+      <div className="mx-auto flex max-w-md flex-col items-center gap-4 rounded-[12px] border border-border bg-card p-6 text-center motion-safe:animate-fade-up sm:p-8">
+        <span className="grid h-12 w-12 place-items-center rounded-[6px] border border-border bg-muted/40 text-primary">
           {icon}
         </span>
-        <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+          {title}
+        </h1>
         {children}
       </div>
     </section>
@@ -85,7 +92,11 @@ function TryoutLink({
   bab,
 }: { label: string; bab?: LatestScore["paketBab"] }) {
   return (
-    <Button asChild className="rounded-md" data-ocid="hasil.tryout_link">
+    <Button
+      asChild
+      className="min-h-11 rounded-[6px] shadow-none"
+      data-ocid="hasil.tryout_link"
+    >
       <Link
         {...(bab
           ? { to: "/tryout/$slug" as const, params: { slug: `bab-${bab}` } }
@@ -104,16 +115,16 @@ function LoadingState() {
     <section
       data-ocid="hasil.loading_state"
       aria-busy="true"
-      className="container space-y-6 px-4 py-10 md:px-8"
+      className="mx-auto max-w-[1160px] space-y-5 px-4 py-8 md:px-8 md:py-12"
     >
-      <Skeleton className="h-10 w-64" />
-      <Skeleton className="h-32 w-full rounded-lg" />
-      <div className="grid gap-4 md:grid-cols-3">
+      <Skeleton className="h-10 w-64 max-w-full" />
+      <Skeleton className="h-36 w-full rounded-[12px]" />
+      <div className="grid gap-3 md:grid-cols-3 md:gap-4">
         {ids.map((id) => (
-          <Skeleton key={id} className="h-40 rounded-lg" />
+          <Skeleton key={id} className="h-40 rounded-[12px]" />
         ))}
       </div>
-      <Skeleton className="h-64 w-full rounded-lg" />
+      <Skeleton className="h-64 w-full rounded-[12px]" />
     </section>
   );
 }
@@ -154,14 +165,22 @@ function ResultView({
   ];
 
   return (
-    <div data-ocid="hasil.page" className="pb-16">
-      <section className="border-b border-border bg-sheet-dots">
-        <div className="container px-4 py-10 md:px-8 md:py-14">
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            {saved ? "Hasil tersimpan" : "Hasil tryout terbaru"}
-            {createdAt !== undefined && ` · ${formatDateTime(createdAt)}`}
+    <div
+      data-ocid="hasil.page"
+      className="mx-auto max-w-[1160px] px-4 pb-12 md:px-8 md:pb-16"
+    >
+      <section className="border-b border-border py-8 md:py-12">
+        <div>
+          <p className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] border border-border bg-card">
+              <BarChart3 className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span>
+              {saved ? "Hasil tersimpan" : "Hasil tryout terbaru"}
+              {createdAt !== undefined && ` · ${formatDateTime(createdAt)}`}
+            </span>
           </p>
-          <h1 className="mt-2 text-3xl font-bold md:text-4xl">
+          <h1 className="mt-3 break-words font-display text-3xl font-bold tracking-tight md:text-4xl">
             Hasil Tryout{" "}
             {result.paketBab
               ? namaPaket(result.paketBab)
@@ -170,21 +189,23 @@ function ResultView({
 
           <div
             data-ocid="hasil.total.card"
-            className="mt-6 flex flex-col gap-5 rounded-lg border border-border bg-card p-6 shadow-card md:flex-row md:items-center md:justify-between"
+            className="mt-5 flex flex-col gap-4 rounded-[12px] border border-border border-l-2 border-l-accent bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
           >
             <div>
-              <p className="text-sm text-muted-foreground">Total skor</p>
-              <p className="font-mono text-5xl font-bold tabular text-foreground">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Total skor
+              </p>
+              <p className="mt-1 whitespace-nowrap text-5xl font-bold leading-none tracking-tight tabular-nums text-primary sm:text-6xl">
                 {result.total.toString()}
-                <span className="text-xl text-muted-foreground">
+                <span className="text-xl font-medium text-muted-foreground">
                   {" "}
                   / {SKD.maxTotal}
                 </span>
               </p>
             </div>
-            <div className="flex flex-col items-start gap-2 md:items-end">
+            <div className="flex flex-col items-start gap-2 border-t border-border pt-4 sm:items-end sm:border-t-0 sm:pt-0">
               <StatusBadge passed={result.passed} large />
-              <p className="max-w-sm text-sm text-muted-foreground md:text-right">
+              <p className="max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-right">
                 {result.passed
                   ? "Selamat! Semua subtes memenuhi nilai ambang batas SKD."
                   : "Belum memenuhi seluruh ambang batas. Pelajari pembahasan di bawah dan coba lagi."}
@@ -193,7 +214,7 @@ function ResultView({
           </div>
 
           {result.paketLabel && (
-            <p className="mt-4 text-sm">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {result.ringkasanLokal
                 ? "Ringkasan skor tersimpan di riwayat paket pada browser ini."
                 : "Ringkasan gagal disimpan di browser ini."}
@@ -202,21 +223,20 @@ function ResultView({
           {!result.paketLabel && !saved && !isAuthenticated && (
             <div
               data-ocid="hasil.signin_note.panel"
-              className="mt-4 flex flex-col gap-3 rounded-lg border border-accent/40 bg-accent/10 p-4 sm:flex-row sm:items-center sm:justify-between"
+              className="mt-4 flex flex-col gap-3 rounded-[12px] border border-border bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between"
             >
-              <p className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
-                <Info
-                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                  aria-hidden="true"
-                />
+              <p className="flex items-start gap-3 text-sm leading-relaxed text-foreground">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] border border-border bg-card text-primary">
+                  <Info className="h-4 w-4" aria-hidden="true" />
+                </span>
                 Hasil ini belum tersimpan. Masuk sebelum mengerjakan tryout agar
                 hasil Anda tersimpan di Riwayat.
               </p>
-              <AuthButton className="w-full sm:w-auto" />
+              <AuthButton className="min-h-11 w-full rounded-[6px] shadow-none sm:w-auto" />
             </div>
           )}
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-4 grid gap-3 md:grid-cols-3 md:gap-4">
             {SUBTEST_ORDER.map((s, i) => {
               const info = subtestInfo(s);
               const { score, passed } = scores[s];
@@ -226,19 +246,25 @@ function ResultView({
                 <article
                   key={s}
                   data-ocid={`hasil.subtest.card.${i + 1}`}
-                  className={cn(
-                    "rounded-lg border border-border border-t-4 bg-card p-5 shadow-card",
-                    info.ruleClass,
-                  )}
+                  className="min-w-0 rounded-[12px] border border-border bg-card p-4 lg:p-5"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-2xl font-bold">{info.code}</h2>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2
+                      className={cn(
+                        "rounded-[6px] border px-2.5 py-1 font-mono text-xs font-semibold tracking-wide",
+                        info.badgeClass,
+                      )}
+                    >
+                      {info.code}
+                    </h2>
                     <StatusBadge passed={passed} />
                   </div>
-                  <p className="text-sm text-muted-foreground">{info.name}</p>
-                  <p className="mt-4 font-mono text-3xl font-bold tabular">
+                  <p className="mt-2 text-sm leading-snug text-muted-foreground">
+                    {info.name}
+                  </p>
+                  <p className="mt-3 text-3xl font-bold tracking-tight tabular-nums">
                     {score.toString()}
-                    <span className="text-base text-muted-foreground">
+                    <span className="text-base font-medium text-muted-foreground">
                       {" "}
                       / {info.maxScore}
                     </span>
@@ -249,13 +275,13 @@ function ResultView({
                       style={{ width: `${pct}%` }}
                     />
                     <div
-                      className="absolute -top-1 h-4 w-0.5 bg-foreground"
+                      className="absolute -top-0.5 h-3 w-0.5 rounded-full bg-foreground"
                       style={{ left: `${pgPct}%` }}
                       aria-hidden="true"
                     />
                   </div>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Passing grade:{" "}
+                    Ambang batas:{" "}
                     <strong className="text-foreground">
                       {info.passingGrade}
                     </strong>
@@ -265,13 +291,13 @@ function ResultView({
             })}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
             <TryoutLink label="Ulangi Tryout" bab={result.paketBab} />
             {isAuthenticated && !result.paketLabel && (
               <Button
                 asChild
                 variant="outline"
-                className="rounded-md"
+                className="min-h-11 rounded-[6px] shadow-none"
                 data-ocid="hasil.riwayat_link"
               >
                 <Link to="/riwayat">
@@ -284,16 +310,19 @@ function ResultView({
         </div>
       </section>
 
-      <section
-        className="container px-4 pt-10 md:px-8"
-        aria-labelledby="pembahasan-title"
-      >
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <section className="pt-8 md:pt-10" aria-labelledby="pembahasan-title">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="pembahasan-title" className="text-2xl font-bold">
+            <h2
+              id="pembahasan-title"
+              className="flex items-center gap-3 font-display text-xl font-bold tracking-tight sm:text-2xl"
+            >
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[6px] border border-border bg-card text-primary">
+                <BookOpenText className="h-4 w-4" aria-hidden="true" />
+              </span>
               Pembahasan Soal
             </h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Jawaban Anda, kunci (TWK/TIU) atau bobot (TKP), poin, dan
               pembahasan.
             </p>
@@ -307,16 +336,14 @@ function ResultView({
                 aria-pressed={filter === f.key}
                 onClick={() => setFilter(f.key)}
                 className={cn(
-                  "min-h-11 rounded-md border px-4 text-sm font-semibold transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-9",
+                  "min-h-11 rounded-[6px] border px-2.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 sm:text-sm",
                   filter === f.key
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-foreground hover:bg-secondary",
                 )}
               >
                 {f.label}{" "}
-                <span className="font-mono tabular opacity-80">
-                  ({f.count})
-                </span>
+                <span className="tabular-nums opacity-90">({f.count})</span>
               </button>
             ))}
           </div>
@@ -325,12 +352,12 @@ function ResultView({
         {visible.length === 0 ? (
           <div
             data-ocid="hasil.review.empty_state"
-            className="mt-6 rounded-lg border border-dashed border-border p-10 text-center text-muted-foreground"
+            className="mt-5 rounded-[12px] border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground"
           >
             Tidak ada soal untuk subtes ini.
           </div>
         ) : (
-          <ol className="mt-6 space-y-5" data-ocid="hasil.review.list">
+          <ol className="mt-5 space-y-4" data-ocid="hasil.review.list">
             {visible.map(({ item, number }) => (
               <li key={item.questionId.toString()}>
                 <QuestionCard
@@ -372,7 +399,7 @@ function SavedResult({ rawId }: { rawId: string }) {
         <Button
           asChild
           variant="outline"
-          className="rounded-md"
+          className="min-h-11 rounded-[6px] shadow-none"
           data-ocid="hasil.riwayat_link"
         >
           <Link to="/riwayat">Kembali ke Riwayat</Link>
@@ -397,7 +424,7 @@ function SavedResult({ rawId }: { rawId: string }) {
         </p>
         <Button
           type="button"
-          className="rounded-md"
+          className="min-h-11 rounded-[6px] shadow-none"
           data-ocid="hasil.retry_button"
           onClick={() => void query.refetch()}
         >

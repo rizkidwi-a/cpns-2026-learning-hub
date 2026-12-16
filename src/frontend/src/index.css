@@ -3,13 +3,6 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Plus Jakarta Sans";
   src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
   font-weight: 200 800;
@@ -25,68 +18,78 @@
 
 @layer base {
   :root {
-    --font-display: "Bricolage Grotesque", sans-serif;
-    --font-body: "Plus Jakarta Sans", sans-serif;
+    --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-display: Georgia, Cambria, "Times New Roman", serif;
     --font-mono: "JetBrains Mono", monospace;
-    --radius: 0.5rem;
+    --radius: 0.625rem;
+    --app-topbar-height: 64px;
+    --app-sidebar-width: 228px;
 
-    /* Lembar Jawaban: warm paper, ink-green, marigold highlighter */
-    --background: 0.975 0.008 85;
-    --foreground: 0.2 0.025 170;
-    --card: 0.995 0.003 85;
-    --card-foreground: 0.2 0.025 170;
-    --popover: 0.995 0.003 85;
-    --popover-foreground: 0.2 0.025 170;
+    /* Meja Studi: kertas krem, tinta hutan, dan cap vermilion. */
+    --background: 0.976 0.0123 91.52; /* #faf7ee */
+    --foreground: 0.3365 0.0472 175.91; /* #183f36 */
+    --card: 0.9937 0.0095 93.57;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
 
-    --primary: 0.42 0.085 168;
-    --primary-foreground: 0.98 0.01 120;
+    --primary: 0.379 0.0575 172.82;
+    --primary-foreground: 0.9865 0.013 82.4;
 
-    --secondary: 0.94 0.018 160;
-    --secondary-foreground: 0.3 0.06 168;
-    --muted: 0.945 0.01 85;
-    --muted-foreground: 0.47 0.02 170;
+    --secondary: 0.9415 0.0159 130.42;
+    --secondary-foreground: 0.389 0.0533 169.44;
+    --muted: 0.9407 0.0169 88.0;
+    --muted-foreground: 0.4767 0.0202 84.58;
 
-    --accent: 0.8 0.15 78;
-    --accent-foreground: 0.24 0.05 60;
+    --accent: 0.5689 0.1621 37.39; /* #c34b25 */
+    --accent-foreground: var(--primary-foreground);
 
-    --destructive: 0.55 0.2 27;
-    --destructive-foreground: 0.98 0 0;
+    --destructive: 0.4832 0.1467 24.48;
+    --destructive-foreground: var(--primary-foreground);
 
-    --success: 0.55 0.13 150;
-    --success-foreground: 0.98 0.01 150;
-    --warning: 0.8 0.15 78;
-    --warning-foreground: 0.24 0.05 60;
+    --success: 0.4436 0.0851 153.74;
+    --success-foreground: var(--primary-foreground);
+    --warning: 0.805 0.1221 81.5;
+    --warning-foreground: 0.3032 0.0439 73.17;
 
-    --border: 0.89 0.012 85;
-    --input: 0.86 0.014 85;
-    --ring: 0.42 0.085 168;
+    --border: 0.8746 0.0299 87.55;
+    --input: 0.605 0.0326 80.53;
+    --ring: var(--primary);
 
     /* chart-1 TWK, chart-2 TIU, chart-3 TKP, chart-4 Hafalan Kilat */
-    --chart-1: 0.48 0.09 168;
-    --chart-2: 0.5 0.09 250;
-    --chart-3: 0.6 0.14 45;
-    --chart-4: 0.72 0.15 72;
-    --chart-5: 0.55 0.03 170;
+    --chart-1: 0.4647 0.0789 162.45;
+    --chart-2: 0.5289 0.1415 42.14;
+    --chart-3: 0.4693 0.0775 244.17;
+    --chart-4: 0.4725 0.1208 6.0;
+    --chart-5: 0.4665 0.0401 82.57;
 
-    --sidebar: 0.99 0.004 85;
-    --sidebar-foreground: 0.2 0.025 170;
-    --sidebar-primary: 0.42 0.085 168;
-    --sidebar-primary-foreground: 0.98 0.01 120;
-    --sidebar-accent: 0.94 0.018 160;
-    --sidebar-accent-foreground: 0.3 0.06 168;
-    --sidebar-border: 0.89 0.012 85;
-    --sidebar-ring: 0.42 0.085 168;
+    --sidebar: 0.3274 0.0499 176.68; /* #123d34 */
+    --sidebar-foreground: 0.976 0.0123 91.52;
+    --sidebar-muted: 0.8237 0.0283 153.77;
+    --sidebar-mark: 0.7801 0.1401 48.35;
+    --sidebar-primary: var(--sidebar-foreground);
+    --sidebar-primary-foreground: var(--sidebar);
+    --sidebar-accent: 0.4086 0.0564 174.71;
+    --sidebar-accent-foreground: var(--sidebar-foreground);
+    --sidebar-border: 0.4843 0.0485 172.77;
+    --sidebar-ring: var(--sidebar-mark);
 
     --gradient-primary: linear-gradient(
       135deg,
-      oklch(0.42 0.085 168),
-      oklch(0.36 0.07 185)
+      oklch(var(--primary)),
+      oklch(0.4236 0.0615 173.34)
     );
     --gradient-subtle: linear-gradient(
       180deg,
-      oklch(0.995 0.003 85),
-      oklch(0.96 0.012 120)
+      oklch(var(--card)),
+      oklch(0.9497 0.0168 88.0)
     );
+  }
+
+  @media (min-width: 1100px) {
+    :root {
+      --app-topbar-height: 0px;
+    }
   }
 
   .dark {
@@ -105,8 +108,8 @@
     --muted: 0.25 0.018 175;
     --muted-foreground: 0.68 0.02 160;
 
-    --accent: 0.8 0.14 78;
-    --accent-foreground: 0.2 0.04 60;
+    --accent: 0.7801 0.1401 48.35;
+    --accent-foreground: 0.23 0.03 48;
 
     --destructive: 0.66 0.18 25;
     --destructive-foreground: 0.15 0.02 25;
@@ -121,19 +124,10 @@
     --ring: 0.74 0.11 165;
 
     --chart-1: 0.72 0.11 165;
-    --chart-2: 0.7 0.1 250;
-    --chart-3: 0.72 0.13 45;
-    --chart-4: 0.8 0.14 78;
-    --chart-5: 0.65 0.03 170;
-
-    --sidebar: 0.2 0.018 175;
-    --sidebar-foreground: 0.94 0.01 90;
-    --sidebar-primary: 0.74 0.11 165;
-    --sidebar-primary-foreground: 0.17 0.03 175;
-    --sidebar-accent: 0.26 0.025 170;
-    --sidebar-accent-foreground: 0.88 0.03 160;
-    --sidebar-border: 0.31 0.02 175;
-    --sidebar-ring: 0.74 0.11 165;
+    --chart-2: 0.75 0.14 48;
+    --chart-3: 0.73 0.09 235;
+    --chart-4: 0.71 0.13 8;
+    --chart-5: 0.72 0.05 82;
 
     --gradient-primary: linear-gradient(
       135deg,
@@ -150,8 +144,14 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-padding-top: var(--app-topbar-height);
+  }
   body {
     @apply bg-background text-foreground font-body antialiased;
+  }
+  ::selection {
+    @apply bg-secondary text-secondary-foreground;
   }
   h1,
   h2,
@@ -177,8 +177,8 @@
     background-image: var(--gradient-subtle);
   }
 
-  /* Answer-sheet dot grid texture for hero/section backdrops */
-  .bg-sheet-dots {
+  /* Tekstur kertas bertitik untuk beranda. */
+  :where([data-ocid="home.page"]) .bg-sheet-dots {
     background-image: radial-gradient(
       oklch(var(--foreground) / 0.08) 1px,
       transparent 1px
@@ -186,12 +186,12 @@
     background-size: 18px 18px;
   }
 
-  /* Marigold highlighter stroke behind a key word */
+  /* Sapuan warna tipis di belakang kata penting. */
   .highlight-mark {
     background-image: linear-gradient(
       transparent 58%,
-      oklch(var(--accent) / 0.55) 58%,
-      oklch(var(--accent) / 0.55) 92%,
+      oklch(var(--accent) / 0.28) 58%,
+      oklch(var(--accent) / 0.28) 92%,
       transparent 92%
     );
     padding: 0 0.1em;
@@ -243,7 +243,7 @@
     @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary font-mono text-xs font-bold text-primary-foreground;
   }
 
-  /* "Inti Lembar NN" summary callout: marigold ruled paper */
+  /* "Inti Lembar NN": kertas bergaris dengan tepi vermilion. */
   .inti-callout {
     @apply rounded-lg border border-accent/50 border-l-[6px] border-l-accent p-5 md:p-6;
     background-color: oklch(var(--accent) / 0.12);
