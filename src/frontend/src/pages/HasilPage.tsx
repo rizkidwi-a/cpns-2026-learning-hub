@@ -1,3 +1,4 @@
+import { IsiPaket } from "@/components/IsiPaket";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Button } from "@/components/ui/button";
 import {
@@ -7,7 +8,8 @@ import {
   subtestInfo,
   useLatestResultStore,
 } from "@/lib/cpns";
-import { namaPaket } from "@/lib/paket";
+import { namaPaket, paketPenuh } from "@/lib/paket";
+import { bukaHasil, riwayatBab } from "@/lib/tryoutBab";
 import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import {
@@ -123,10 +125,40 @@ function ResultView({ result, bab }: { result: LatestScore; bab: number }) {
     () => result.review.map((item, i) => ({ item, number: i + 1 })),
     [result.review],
   );
-  const visible =
+  const perSubtes =
     filter === "all"
       ? numbered
       : numbered.filter(({ item }) => item.subtest === filter);
+  const [status, setStatus] = useState("all");
+  const statusFilters = [
+    { key: "all", label: "Semua jawaban" },
+    {
+      key: "benar",
+      label:
+        filter === "tkp"
+          ? "5 poin"
+          : filter === "all"
+            ? "Benar / TKP 5 poin"
+            : "Benar",
+    },
+    {
+      key: "salah",
+      label:
+        filter === "tkp"
+          ? "1–4 poin"
+          : filter === "all"
+            ? "Salah / TKP 1–4 poin"
+            : "Salah",
+    },
+    { key: "kosong", label: "Tidak dijawab" },
+  ];
+  function cocok({ item }: (typeof numbered)[number], key: string) {
+    return (
+      key === "all" ||
+      key === (!item.chosen ? "kosong" : item.points === 5n ? "benar" : "salah")
+    );
+  }
+  const visible = perSubtes.filter((q) => cocok(q, status));
   const filters: { key: Filter; label: string; count: number }[] = [
     { key: "all", label: "Semua", count: numbered.length },
     ...SUBTEST_ORDER.map((s) => ({
@@ -185,8 +217,8 @@ function ResultView({ result, bab }: { result: LatestScore; bab: number }) {
 
           {result.ringkasanLokal ? (
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Ringkasan skor hanya tersimpan di browser perangkat ini.
-              Pembahasan tidak disimpan ke riwayat.
+              Skor dan jawaban tersimpan di browser ini. Buka Riwayat untuk
+              membaca kembali pembahasan.
             </p>
           ) : (
             <output
@@ -197,8 +229,8 @@ function ResultView({ result, bab }: { result: LatestScore; bab: number }) {
                 className="mt-0.5 size-4 shrink-0"
                 aria-hidden="true"
               />
-              Ringkasan skor gagal disimpan di browser perangkat ini. Anda tetap
-              bisa membaca skor dan pembahasan di halaman ini.
+              Skor dan jawaban gagal disimpan di browser perangkat ini. Anda
+              tetap bisa membaca skor dan pembahasan di halaman ini.
             </output>
           )}
 
@@ -303,12 +335,30 @@ function ResultView({ result, bab }: { result: LatestScore; bab: number }) {
           </div>
         </div>
 
+        <fieldset
+          className="mt-4 flex flex-wrap gap-2"
+          aria-label="Filter jawaban"
+        >
+          {statusFilters.map((f) => (
+            <Button
+              key={f.key}
+              type="button"
+              variant={status === f.key ? "default" : "outline"}
+              className="min-h-11 rounded-[6px]"
+              aria-pressed={status === f.key}
+              data-ocid={`hasil.status.${f.key}`}
+              onClick={() => setStatus(f.key)}
+            >
+              {f.label} ({perSubtes.filter((q) => cocok(q, f.key)).length})
+            </Button>
+          ))}
+        </fieldset>
         {visible.length === 0 ? (
           <div
             data-ocid="hasil.review.empty_state"
             className="mt-5 rounded-[12px] border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground"
           >
-            Tidak ada soal untuk subtes ini.
+            Tidak ada soal yang sesuai dengan filter ini.
           </div>
         ) : (
           <ol className="mt-5 space-y-4" data-ocid="hasil.review.list">
@@ -336,6 +386,40 @@ function ResultView({ result, bab }: { result: LatestScore; bab: number }) {
   );
 }
 
+function DetailTidakTersedia() {
+  return (
+    <StatePanel
+      ocid="hasil.detail.empty"
+      icon={<ClipboardList className="size-6" aria-hidden="true" />}
+      title="Pembahasan tidak tersedia"
+    >
+      <p>
+        Data jawaban tidak ditemukan di browser ini atau tidak cocok dengan
+        versi paket saat ini.
+      </p>
+      <RiwayatLink label="Kembali ke Riwayat" />
+    </StatePanel>
+  );
+}
+
+export function HasilRiwayat({ waktu }: { waktu: string }) {
+  const row = riwayatBab().find((r) => String(r.waktu) === waktu);
+  if (!row?.jawaban || !paketPenuh.some((p) => p.bab === row.bab))
+    return <DetailTidakTersedia />;
+  return (
+    <IsiPaket bab={row.bab}>
+      {(paket) => {
+        const result = bukaHasil(row, paket);
+        return result ? (
+          <ResultView result={result} bab={row.bab} />
+        ) : (
+          <DetailTidakTersedia />
+        );
+      }}
+    </IsiPaket>
+  );
+}
+
 export default function HasilPage() {
   const latest = useLatestResultStore((s) => s.result);
 
@@ -347,9 +431,8 @@ export default function HasilPage() {
         title="Belum ada hasil tryout"
       >
         <p className="leading-relaxed text-muted-foreground">
-          Hasil lengkap dan pembahasan tersedia setelah tryout selesai.
-          Ringkasan skor yang tersimpan hanya dapat dilihat di riwayat pada
-          browser perangkat ini.
+          Hasil lengkap dan pembahasan tersedia setelah tryout selesai. Buka
+          Riwayat untuk melihat hasil yang tersimpan di browser ini.
         </p>
         <div className="flex flex-wrap justify-center gap-2">
           <RiwayatLink label="Kembali ke Riwayat" />

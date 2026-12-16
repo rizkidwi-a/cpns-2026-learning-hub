@@ -199,7 +199,7 @@ export function QuestionCard({
             <Lightbulb className="size-4" aria-hidden="true" />
             Pembahasan
           </div>
-          {!isTkp && !selected && (
+          {!selected && (
             <p className="mb-2 text-sm font-medium text-destructive">
               Soal ini tidak dijawab.
             </p>

@@ -2,7 +2,7 @@ import { IsiPaket } from "@/components/IsiPaket";
 import { Layout } from "@/components/Layout";
 import { validateMateriSearch } from "@/lib/cheatsheet";
 import { paketPenuh } from "@/lib/paket";
-import HasilPage from "@/pages/HasilPage";
+import HasilPage, { HasilRiwayat } from "@/pages/HasilPage";
 import HomePage from "@/pages/HomePage";
 import LatihanPage from "@/pages/LatihanPage";
 import LembarPage from "@/pages/LembarPage";
@@ -92,6 +92,17 @@ const hasilRoute = createRoute({
   component: HasilPage,
 });
 
+const detailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/riwayat/$waktu",
+  component: DetailRiwayat,
+});
+
+function DetailRiwayat() {
+  const { waktu } = detailRoute.useParams();
+  return <HasilRiwayat key={waktu} waktu={waktu} />;
+}
+
 const riwayatRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/riwayat",
@@ -108,6 +119,7 @@ const routeTree = rootRoute.addChildren([
   tryoutBabRoute,
   hasilRoute,
   riwayatRoute,
+  detailRoute,
 ]);
 
 // GitHub Pages melayani berkas statis: simpan rute setelah # agar bisa dimuat ulang.

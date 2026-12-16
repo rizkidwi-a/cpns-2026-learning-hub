@@ -71,12 +71,13 @@ export type RingkasanBab = {
   bab: number;
   versi: string;
   waktu: number;
+  jawaban?: (OptionKey | null)[];
   twk: number;
   tiu: number;
   tkp: number;
   total: number;
 };
-const HISTORY_KEY = "cpns.tryout.bab.history.v1.lokal";
+export const HISTORY_KEY = "cpns.tryout.bab.history.v1.lokal";
 
 export function riwayatBab(): RingkasanBab[] {
   try {
@@ -95,11 +96,40 @@ export function riwayatBab(): RingkasanBab[] {
     return [];
   }
 }
+export function bukaHasil(row: RingkasanBab, paket: Paket): LatestScore | null {
+  const { jawaban } = row;
+  if (
+    paket.bab !== row.bab ||
+    paket.versi !== row.versi ||
+    !Array.isArray(jawaban) ||
+    jawaban.length !== paket.latihan.length
+  )
+    return null;
+
+  const answers: Record<string, OptionKey> = {};
+  for (const [i, key] of jawaban.entries()) {
+    if (key === null) continue;
+    if (!OPTION_KEYS.includes(key)) return null;
+    // Paket lengkap memiliki nomor soal berurutan mulai dari 1.
+    answers[String(i + 1)] = key;
+  }
+  const result = nilaiBab(paket, answers);
+  if (
+    Number(result.twkScore) !== row.twk ||
+    Number(result.tiuScore) !== row.tiu ||
+    Number(result.tkpScore) !== row.tkp ||
+    Number(result.total) !== row.total
+  )
+    return null;
+  return { ...result, paketBab: row.bab, ringkasanLokal: true };
+}
+
 export function simpanBab(paket: Paket, r: ScoreResult) {
   const row: RingkasanBab = {
     bab: paket.bab,
     versi: paket.versi,
     waktu: Date.now(),
+    jawaban: r.review.map((item) => item.chosen ?? null),
     twk: Number(r.twkScore),
     tiu: Number(r.tiuScore),
     tkp: Number(r.tkpScore),

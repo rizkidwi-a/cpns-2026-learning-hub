@@ -279,8 +279,8 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
             Riwayat tryout
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Pembahasan dibuka setelah selesai. Ringkasan 50 hasil terakhir hanya
-            disimpan di browser perangkat ini.
+            Skor dan jawaban dari 50 tryout terakhir disimpan di browser ini.
+            Buka Riwayat untuk membaca kembali pembahasan.
           </p>
           <details
             ref={historyDetailsRef}
@@ -298,6 +298,15 @@ export default function TryoutPage({ paket }: { paket: Paket }) {
                     {new Date(r.waktu).toLocaleString("id-ID")} ·{" "}
                     {namaPaket(r.bab)} · TWK {r.twk} / TIU {r.tiu} / TKP {r.tkp}{" "}
                     · Total {r.total}
+                    {r.jawaban && (
+                      <Link
+                        className="ml-2 text-primary underline"
+                        to="/riwayat/$waktu"
+                        params={{ waktu: String(r.waktu) }}
+                      >
+                        Lihat pembahasan
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

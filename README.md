@@ -10,7 +10,7 @@ SiapCPNS bukan aplikasi resmi BKN.
 
 [Buka SiapCPNS](https://rizkidwi-a.github.io/cpns-2026-learning-hub/) · [Materi](https://rizkidwi-a.github.io/cpns-2026-learning-hub/#/materi) · [Latihan](https://rizkidwi-a.github.io/cpns-2026-learning-hub/#/latihan) · [Tryout](https://rizkidwi-a.github.io/cpns-2026-learning-hub/#/tryout)
 
-Versi ini tidak memerlukan akun atau server aplikasi. Ringkasan 50 tryout terakhir disimpan di browser perangkat ini, tidak disinkronkan ke perangkat lain, dan ikut terhapus jika data situs dibersihkan. Pada perangkat bersama, pengguna profil browser yang sama dapat membacanya.
+Versi ini tidak memerlukan akun atau server aplikasi. Skor dan jawaban 50 tryout terakhir disimpan di browser perangkat ini, tidak disinkronkan ke perangkat lain, dan ikut terhapus jika data situs dibersihkan. Pada perangkat bersama, pengguna profil browser yang sama dapat membacanya.
 
 Cabang `github-pages` memuat versi statis. Setiap push ke cabang ini menjalankan pemeriksaan dan build di GitHub Actions, lalu menerbitkan hanya isi `src/frontend/dist`. Cabang `main` tetap untuk versi Caffeine.
 

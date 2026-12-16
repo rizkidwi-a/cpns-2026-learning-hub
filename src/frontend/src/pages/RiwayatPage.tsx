@@ -2,9 +2,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SKD, SUBTESTS, SUBTEST_ORDER } from "@/lib/cpns";
 import { namaPaket } from "@/lib/paket";
-import { type RingkasanBab, riwayatBab } from "@/lib/tryoutBab";
+import { HISTORY_KEY, type RingkasanBab, riwayatBab } from "@/lib/tryoutBab";
 import { Link } from "@tanstack/react-router";
 import { ClipboardList, History, RotateCcw } from "lucide-react";
+import { useEffect, useState } from "react";
 
 function lulus(result: RingkasanBab) {
   return SUBTEST_ORDER.every((s) => result[s] >= SUBTESTS[s].passingGrade);
@@ -37,7 +38,7 @@ function ResultRow({ result, index }: { result: RingkasanBab; index: number }) {
   return (
     <li
       data-ocid={`riwayat.item.${index}`}
-      className="flex flex-col gap-4 rounded-[12px] border border-border bg-card p-3.5 md:flex-row md:items-center md:p-5"
+      className="relative flex flex-col gap-4 rounded-[12px] border border-border bg-card p-3.5 md:flex-row md:items-center md:p-5"
     >
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-2.5 md:w-40 md:shrink-0 md:flex-col md:items-start xl:w-48">
         <div className="min-w-0">
@@ -85,29 +86,57 @@ function ResultRow({ result, index }: { result: RingkasanBab; index: number }) {
         </div>
       </dl>
 
-      <Button
-        asChild
-        variant="outline"
-        className="min-h-11 shrink-0 self-start rounded-[6px] shadow-none md:self-center"
-        data-ocid={`riwayat.ulangi_button.${index}`}
-      >
-        <Link
-          to="/tryout/$slug"
-          params={{ slug: `bab-${result.bab}` }}
-          aria-label={`Ulangi ${nama}`}
+      <div className="flex flex-wrap gap-2 md:flex-col">
+        {result.jawaban ? (
+          <Link
+            to="/riwayat/$waktu"
+            params={{ waktu: String(result.waktu) }}
+            aria-label={`Lihat pembahasan ${nama}, ${waktu.toLocaleString("id-ID")}`}
+            className="flex min-h-11 items-center justify-center rounded-[6px] bg-primary px-3 text-sm font-semibold text-primary-foreground after:absolute after:inset-0 after:rounded-[12px] hover:after:ring-2 hover:after:ring-primary/40"
+          >
+            Lihat Pembahasan
+          </Link>
+        ) : (
+          <span className="self-center text-xs text-muted-foreground">
+            Hanya ringkasan
+          </span>
+        )}
+        <Button
+          asChild
+          variant="outline"
+          className="relative min-h-11 rounded-[6px] shadow-none"
+          data-ocid={`riwayat.ulangi_button.${index}`}
         >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          Ulangi Paket
-        </Link>
-      </Button>
+          <Link
+            to="/tryout/$slug"
+            params={{ slug: `bab-${result.bab}` }}
+            aria-label={`Ulangi ${nama}`}
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            Ulangi Paket
+          </Link>
+        </Button>
+      </div>
     </li>
   );
 }
 
-export default function RiwayatPage() {
-  const results = riwayatBab()
+function bacaRiwayat() {
+  return riwayatBab()
     .sort((a, b) => b.waktu - a.waktu)
     .slice(0, 50);
+}
+
+export default function RiwayatPage() {
+  const [results, setResults] = useState(bacaRiwayat);
+  useEffect(() => {
+    function refresh(event: StorageEvent) {
+      if (event.key === HISTORY_KEY || event.key === null)
+        setResults(bacaRiwayat());
+    }
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, []);
   const passedCount = results.filter(lulus).length;
 
   return (
@@ -132,8 +161,8 @@ export default function RiwayatPage() {
               : "Pantau perkembangan nilai SKD Anda dari setiap tryout."}
           </p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Hanya ringkasan 50 skor terakhir yang disimpan di browser perangkat
-            ini. Riwayat tidak menyimpan jawaban atau pembahasan.
+            Skor dan jawaban 50 tryout terakhir tersimpan di browser ini. Hasil
+            lama tanpa data jawaban hanya menampilkan ringkasan.
           </p>
         </div>
         {results.length > 0 && (
