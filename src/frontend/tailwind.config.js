@@ -9,9 +9,9 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "1rem",
+      padding: "2rem",
       screens: {
-        xl: "1160px",
+        "2xl": "1400px",
       },
     },
     extend: {
@@ -67,8 +67,6 @@ export default {
         sidebar: {
           DEFAULT: "oklch(var(--sidebar) / <alpha-value>)",
           foreground: "oklch(var(--sidebar-foreground) / <alpha-value>)",
-          muted: "oklch(var(--sidebar-muted) / <alpha-value>)",
-          mark: "oklch(var(--sidebar-mark) / <alpha-value>)",
           primary: "oklch(var(--sidebar-primary) / <alpha-value>)",
           "primary-foreground": "oklch(var(--sidebar-primary-foreground) / <alpha-value>)",
           accent: "oklch(var(--sidebar-accent) / <alpha-value>)",
@@ -78,24 +76,20 @@ export default {
         },
       },
       fontFamily: {
-        display: ["var(--font-display)"],
-        body: ["var(--font-body)"],
-        sans: ["var(--font-body)"],
-        mono: ["var(--font-mono)"],
+        display: ["var(--font-display)", "serif"],
+        body: ["var(--font-body)", "sans-serif"],
+        mono: ["var(--font-mono)", "monospace"],
       },
       borderRadius: {
-        "2xl": "calc(var(--radius) + 2px)",
-        xl: "calc(var(--radius) + 2px)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        xs: "0 1px 2px oklch(0.32 0.032 83 / 0.045)",
-        sm: "0 1px 3px oklch(0.32 0.032 83 / 0.065)",
-        subtle: "0 1px 3px oklch(0.32 0.032 83 / 0.055)",
-        card: "0 1px 2px oklch(0.32 0.032 83 / 0.045), 0 3px 10px -5px oklch(0.32 0.032 83 / 0.12)",
-        elevated: "0 4px 20px -4px oklch(0.32 0.032 83 / 0.18)",
+        xs: "0 1px 2px 0 rgba(0,0,0,0.05)",
+        subtle: "0 1px 2px 0 oklch(0.2 0.025 170 / 0.06), 0 1px 1px 0 oklch(0.2 0.025 170 / 0.04)",
+        card: "0 1px 2px 0 oklch(0.2 0.025 170 / 0.05), 0 4px 12px -4px oklch(0.2 0.025 170 / 0.08)",
+        elevated: "0 2px 4px 0 oklch(0.2 0.025 170 / 0.06), 0 12px 28px -8px oklch(0.2 0.025 170 / 0.16)",
       },
       keyframes: {
         "accordion-down": {

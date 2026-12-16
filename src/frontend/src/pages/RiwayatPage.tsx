@@ -29,8 +29,8 @@ function StatusBadge({ passed }: { passed: boolean }) {
       variant="outline"
       className={
         passed
-          ? "rounded-[6px] border-success/30 bg-success/10 font-semibold text-success"
-          : "rounded-[6px] border-destructive/30 bg-destructive/10 font-semibold text-destructive"
+          ? "border-primary/30 bg-primary/10 text-primary"
+          : "border-destructive/30 bg-destructive/10 text-destructive"
       }
     >
       {passed ? "Lulus" : "Tidak Lulus"}
@@ -48,14 +48,14 @@ function ResultRow({
         to="/hasil/$resultId"
         params={{ resultId: result.id.toString() }}
         data-ocid={`riwayat.item.${index}`}
-        className="group flex flex-col gap-4 rounded-[12px] border border-border bg-card p-3.5 transition-colors duration-200 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex-row md:items-center md:gap-4 md:p-5"
+        className="group flex flex-col gap-4 rounded-lg border border-border bg-card p-4 transition-colors duration-200 hover:border-primary/40 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex-row md:items-center md:gap-6 md:p-5"
       >
-        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2.5 md:w-40 md:shrink-0 md:flex-col md:items-start xl:w-48">
+        <div className="flex min-w-0 items-center justify-between gap-3 md:w-56 md:flex-col md:items-start">
           <div className="min-w-0">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Tryout SKD
             </p>
-            <p className="mt-1 text-sm font-semibold text-foreground">
+            <p className="truncate font-medium text-foreground">
               {formatDateTime(result.createdAt)}
             </p>
           </div>
@@ -64,34 +64,35 @@ function ResultRow({
           </span>
         </div>
 
-        <dl className="grid min-w-0 flex-1 grid-cols-4 divide-x divide-border">
+        <dl className="grid flex-1 grid-cols-4 gap-2">
           {SUBTEST_ORDER.map((s) => {
             const info = SUBTESTS[s];
             const { score, ok } = subScore(result, s);
             return (
-              <div key={s} className="min-w-0 px-2 py-1 sm:px-3">
-                <dt
-                  className={`font-mono text-xs font-semibold ${info.textClass}`}
-                >
+              <div
+                key={s}
+                className={`rounded-md border-t-2 bg-muted/50 px-3 py-2 ${info.ruleClass}`}
+              >
+                <dt className={`text-xs font-semibold ${info.textClass}`}>
                   {info.code}
                 </dt>
                 <dd
-                  className={`mt-0.5 text-base font-bold tabular-nums sm:text-lg ${ok ? "text-foreground" : "text-destructive"}`}
+                  className={`font-mono text-lg font-semibold tabular-nums ${ok ? "text-foreground" : "text-destructive"}`}
                 >
                   {score.toString()}
                 </dd>
               </div>
             );
           })}
-          <div className="min-w-0 rounded-r-[6px] bg-muted/50 px-2 py-1 text-primary sm:px-3">
-            <dt className="font-mono text-xs font-semibold">Total</dt>
-            <dd className="mt-0.5 text-base font-bold tabular-nums sm:text-lg">
+          <div className="rounded-md border-t-2 border-t-foreground bg-muted/50 px-3 py-2">
+            <dt className="text-xs font-semibold text-foreground">Total</dt>
+            <dd className="font-mono text-lg font-bold tabular-nums text-foreground">
               {result.total.toString()}
             </dd>
           </div>
         </dl>
 
-        <div className="hidden shrink-0 items-center gap-2 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <StatusBadge passed={result.passed} />
           <ChevronRight
             aria-hidden="true"
@@ -122,31 +123,25 @@ export default function RiwayatPage() {
   return (
     <section
       data-ocid="riwayat.page"
-      className="mx-auto max-w-[1160px] px-4 py-8 md:px-8 md:py-12"
+      className="container max-w-5xl px-4 py-10 md:px-8 md:py-16"
     >
-      <header className="mb-6 flex flex-col items-start gap-4 border-b border-border pb-5 md:mb-8 md:flex-row md:items-end md:justify-between md:pb-6">
+      <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] border border-border bg-card">
-              <History className="h-4 w-4" aria-hidden="true" />
-            </span>
+          <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <History className="h-4 w-4" aria-hidden="true" />
             Riwayat Anda
           </p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+          <h1 className="font-display text-3xl font-bold text-foreground md:text-4xl">
             Riwayat Tryout
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-2 text-muted-foreground">
             {results.length > 0
-              ? `${results.length} tryout tercatat · ${passedCount} memenuhi ambang batas`
+              ? `${results.length} tryout tercatat · ${passedCount} lulus passing grade`
               : "Pantau perkembangan nilai SKD Anda dari setiap tryout."}
           </p>
         </div>
         {results.length > 0 && (
-          <Button
-            asChild
-            className="min-h-11 rounded-[6px] shadow-none"
-            data-ocid="riwayat.primary_button"
-          >
+          <Button asChild data-ocid="riwayat.primary_button">
             <Link to="/tryout">Mulai Tryout Baru</Link>
           </Button>
         )}
@@ -160,19 +155,20 @@ export default function RiwayatPage() {
         >
           {Array.from({ length: 4 }, (_, i) => `skeleton-${i}`).map((id) => (
             <li key={id}>
-              <Skeleton className="h-32 w-full rounded-[12px] md:h-24" />
+              <Skeleton className="h-28 w-full rounded-lg md:h-20" />
             </li>
           ))}
         </ul>
       ) : isError ? (
         <div
           data-ocid="riwayat.error_state"
-          className="flex flex-col items-center rounded-[12px] border border-border bg-card px-6 py-12 text-center"
+          className="flex flex-col items-center rounded-lg border border-destructive/30 bg-destructive/5 px-6 py-12 text-center"
         >
-          <span className="mb-4 grid h-12 w-12 place-items-center rounded-[6px] bg-destructive/10 text-destructive">
-            <AlertTriangle className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <h2 className="font-display text-xl font-semibold text-foreground">
+          <AlertTriangle
+            className="mb-3 h-10 w-10 text-destructive"
+            aria-hidden="true"
+          />
+          <h2 className="text-lg font-semibold text-foreground">
             Gagal memuat riwayat tryout
           </h2>
           <p className="mt-1 max-w-md text-sm text-muted-foreground">
@@ -181,7 +177,7 @@ export default function RiwayatPage() {
           <Button
             type="button"
             variant="outline"
-            className="mt-5 min-h-11 rounded-[6px] shadow-none"
+            className="mt-5"
             onClick={() => void refetch()}
             disabled={isFetching}
             data-ocid="riwayat.retry_button"
@@ -193,10 +189,13 @@ export default function RiwayatPage() {
       ) : results.length === 0 ? (
         <div
           data-ocid="riwayat.empty_state"
-          className="flex flex-col items-center rounded-[12px] border border-border bg-card px-6 py-12 text-center md:py-16"
+          className="flex flex-col items-center rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center"
         >
-          <div className="mb-4 grid h-12 w-12 place-items-center rounded-[6px] border border-border bg-muted/40 text-primary">
-            <ClipboardList className="h-6 w-6" aria-hidden="true" />
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+            <ClipboardList
+              className="h-7 w-7 text-primary"
+              aria-hidden="true"
+            />
           </div>
           <h2 className="font-display text-xl font-semibold text-foreground">
             Belum ada riwayat tryout
@@ -207,7 +206,7 @@ export default function RiwayatPage() {
           </p>
           <Button
             asChild
-            className="mt-6 min-h-11 rounded-[6px] shadow-none"
+            className="mt-6"
             data-ocid="riwayat.empty_state.primary_button"
           >
             <Link to="/tryout">Mulai Tryout</Link>
