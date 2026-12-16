@@ -216,8 +216,6 @@ export function Layout() {
     getServerSnapshot,
   );
   const year = new Date().getFullYear();
-  const hostname =
-    typeof window !== "undefined" ? window.location.hostname : "";
 
   return (
     <div className="flex min-h-dvh flex-col bg-background min-[1100px]:pl-[var(--app-sidebar-width)]">
@@ -232,18 +230,6 @@ export function Layout() {
           <p>
             <span className="font-bold text-foreground">© {year} SiapCPNS</span>
             {" · Persiapan SKD CPNS 2026"}
-          </p>
-          <p>
-            Dibuat dengan{" "}
-            <a
-              href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(hostname)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-ocid="footer.caffeine.link"
-              className="rounded-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              caffeine.ai
-            </a>
           </p>
         </div>
       </footer>
