@@ -1,7 +1,28 @@
-import type { OptionKey, Subtest } from "@/backend";
+import { type OptionKey, Subtest } from "@/backend";
 import { optionLetter, subtestInfo } from "@/lib/cpns";
 import { cn } from "@/lib/utils";
-import { Check, Lightbulb, X } from "lucide-react";
+import { Brain, Check, Lightbulb, Shield, Users, X } from "lucide-react";
+
+const subtestTiles = {
+  [Subtest.twk]: { Icon: Shield, color: "bg-chart-1/10 text-chart-1" },
+  [Subtest.tiu]: { Icon: Brain, color: "bg-chart-2/10 text-chart-2" },
+  [Subtest.tkp]: { Icon: Users, color: "bg-chart-3/10 text-chart-3" },
+};
+
+export function SubtestTile({ subtest }: { subtest: Subtest }) {
+  const { Icon, color } = subtestTiles[subtest];
+  return (
+    <span
+      className={cn(
+        "inline-flex size-11 shrink-0 items-center justify-center rounded-[8px]",
+        color,
+      )}
+      aria-hidden="true"
+    >
+      <Icon className="size-5" />
+    </span>
+  );
+}
 
 export interface QuestionCardOption {
   key: OptionKey;
@@ -53,24 +74,24 @@ export function QuestionCard({
     <article
       data-ocid={`${ocid}.card`}
       className={cn(
-        "rounded-lg border border-border bg-card p-5 text-card-foreground shadow-card md:p-6",
+        "min-w-0 rounded-[12px] border border-border bg-card p-4 text-card-foreground sm:p-6 md:p-7",
         className,
       )}
     >
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-sm font-semibold tabular text-muted-foreground">
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+        <span className="font-mono text-xs font-semibold tracking-wider tabular-nums text-muted-foreground">
           Soal No. {number}
           {total ? ` dari ${total}` : ""}
         </span>
         <div className="flex items-center gap-2">
           {reveal && points !== undefined && (
-            <span className="rounded-full bg-muted px-2.5 py-0.5 font-mono text-xs font-semibold tabular text-foreground">
+            <span className="rounded-[6px] bg-muted px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-foreground">
               +{points.toString()} poin
             </span>
           )}
           <span
             className={cn(
-              "rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wider",
+              "rounded-[6px] border px-2.5 py-1 font-mono text-xs font-bold tracking-wider",
               info.badgeClass,
             )}
           >
@@ -79,12 +100,12 @@ export function QuestionCard({
         </div>
       </header>
 
-      <p className="whitespace-pre-line break-words text-lg leading-relaxed text-foreground">
+      <p className="whitespace-pre-line break-words text-base leading-relaxed text-foreground sm:text-[17px]">
         {text}
       </p>
 
       <fieldset
-        className="mt-5 space-y-2.5"
+        className="mt-6 min-w-0 space-y-2.5"
         aria-label={`Pilihan jawaban soal ${number}`}
       >
         {options.map((option, index) => {
@@ -106,12 +127,13 @@ export function QuestionCard({
               disabled={!interactive}
               onClick={() => onSelect?.(option.key)}
               className={cn(
-                "flex w-full items-start gap-3 rounded-md border bg-card p-3 text-left transition-smooth",
+                "flex min-h-12 w-full items-start gap-2.5 rounded-[7px] border p-3 text-left transition-colors sm:gap-3 sm:px-4",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                interactive && "hover:border-primary/60 hover:bg-secondary/50",
+                interactive && "hover:border-primary/50 hover:bg-primary/5",
                 !interactive && "cursor-default",
-                isSelected && !reveal && "border-primary bg-secondary",
-                isSelected && reveal && isTkp && "border-primary bg-secondary",
+                isSelected &&
+                  (!reveal || isTkp) &&
+                  "border-primary bg-primary/10",
                 isCorrect && "border-success bg-success/10",
                 isWrong && "border-destructive bg-destructive/10",
                 isBestTkp && !isSelected && "border-success/60",
@@ -124,25 +146,25 @@ export function QuestionCard({
             >
               <span
                 className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border font-mono text-sm font-bold",
-                  isSelected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-input bg-background text-foreground",
-                  isCorrect &&
-                    "border-success bg-success text-success-foreground",
-                  isWrong &&
-                    "border-destructive bg-destructive text-destructive-foreground",
+                  "flex size-8 shrink-0 items-center justify-center rounded-[6px] border font-mono text-sm font-bold",
+                  isCorrect
+                    ? "border-success bg-success text-success-foreground"
+                    : isWrong
+                      ? "border-destructive bg-destructive text-destructive-foreground"
+                      : isSelected
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-muted text-muted-foreground",
                 )}
               >
                 {optionLetter(option.key)}
               </span>
-              <span className="min-w-0 flex-1 break-words pt-1 leading-relaxed">
+              <span className="min-w-0 flex-1 break-words pt-0.5 text-sm leading-relaxed sm:text-base">
                 {option.text}
               </span>
               {reveal && isTkp && option.weight !== undefined && (
                 <span
                   className={cn(
-                    "shrink-0 rounded-full px-2 py-0.5 font-mono text-xs font-semibold tabular",
+                    "mt-1 shrink-0 rounded-[6px] px-2 py-0.5 font-mono text-xs font-semibold tabular-nums",
                     isBestTkp
                       ? "bg-success/15 text-success"
                       : "bg-muted text-muted-foreground",
@@ -171,10 +193,10 @@ export function QuestionCard({
       {reveal && (
         <div
           data-ocid={`${ocid}.explanation.panel`}
-          className="mt-5 animate-pop-in rounded-md border border-border bg-muted/50 p-4"
+          className="mt-6 animate-pop-in rounded-[10px] border border-border border-l-2 border-l-accent bg-accent/5 p-4 sm:p-5"
         >
-          <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            <Lightbulb className="h-4 w-4 text-accent" aria-hidden="true" />
+          <div className="mb-2 flex items-center gap-2 font-display text-lg font-bold text-primary">
+            <Lightbulb className="size-4" aria-hidden="true" />
             Pembahasan
           </div>
           {!isTkp && !selected && (
